@@ -497,7 +497,8 @@ func (TicketChannel) EnumDescriptor() ([]byte, []int) {
 type BetBonusType int32
 
 const (
-	// Not a valid type. Used for blocking 0 as invalid state.
+	// Not a valid type of a bet bonus: BetBonus.type must not be 0.
+	// In TicketResultStateBetInfo.bonus_type it means that the bet has no bonus.
 	BetBonusType_BET_BONUS_TYPE_UNSPECIFIED BetBonusType = 0
 	BetBonusType_BET_BONUS_TYPE_TOTAL       BetBonusType = 1
 	// Accumulator boost: like TOTAL, a fixed amount added to the win.

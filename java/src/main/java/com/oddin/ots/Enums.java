@@ -1292,7 +1292,8 @@ public final class Enums {
       implements com.google.protobuf.ProtocolMessageEnum {
     /**
      * <pre>
-     * Not a valid type. Used for blocking 0 as invalid state.
+     * Not a valid type of a bet bonus: BetBonus.type must not be 0.
+     * In TicketResultStateBetInfo.bonus_type it means that the bet has no bonus.
      * </pre>
      *
      * <code>BET_BONUS_TYPE_UNSPECIFIED = 0;</code>
@@ -1315,7 +1316,8 @@ public final class Enums {
 
     /**
      * <pre>
-     * Not a valid type. Used for blocking 0 as invalid state.
+     * Not a valid type of a bet bonus: BetBonus.type must not be 0.
+     * In TicketResultStateBetInfo.bonus_type it means that the bet has no bonus.
      * </pre>
      *
      * <code>BET_BONUS_TYPE_UNSPECIFIED = 0;</code>
