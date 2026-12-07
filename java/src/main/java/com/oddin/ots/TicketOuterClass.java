@@ -12135,6 +12135,33 @@ java.lang.String defaultValue) {
      */
     com.oddin.ots.TicketOuterClass.BetSelectionOrBuilder getSelectionsOrBuilder(
         int index);
+
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     * @return Whether the freeBet field is set.
+     */
+    boolean hasFreeBet();
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     * @return The freeBet.
+     */
+    com.oddin.ots.TicketOuterClass.BetFreeBet getFreeBet();
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     */
+    com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder getFreeBetOrBuilder();
   }
   /**
    * Protobuf type {@code ots.Bet}
@@ -12474,6 +12501,44 @@ java.lang.String defaultValue) {
       return selections_.get(index);
     }
 
+    public static final int FREE_BET_FIELD_NUMBER = 8;
+    private com.oddin.ots.TicketOuterClass.BetFreeBet freeBet_;
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     * @return Whether the freeBet field is set.
+     */
+    @java.lang.Override
+    public boolean hasFreeBet() {
+      return freeBet_ != null;
+    }
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     * @return The freeBet.
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketOuterClass.BetFreeBet getFreeBet() {
+      return freeBet_ == null ? com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance() : freeBet_;
+    }
+    /**
+     * <pre>
+     * Set when the whole stake of the bet is a free bet given by the operator.
+     * </pre>
+     *
+     * <code>.ots.BetFreeBet free_bet = 8;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder getFreeBetOrBuilder() {
+      return freeBet_ == null ? com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance() : freeBet_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -12513,6 +12578,9 @@ java.lang.String defaultValue) {
       }
       for (int i = 0; i < selections_.size(); i++) {
         output.writeMessage(7, selections_.get(i));
+      }
+      if (freeBet_ != null) {
+        output.writeMessage(8, getFreeBet());
       }
       getUnknownFields().writeTo(output);
     }
@@ -12561,6 +12629,10 @@ java.lang.String defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(7, selections_.get(i));
       }
+      if (freeBet_ != null) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(8, getFreeBet());
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -12605,6 +12677,11 @@ java.lang.String defaultValue) {
           .equals(other.getSystemsList())) return false;
       if (!getSelectionsList()
           .equals(other.getSelectionsList())) return false;
+      if (hasFreeBet() != other.hasFreeBet()) return false;
+      if (hasFreeBet()) {
+        if (!getFreeBet()
+            .equals(other.getFreeBet())) return false;
+      }
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -12643,6 +12720,10 @@ java.lang.String defaultValue) {
       if (getSelectionsCount() > 0) {
         hash = (37 * hash) + SELECTIONS_FIELD_NUMBER;
         hash = (53 * hash) + getSelectionsList().hashCode();
+      }
+      if (hasFreeBet()) {
+        hash = (37 * hash) + FREE_BET_FIELD_NUMBER;
+        hash = (53 * hash) + getFreeBet().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -12806,6 +12887,11 @@ java.lang.String defaultValue) {
           selectionsBuilder_.clear();
         }
         bitField0_ = (bitField0_ & ~0x00000040);
+        freeBet_ = null;
+        if (freeBetBuilder_ != null) {
+          freeBetBuilder_.dispose();
+          freeBetBuilder_ = null;
+        }
         return this;
       }
 
@@ -12881,6 +12967,11 @@ java.lang.String defaultValue) {
           result.totalWins_ = totalWinsBuilder_ == null
               ? totalWins_
               : totalWinsBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000080) != 0)) {
+          result.freeBet_ = freeBetBuilder_ == null
+              ? freeBet_
+              : freeBetBuilder_.build();
         }
       }
 
@@ -12979,6 +13070,9 @@ java.lang.String defaultValue) {
             }
           }
         }
+        if (other.hasFreeBet()) {
+          mergeFreeBet(other.getFreeBet());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -13069,6 +13163,13 @@ java.lang.String defaultValue) {
                 }
                 break;
               } // case 58
+              case 66: {
+                input.readMessage(
+                    getFreeBetFieldBuilder().getBuilder(),
+                    extensionRegistry);
+                bitField0_ |= 0x00000080;
+                break;
+              } // case 66
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -14284,6 +14385,161 @@ java.lang.String defaultValue) {
           selections_ = null;
         }
         return selectionsBuilder_;
+      }
+
+      private com.oddin.ots.TicketOuterClass.BetFreeBet freeBet_;
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.oddin.ots.TicketOuterClass.BetFreeBet, com.oddin.ots.TicketOuterClass.BetFreeBet.Builder, com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder> freeBetBuilder_;
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       * @return Whether the freeBet field is set.
+       */
+      public boolean hasFreeBet() {
+        return ((bitField0_ & 0x00000080) != 0);
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       * @return The freeBet.
+       */
+      public com.oddin.ots.TicketOuterClass.BetFreeBet getFreeBet() {
+        if (freeBetBuilder_ == null) {
+          return freeBet_ == null ? com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance() : freeBet_;
+        } else {
+          return freeBetBuilder_.getMessage();
+        }
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public Builder setFreeBet(com.oddin.ots.TicketOuterClass.BetFreeBet value) {
+        if (freeBetBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          freeBet_ = value;
+        } else {
+          freeBetBuilder_.setMessage(value);
+        }
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public Builder setFreeBet(
+          com.oddin.ots.TicketOuterClass.BetFreeBet.Builder builderForValue) {
+        if (freeBetBuilder_ == null) {
+          freeBet_ = builderForValue.build();
+        } else {
+          freeBetBuilder_.setMessage(builderForValue.build());
+        }
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public Builder mergeFreeBet(com.oddin.ots.TicketOuterClass.BetFreeBet value) {
+        if (freeBetBuilder_ == null) {
+          if (((bitField0_ & 0x00000080) != 0) &&
+            freeBet_ != null &&
+            freeBet_ != com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance()) {
+            getFreeBetBuilder().mergeFrom(value);
+          } else {
+            freeBet_ = value;
+          }
+        } else {
+          freeBetBuilder_.mergeFrom(value);
+        }
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public Builder clearFreeBet() {
+        bitField0_ = (bitField0_ & ~0x00000080);
+        freeBet_ = null;
+        if (freeBetBuilder_ != null) {
+          freeBetBuilder_.dispose();
+          freeBetBuilder_ = null;
+        }
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public com.oddin.ots.TicketOuterClass.BetFreeBet.Builder getFreeBetBuilder() {
+        bitField0_ |= 0x00000080;
+        onChanged();
+        return getFreeBetFieldBuilder().getBuilder();
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      public com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder getFreeBetOrBuilder() {
+        if (freeBetBuilder_ != null) {
+          return freeBetBuilder_.getMessageOrBuilder();
+        } else {
+          return freeBet_ == null ?
+              com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance() : freeBet_;
+        }
+      }
+      /**
+       * <pre>
+       * Set when the whole stake of the bet is a free bet given by the operator.
+       * </pre>
+       *
+       * <code>.ots.BetFreeBet free_bet = 8;</code>
+       */
+      private com.google.protobuf.SingleFieldBuilderV3<
+          com.oddin.ots.TicketOuterClass.BetFreeBet, com.oddin.ots.TicketOuterClass.BetFreeBet.Builder, com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder> 
+          getFreeBetFieldBuilder() {
+        if (freeBetBuilder_ == null) {
+          freeBetBuilder_ = new com.google.protobuf.SingleFieldBuilderV3<
+              com.oddin.ots.TicketOuterClass.BetFreeBet, com.oddin.ots.TicketOuterClass.BetFreeBet.Builder, com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder>(
+                  getFreeBet(),
+                  getParentForChildren(),
+                  isClean());
+          freeBet_ = null;
+        }
+        return freeBetBuilder_;
       }
       @java.lang.Override
       public final Builder setUnknownFields(
@@ -16358,6 +16614,922 @@ java.lang.String defaultValue) {
 
     @java.lang.Override
     public com.oddin.ots.TicketOuterClass.BetBonus getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface BetFreeBetOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ots.BetFreeBet)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Id of the free bet in the operator's system.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Id of the free bet in the operator's system.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * Id of the free bet's campaign in the operator's system.
+     * </pre>
+     *
+     * <code>string campaign_id = 2;</code>
+     * @return The campaignId.
+     */
+    java.lang.String getCampaignId();
+    /**
+     * <pre>
+     * Id of the free bet's campaign in the operator's system.
+     * </pre>
+     *
+     * <code>string campaign_id = 2;</code>
+     * @return The bytes for campaignId.
+     */
+    com.google.protobuf.ByteString
+        getCampaignIdBytes();
+
+    /**
+     * <pre>
+     * What a win pays under the campaign.
+     * </pre>
+     *
+     * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+     * @return The enum numeric value on the wire for payoutRule.
+     */
+    int getPayoutRuleValue();
+    /**
+     * <pre>
+     * What a win pays under the campaign.
+     * </pre>
+     *
+     * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+     * @return The payoutRule.
+     */
+    com.oddin.ots.Enums.FreeBetPayoutRule getPayoutRule();
+  }
+  /**
+   * Protobuf type {@code ots.BetFreeBet}
+   */
+  public static final class BetFreeBet extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:ots.BetFreeBet)
+      BetFreeBetOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use BetFreeBet.newBuilder() to construct.
+    private BetFreeBet(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private BetFreeBet() {
+      id_ = "";
+      campaignId_ = "";
+      payoutRule_ = 0;
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new BetFreeBet();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.oddin.ots.TicketOuterClass.internal_static_ots_BetFreeBet_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.oddin.ots.TicketOuterClass.internal_static_ots_BetFreeBet_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.oddin.ots.TicketOuterClass.BetFreeBet.class, com.oddin.ots.TicketOuterClass.BetFreeBet.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Id of the free bet in the operator's system.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Id of the free bet in the operator's system.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CAMPAIGN_ID_FIELD_NUMBER = 2;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object campaignId_ = "";
+    /**
+     * <pre>
+     * Id of the free bet's campaign in the operator's system.
+     * </pre>
+     *
+     * <code>string campaign_id = 2;</code>
+     * @return The campaignId.
+     */
+    @java.lang.Override
+    public java.lang.String getCampaignId() {
+      java.lang.Object ref = campaignId_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        campaignId_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Id of the free bet's campaign in the operator's system.
+     * </pre>
+     *
+     * <code>string campaign_id = 2;</code>
+     * @return The bytes for campaignId.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getCampaignIdBytes() {
+      java.lang.Object ref = campaignId_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        campaignId_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int PAYOUT_RULE_FIELD_NUMBER = 3;
+    private int payoutRule_ = 0;
+    /**
+     * <pre>
+     * What a win pays under the campaign.
+     * </pre>
+     *
+     * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+     * @return The enum numeric value on the wire for payoutRule.
+     */
+    @java.lang.Override public int getPayoutRuleValue() {
+      return payoutRule_;
+    }
+    /**
+     * <pre>
+     * What a win pays under the campaign.
+     * </pre>
+     *
+     * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+     * @return The payoutRule.
+     */
+    @java.lang.Override public com.oddin.ots.Enums.FreeBetPayoutRule getPayoutRule() {
+      com.oddin.ots.Enums.FreeBetPayoutRule result = com.oddin.ots.Enums.FreeBetPayoutRule.forNumber(payoutRule_);
+      return result == null ? com.oddin.ots.Enums.FreeBetPayoutRule.UNRECOGNIZED : result;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(campaignId_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 2, campaignId_);
+      }
+      if (payoutRule_ != com.oddin.ots.Enums.FreeBetPayoutRule.FREE_BET_PAYOUT_RULE_UNSPECIFIED.getNumber()) {
+        output.writeEnum(3, payoutRule_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
+      }
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(campaignId_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, campaignId_);
+      }
+      if (payoutRule_ != com.oddin.ots.Enums.FreeBetPayoutRule.FREE_BET_PAYOUT_RULE_UNSPECIFIED.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(3, payoutRule_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.oddin.ots.TicketOuterClass.BetFreeBet)) {
+        return super.equals(obj);
+      }
+      com.oddin.ots.TicketOuterClass.BetFreeBet other = (com.oddin.ots.TicketOuterClass.BetFreeBet) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (!getCampaignId()
+          .equals(other.getCampaignId())) return false;
+      if (payoutRule_ != other.payoutRule_) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + CAMPAIGN_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getCampaignId().hashCode();
+      hash = (37 * hash) + PAYOUT_RULE_FIELD_NUMBER;
+      hash = (53 * hash) + payoutRule_;
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.oddin.ots.TicketOuterClass.BetFreeBet prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code ots.BetFreeBet}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ots.BetFreeBet)
+        com.oddin.ots.TicketOuterClass.BetFreeBetOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.oddin.ots.TicketOuterClass.internal_static_ots_BetFreeBet_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.oddin.ots.TicketOuterClass.internal_static_ots_BetFreeBet_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.oddin.ots.TicketOuterClass.BetFreeBet.class, com.oddin.ots.TicketOuterClass.BetFreeBet.Builder.class);
+      }
+
+      // Construct using com.oddin.ots.TicketOuterClass.BetFreeBet.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        campaignId_ = "";
+        payoutRule_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.oddin.ots.TicketOuterClass.internal_static_ots_BetFreeBet_descriptor;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketOuterClass.BetFreeBet getDefaultInstanceForType() {
+        return com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketOuterClass.BetFreeBet build() {
+        com.oddin.ots.TicketOuterClass.BetFreeBet result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketOuterClass.BetFreeBet buildPartial() {
+        com.oddin.ots.TicketOuterClass.BetFreeBet result = new com.oddin.ots.TicketOuterClass.BetFreeBet(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.oddin.ots.TicketOuterClass.BetFreeBet result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.campaignId_ = campaignId_;
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.payoutRule_ = payoutRule_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.oddin.ots.TicketOuterClass.BetFreeBet) {
+          return mergeFrom((com.oddin.ots.TicketOuterClass.BetFreeBet)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.oddin.ots.TicketOuterClass.BetFreeBet other) {
+        if (other == com.oddin.ots.TicketOuterClass.BetFreeBet.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (!other.getCampaignId().isEmpty()) {
+          campaignId_ = other.campaignId_;
+          bitField0_ |= 0x00000002;
+          onChanged();
+        }
+        if (other.payoutRule_ != 0) {
+          setPayoutRuleValue(other.getPayoutRuleValue());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 18: {
+                campaignId_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 18
+              case 24: {
+                payoutRule_ = input.readEnum();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Id of the free bet in the operator's system.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Id of the free bet in the operator's system.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Id of the free bet in the operator's system.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Id of the free bet in the operator's system.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Id of the free bet in the operator's system.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private java.lang.Object campaignId_ = "";
+      /**
+       * <pre>
+       * Id of the free bet's campaign in the operator's system.
+       * </pre>
+       *
+       * <code>string campaign_id = 2;</code>
+       * @return The campaignId.
+       */
+      public java.lang.String getCampaignId() {
+        java.lang.Object ref = campaignId_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          campaignId_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Id of the free bet's campaign in the operator's system.
+       * </pre>
+       *
+       * <code>string campaign_id = 2;</code>
+       * @return The bytes for campaignId.
+       */
+      public com.google.protobuf.ByteString
+          getCampaignIdBytes() {
+        java.lang.Object ref = campaignId_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          campaignId_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Id of the free bet's campaign in the operator's system.
+       * </pre>
+       *
+       * <code>string campaign_id = 2;</code>
+       * @param value The campaignId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCampaignId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        campaignId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Id of the free bet's campaign in the operator's system.
+       * </pre>
+       *
+       * <code>string campaign_id = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCampaignId() {
+        campaignId_ = getDefaultInstance().getCampaignId();
+        bitField0_ = (bitField0_ & ~0x00000002);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Id of the free bet's campaign in the operator's system.
+       * </pre>
+       *
+       * <code>string campaign_id = 2;</code>
+       * @param value The bytes for campaignId to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCampaignIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        campaignId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+
+      private int payoutRule_ = 0;
+      /**
+       * <pre>
+       * What a win pays under the campaign.
+       * </pre>
+       *
+       * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+       * @return The enum numeric value on the wire for payoutRule.
+       */
+      @java.lang.Override public int getPayoutRuleValue() {
+        return payoutRule_;
+      }
+      /**
+       * <pre>
+       * What a win pays under the campaign.
+       * </pre>
+       *
+       * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+       * @param value The enum numeric value on the wire for payoutRule to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPayoutRuleValue(int value) {
+        payoutRule_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What a win pays under the campaign.
+       * </pre>
+       *
+       * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+       * @return The payoutRule.
+       */
+      @java.lang.Override
+      public com.oddin.ots.Enums.FreeBetPayoutRule getPayoutRule() {
+        com.oddin.ots.Enums.FreeBetPayoutRule result = com.oddin.ots.Enums.FreeBetPayoutRule.forNumber(payoutRule_);
+        return result == null ? com.oddin.ots.Enums.FreeBetPayoutRule.UNRECOGNIZED : result;
+      }
+      /**
+       * <pre>
+       * What a win pays under the campaign.
+       * </pre>
+       *
+       * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+       * @param value The payoutRule to set.
+       * @return This builder for chaining.
+       */
+      public Builder setPayoutRule(com.oddin.ots.Enums.FreeBetPayoutRule value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000004;
+        payoutRule_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * What a win pays under the campaign.
+       * </pre>
+       *
+       * <code>.ots.enums.FreeBetPayoutRule payout_rule = 3;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearPayoutRule() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        payoutRule_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:ots.BetFreeBet)
+    }
+
+    // @@protoc_insertion_point(class_scope:ots.BetFreeBet)
+    private static final com.oddin.ots.TicketOuterClass.BetFreeBet DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.oddin.ots.TicketOuterClass.BetFreeBet();
+    }
+
+    public static com.oddin.ots.TicketOuterClass.BetFreeBet getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<BetFreeBet>
+        PARSER = new com.google.protobuf.AbstractParser<BetFreeBet>() {
+      @java.lang.Override
+      public BetFreeBet parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<BetFreeBet> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<BetFreeBet> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.oddin.ots.TicketOuterClass.BetFreeBet getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -24685,6 +25857,11 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_ots_BetBonus_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ots_BetFreeBet_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_ots_BetFreeBet_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ots_TicketState_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -24788,68 +25965,72 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       "\022(\n\002ip\030\002 \001(\0132\034.google.protobuf.StringVal" +
       "ue\022/\n\tdevice_id\030\003 \001(\0132\034.google.protobuf." +
       "StringValue\022\020\n\010language\030\004 \001(\t\022.\n\010nicknam" +
-      "e\030\005 \001(\0132\034.google.protobuf.StringValue\"\213\002" +
+      "e\030\005 \001(\0132\034.google.protobuf.StringValue\"\256\002" +
       "\n\003Bet\022(\n\002id\030\001 \001(\0132\034.google.protobuf.Stri" +
       "ngValue\022\034\n\005bonus\030\002 \001(\0132\r.ots.BetBonus\022\034\n" +
       "\005stake\030\003 \001(\0132\r.ots.BetStake\0224\n\nreoffer_i" +
       "d\030\004 \001(\0132\034.google.protobuf.StringValueB\002\030" +
       "\001\0220\n\ntotal_wins\030\005 \001(\0132\034.google.protobuf." +
       "UInt64Value\022\017\n\007systems\030\006 \003(\r\022%\n\nselectio" +
-      "ns\030\007 \003(\0132\021.ots.BetSelection\"\032\n\014BetSelect" +
-      "ion\022\n\n\002id\030\001 \001(\t\"@\n\010BetStake\022\r\n\005value\030\001 \001" +
-      "(\004\022%\n\004type\030\002 \001(\0162\027.ots.enums.BetStakeTyp" +
-      "e\"g\n\010BetBonus\022\r\n\005value\030\001 \001(\004\022%\n\004type\030\002 \001" +
-      "(\0162\027.ots.enums.BetBonusType\022%\n\004mode\030\003 \001(" +
-      "\0162\027.ots.enums.BetBonusMode\"\310\005\n\013TicketSta" +
-      "te\022\n\n\002id\030\001 \001(\t\0222\n\rticket_status\030\002 \001(\0162\033." +
-      "ots.enums.AcceptanceStatus\022.\n\rreject_rea" +
-      "son\030\003 \001(\0132\027.ots.TicketRejectReason\022/\n\010be" +
-      "t_info\030\004 \003(\0132\035.ots.TicketState.BetInfoEn" +
-      "try\022;\n\016selection_info\030\007 \003(\0132#.ots.Ticket" +
-      "State.SelectionInfoEntry\0223\n\rexchange_rat" +
-      "e\030\005 \001(\0132\034.google.protobuf.UInt64Value\022B\n" +
-      "\022auto_accepted_odds\030\006 \003(\0132&.ots.TicketSt" +
-      "ate.AutoAcceptedOddsEntry\022%\n\007reoffer\030\010 \001" +
-      "(\0132\024.ots.ResponseReoffer\022\022\n\ntotal_odds\030\t" +
-      " \001(\004\0223\n\rpending_delay\030\n \001(\0132\034.google.pro" +
-      "tobuf.UInt32Value\032J\n\014BetInfoEntry\022\013\n\003key" +
-      "\030\001 \001(\t\022)\n\005value\030\002 \001(\0132\032.ots.TicketRespon" +
-      "seBetInfo:\0028\001\032V\n\022SelectionInfoEntry\022\013\n\003k" +
-      "ey\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 .ots.TicketSele" +
-      "ctionRejectReason:\0028\001\032N\n\025AutoAcceptedOdd" +
-      "sEntry\022\013\n\003key\030\001 \001(\t\022$\n\005value\030\002 \001(\0132\025.ots" +
-      ".AutoAcceptedOdds:\0028\001\"I\n\020AutoAcceptedOdd" +
-      "s\022\n\n\002id\030\001 \001(\t\022\026\n\016requested_odds\030\002 \001(\004\022\021\n" +
-      "\tused_odds\030\003 \001(\004\"\334\002\n\022TicketRejectReason\022" +
-      "*\n\004code\030\001 \001(\0162\034.ots.TicketRejectReason.C" +
-      "ode\022\017\n\007message\030\002 \001(\t\"\210\002\n\004Code\022\024\n\020CODE_UN" +
-      "SPECIFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_I" +
-      "NVALID_ARGUMENT\020\002\022\027\n\023CODE_ALREADY_EXISTS" +
-      "\020\003\022\026\n\022CODE_STAKE_TOO_LOW\020\004\022\027\n\023CODE_STAKE" +
-      "_TOO_HIGH\020\005\022\034\n\030CODE_MAX_PAYOUT_BREACHED\020" +
-      "\006\022\034\n\030CODE_BETS_NOT_ACCEPTABLE\020\007\022\"\n\036CODE_" +
-      "SELECTIONS_NOT_ACCEPTABLE\020\010\022\022\n\016CODE_NOT_" +
-      "FOUND\020\t\"\221\003\n\025TicketBetRejectReason\022-\n\004cod" +
-      "e\030\001 \001(\0162\037.ots.TicketBetRejectReason.Code" +
-      "\022\017\n\007message\030\002 \001(\t\"\267\002\n\004Code\022\024\n\020CODE_UNSPE" +
-      "CIFIED\020\000\022\025\n\021CODE_ODDS_CHANGED\020\001\022\035\n\031CODE_" +
-      "SELECTION_NOT_ACTIVE\020\002\022\026\n\022CODE_STAKE_TOO" +
-      "_LOW\020\003\022\027\n\023CODE_STAKE_TOO_HIGH\020\004\022\034\n\030CODE_" +
-      "MAX_PAYOUT_BREACHED\020\005\022\"\n\036CODE_MARKET_LIA" +
-      "BILITY_BREACHED\020\006\022\"\n\036CODE_BETTOR_LIABILI" +
-      "TY_BREACHED\020\007\022!\n\035CODE_EVENT_LIABILITY_BR" +
-      "EACHED\020\010\022)\n%CODE_MARKET_BETTOR_LIABILITY" +
-      "_BREACHED\020\t\"\221\001\n\025TicketResponseBetInfo\022\n\n" +
-      "\002id\030\001 \001(\t\0221\n\rreject_reason\030\002 \001(\0132\032.ots.T" +
-      "icketBetRejectReason\022%\n\007reoffer\030\003 \001(\0132\024." +
-      "ots.ResponseReoffer\022\022\n\ntotal_odds\030\004 \001(\004\"" +
-      "\307\001\n\033TicketSelectionRejectReason\0223\n\004code\030" +
-      "\001 \001(\0162%.ots.TicketSelectionRejectReason." +
-      "Code\022\017\n\007message\030\002 \001(\t\"b\n\004Code\022\024\n\020CODE_UN" +
-      "SPECIFIED\020\000\022\025\n\021CODE_ODDS_CHANGED\020\001\022\023\n\017CO" +
-      "DE_NOT_ACTIVE\020\002\022\030\n\024CODE_NOT_INDEPENDENT\020" +
-      "\003\" \n\017ResponseReoffer\022\r\n\005stake\030\001 \001(\004B\035\n\rc" +
-      "om.oddin.otsZ\014oddin.gg/otsb\006proto3"
+      "ns\030\007 \003(\0132\021.ots.BetSelection\022!\n\010free_bet\030" +
+      "\010 \001(\0132\017.ots.BetFreeBet\"\032\n\014BetSelection\022\n" +
+      "\n\002id\030\001 \001(\t\"@\n\010BetStake\022\r\n\005value\030\001 \001(\004\022%\n" +
+      "\004type\030\002 \001(\0162\027.ots.enums.BetStakeType\"g\n\010" +
+      "BetBonus\022\r\n\005value\030\001 \001(\004\022%\n\004type\030\002 \001(\0162\027." +
+      "ots.enums.BetBonusType\022%\n\004mode\030\003 \001(\0162\027.o" +
+      "ts.enums.BetBonusMode\"`\n\nBetFreeBet\022\n\n\002i" +
+      "d\030\001 \001(\t\022\023\n\013campaign_id\030\002 \001(\t\0221\n\013payout_r" +
+      "ule\030\003 \001(\0162\034.ots.enums.FreeBetPayoutRule\"" +
+      "\310\005\n\013TicketState\022\n\n\002id\030\001 \001(\t\0222\n\rticket_st" +
+      "atus\030\002 \001(\0162\033.ots.enums.AcceptanceStatus\022" +
+      ".\n\rreject_reason\030\003 \001(\0132\027.ots.TicketRejec" +
+      "tReason\022/\n\010bet_info\030\004 \003(\0132\035.ots.TicketSt" +
+      "ate.BetInfoEntry\022;\n\016selection_info\030\007 \003(\013" +
+      "2#.ots.TicketState.SelectionInfoEntry\0223\n" +
+      "\rexchange_rate\030\005 \001(\0132\034.google.protobuf.U" +
+      "Int64Value\022B\n\022auto_accepted_odds\030\006 \003(\0132&" +
+      ".ots.TicketState.AutoAcceptedOddsEntry\022%" +
+      "\n\007reoffer\030\010 \001(\0132\024.ots.ResponseReoffer\022\022\n" +
+      "\ntotal_odds\030\t \001(\004\0223\n\rpending_delay\030\n \001(\013" +
+      "2\034.google.protobuf.UInt32Value\032J\n\014BetInf" +
+      "oEntry\022\013\n\003key\030\001 \001(\t\022)\n\005value\030\002 \001(\0132\032.ots" +
+      ".TicketResponseBetInfo:\0028\001\032V\n\022SelectionI" +
+      "nfoEntry\022\013\n\003key\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 .o" +
+      "ts.TicketSelectionRejectReason:\0028\001\032N\n\025Au" +
+      "toAcceptedOddsEntry\022\013\n\003key\030\001 \001(\t\022$\n\005valu" +
+      "e\030\002 \001(\0132\025.ots.AutoAcceptedOdds:\0028\001\"I\n\020Au" +
+      "toAcceptedOdds\022\n\n\002id\030\001 \001(\t\022\026\n\016requested_" +
+      "odds\030\002 \001(\004\022\021\n\tused_odds\030\003 \001(\004\"\334\002\n\022Ticket" +
+      "RejectReason\022*\n\004code\030\001 \001(\0162\034.ots.TicketR" +
+      "ejectReason.Code\022\017\n\007message\030\002 \001(\t\"\210\002\n\004Co" +
+      "de\022\024\n\020CODE_UNSPECIFIED\020\000\022\021\n\rCODE_INTERNA" +
+      "L\020\001\022\031\n\025CODE_INVALID_ARGUMENT\020\002\022\027\n\023CODE_A" +
+      "LREADY_EXISTS\020\003\022\026\n\022CODE_STAKE_TOO_LOW\020\004\022" +
+      "\027\n\023CODE_STAKE_TOO_HIGH\020\005\022\034\n\030CODE_MAX_PAY" +
+      "OUT_BREACHED\020\006\022\034\n\030CODE_BETS_NOT_ACCEPTAB" +
+      "LE\020\007\022\"\n\036CODE_SELECTIONS_NOT_ACCEPTABLE\020\010" +
+      "\022\022\n\016CODE_NOT_FOUND\020\t\"\221\003\n\025TicketBetReject" +
+      "Reason\022-\n\004code\030\001 \001(\0162\037.ots.TicketBetReje" +
+      "ctReason.Code\022\017\n\007message\030\002 \001(\t\"\267\002\n\004Code\022" +
+      "\024\n\020CODE_UNSPECIFIED\020\000\022\025\n\021CODE_ODDS_CHANG" +
+      "ED\020\001\022\035\n\031CODE_SELECTION_NOT_ACTIVE\020\002\022\026\n\022C" +
+      "ODE_STAKE_TOO_LOW\020\003\022\027\n\023CODE_STAKE_TOO_HI" +
+      "GH\020\004\022\034\n\030CODE_MAX_PAYOUT_BREACHED\020\005\022\"\n\036CO" +
+      "DE_MARKET_LIABILITY_BREACHED\020\006\022\"\n\036CODE_B" +
+      "ETTOR_LIABILITY_BREACHED\020\007\022!\n\035CODE_EVENT" +
+      "_LIABILITY_BREACHED\020\010\022)\n%CODE_MARKET_BET" +
+      "TOR_LIABILITY_BREACHED\020\t\"\221\001\n\025TicketRespo" +
+      "nseBetInfo\022\n\n\002id\030\001 \001(\t\0221\n\rreject_reason\030" +
+      "\002 \001(\0132\032.ots.TicketBetRejectReason\022%\n\007reo" +
+      "ffer\030\003 \001(\0132\024.ots.ResponseReoffer\022\022\n\ntota" +
+      "l_odds\030\004 \001(\004\"\307\001\n\033TicketSelectionRejectRe" +
+      "ason\0223\n\004code\030\001 \001(\0162%.ots.TicketSelection" +
+      "RejectReason.Code\022\017\n\007message\030\002 \001(\t\"b\n\004Co" +
+      "de\022\024\n\020CODE_UNSPECIFIED\020\000\022\025\n\021CODE_ODDS_CH" +
+      "ANGED\020\001\022\023\n\017CODE_NOT_ACTIVE\020\002\022\030\n\024CODE_NOT" +
+      "_INDEPENDENT\020\003\" \n\017ResponseReoffer\022\r\n\005sta" +
+      "ke\030\001 \001(\004B\035\n\rcom.oddin.otsZ\014oddin.gg/otsb" +
+      "\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -24925,7 +26106,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
     internal_static_ots_Bet_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_Bet_descriptor,
-        new java.lang.String[] { "Id", "Bonus", "Stake", "ReofferId", "TotalWins", "Systems", "Selections", });
+        new java.lang.String[] { "Id", "Bonus", "Stake", "ReofferId", "TotalWins", "Systems", "Selections", "FreeBet", });
     internal_static_ots_BetSelection_descriptor =
       getDescriptor().getMessageTypes().get(9);
     internal_static_ots_BetSelection_fieldAccessorTable = new
@@ -24944,8 +26125,14 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_BetBonus_descriptor,
         new java.lang.String[] { "Value", "Type", "Mode", });
-    internal_static_ots_TicketState_descriptor =
+    internal_static_ots_BetFreeBet_descriptor =
       getDescriptor().getMessageTypes().get(12);
+    internal_static_ots_BetFreeBet_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_ots_BetFreeBet_descriptor,
+        new java.lang.String[] { "Id", "CampaignId", "PayoutRule", });
+    internal_static_ots_TicketState_descriptor =
+      getDescriptor().getMessageTypes().get(13);
     internal_static_ots_TicketState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketState_descriptor,
@@ -24969,37 +26156,37 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         internal_static_ots_TicketState_AutoAcceptedOddsEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
     internal_static_ots_AutoAcceptedOdds_descriptor =
-      getDescriptor().getMessageTypes().get(13);
+      getDescriptor().getMessageTypes().get(14);
     internal_static_ots_AutoAcceptedOdds_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_AutoAcceptedOdds_descriptor,
         new java.lang.String[] { "Id", "RequestedOdds", "UsedOdds", });
     internal_static_ots_TicketRejectReason_descriptor =
-      getDescriptor().getMessageTypes().get(14);
+      getDescriptor().getMessageTypes().get(15);
     internal_static_ots_TicketRejectReason_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketRejectReason_descriptor,
         new java.lang.String[] { "Code", "Message", });
     internal_static_ots_TicketBetRejectReason_descriptor =
-      getDescriptor().getMessageTypes().get(15);
+      getDescriptor().getMessageTypes().get(16);
     internal_static_ots_TicketBetRejectReason_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketBetRejectReason_descriptor,
         new java.lang.String[] { "Code", "Message", });
     internal_static_ots_TicketResponseBetInfo_descriptor =
-      getDescriptor().getMessageTypes().get(16);
+      getDescriptor().getMessageTypes().get(17);
     internal_static_ots_TicketResponseBetInfo_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketResponseBetInfo_descriptor,
         new java.lang.String[] { "Id", "RejectReason", "Reoffer", "TotalOdds", });
     internal_static_ots_TicketSelectionRejectReason_descriptor =
-      getDescriptor().getMessageTypes().get(17);
+      getDescriptor().getMessageTypes().get(18);
     internal_static_ots_TicketSelectionRejectReason_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketSelectionRejectReason_descriptor,
         new java.lang.String[] { "Code", "Message", });
     internal_static_ots_ResponseReoffer_descriptor =
-      getDescriptor().getMessageTypes().get(18);
+      getDescriptor().getMessageTypes().get(19);
     internal_static_ots_ResponseReoffer_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_ResponseReoffer_descriptor,

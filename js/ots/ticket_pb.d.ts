@@ -384,6 +384,11 @@ export class Bet extends jspb.Message {
   setSelectionsList(value: Array<BetSelection>): void;
   addSelections(value?: BetSelection, index?: number): BetSelection;
 
+  hasFreeBet(): boolean;
+  clearFreeBet(): void;
+  getFreeBet(): BetFreeBet | undefined;
+  setFreeBet(value?: BetFreeBet): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): Bet.AsObject;
   static toObject(includeInstance: boolean, msg: Bet): Bet.AsObject;
@@ -403,6 +408,7 @@ export namespace Bet {
     totalWins?: google_protobuf_wrappers_pb.UInt64Value.AsObject,
     systemsList: Array<number>,
     selectionsList: Array<BetSelection.AsObject>,
+    freeBet?: BetFreeBet.AsObject,
   }
 }
 
@@ -475,6 +481,34 @@ export namespace BetBonus {
     value: number,
     type: ots_enum_enums_pb.BetBonusTypeMap[keyof ots_enum_enums_pb.BetBonusTypeMap],
     mode: ots_enum_enums_pb.BetBonusModeMap[keyof ots_enum_enums_pb.BetBonusModeMap],
+  }
+}
+
+export class BetFreeBet extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getCampaignId(): string;
+  setCampaignId(value: string): void;
+
+  getPayoutRule(): ots_enum_enums_pb.FreeBetPayoutRuleMap[keyof ots_enum_enums_pb.FreeBetPayoutRuleMap];
+  setPayoutRule(value: ots_enum_enums_pb.FreeBetPayoutRuleMap[keyof ots_enum_enums_pb.FreeBetPayoutRuleMap]): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): BetFreeBet.AsObject;
+  static toObject(includeInstance: boolean, msg: BetFreeBet): BetFreeBet.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: BetFreeBet, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): BetFreeBet;
+  static deserializeBinaryFromReader(message: BetFreeBet, reader: jspb.BinaryReader): BetFreeBet;
+}
+
+export namespace BetFreeBet {
+  export type AsObject = {
+    id: string,
+    campaignId: string,
+    payoutRule: ots_enum_enums_pb.FreeBetPayoutRuleMap[keyof ots_enum_enums_pb.FreeBetPayoutRuleMap],
   }
 }
 
