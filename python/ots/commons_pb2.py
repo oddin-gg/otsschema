@@ -26,7 +26,7 @@ from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__
 from ots_schema.ots.enum import enums_pb2 as ots_dot_enum_dot_enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11ots/commons.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\">\n\x06Reason\x12#\n\x04\x63ode\x18\x01 \x01(\x0e\x32\x15.ots.enums.ReasonCode\x12\x0f\n\x07message\x18\x02 \x01(\t\"@\n\x0fStreamKeepalive\x12-\n\ttimestamp\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.TimestampB\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x11ots/commons.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\">\n\x06Reason\x12#\n\x04\x63ode\x18\x01 \x01(\x0e\x32\x15.ots.enums.ReasonCode\x12\x0f\n\x07message\x18\x02 \x01(\t\"@\n\x0fStreamKeepalive\x12-\n\ttimestamp\x18\x01 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"\xc7\x01\n\x1bTicketSelectionRejectReason\x12\x33\n\x04\x63ode\x18\x01 \x01(\x0e\x32%.ots.TicketSelectionRejectReason.Code\x12\x0f\n\x07message\x18\x02 \x01(\t\"b\n\x04\x43ode\x12\x14\n\x10\x43ODE_UNSPECIFIED\x10\x00\x12\x15\n\x11\x43ODE_ODDS_CHANGED\x10\x01\x12\x13\n\x0f\x43ODE_NOT_ACTIVE\x10\x02\x12\x18\n\x14\x43ODE_NOT_INDEPENDENT\x10\x03\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -38,4 +38,8 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_REASON']._serialized_end=143
   _globals['_STREAMKEEPALIVE']._serialized_start=145
   _globals['_STREAMKEEPALIVE']._serialized_end=209
+  _globals['_TICKETSELECTIONREJECTREASON']._serialized_start=212
+  _globals['_TICKETSELECTIONREJECTREASON']._serialized_end=411
+  _globals['_TICKETSELECTIONREJECTREASON_CODE']._serialized_start=313
+  _globals['_TICKETSELECTIONREJECTREASON_CODE']._serialized_end=411
 # @@protoc_insertion_point(module_scope)
