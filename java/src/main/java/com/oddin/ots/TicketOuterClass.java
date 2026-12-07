@@ -18109,7 +18109,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder setSequenceId(int value) {
-        
+
         sequenceId_ = value;
         bitField0_ |= 0x00000002;
         onChanged();

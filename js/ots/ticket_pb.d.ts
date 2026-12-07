@@ -29,6 +29,11 @@ export class TicketRequest extends jspb.Message {
   getMaxStake(): TicketMaxStake | undefined;
   setMaxStake(value?: TicketMaxStake): void;
 
+  hasEdit(): boolean;
+  clearEdit(): void;
+  getEdit(): TicketEdit | undefined;
+  setEdit(value?: TicketEdit): void;
+
   getDataCase(): TicketRequest.DataCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketRequest.AsObject;
@@ -46,6 +51,7 @@ export namespace TicketRequest {
     keepalive?: ots_commons_pb.StreamKeepalive.AsObject,
     cashout?: ots_ticket_cashout_pb.TicketCashout.AsObject,
     maxStake?: TicketMaxStake.AsObject,
+    edit?: TicketEdit.AsObject,
   }
 
   export enum DataCase {
@@ -54,6 +60,7 @@ export namespace TicketRequest {
     KEEPALIVE = 2,
     CASHOUT = 3,
     MAX_STAKE = 4,
+    EDIT = 5,
   }
 }
 
@@ -78,6 +85,11 @@ export class TicketResponse extends jspb.Message {
   getMaxStake(): TicketMaxStakeState | undefined;
   setMaxStake(value?: TicketMaxStakeState): void;
 
+  hasEdit(): boolean;
+  clearEdit(): void;
+  getEdit(): TicketEditState | undefined;
+  setEdit(value?: TicketEditState): void;
+
   getDataCase(): TicketResponse.DataCase;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketResponse.AsObject;
@@ -95,6 +107,7 @@ export namespace TicketResponse {
     keepalive?: ots_commons_pb.StreamKeepalive.AsObject,
     cashout?: ots_ticket_cashout_pb.TicketCashoutState.AsObject,
     maxStake?: TicketMaxStakeState.AsObject,
+    edit?: TicketEditState.AsObject,
   }
 
   export enum DataCase {
@@ -103,6 +116,7 @@ export namespace TicketResponse {
     KEEPALIVE = 2,
     CASHOUT = 3,
     MAX_STAKE = 4,
+    EDIT = 5,
   }
 }
 
@@ -152,6 +166,115 @@ export namespace TicketMaxStakeState {
     id: string,
     state?: TicketState.AsObject,
   }
+}
+
+export class TicketEdit extends jspb.Message {
+  getBaseRevision(): number;
+  setBaseRevision(value: number): void;
+
+  hasTicket(): boolean;
+  clearTicket(): void;
+  getTicket(): Ticket | undefined;
+  setTicket(value?: Ticket): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketEdit.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketEdit): TicketEdit.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketEdit, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketEdit;
+  static deserializeBinaryFromReader(message: TicketEdit, reader: jspb.BinaryReader): TicketEdit;
+}
+
+export namespace TicketEdit {
+  export type AsObject = {
+    baseRevision: number,
+    ticket?: Ticket.AsObject,
+  }
+}
+
+export class TicketEditState extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getStatus(): ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap];
+  setStatus(value: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap]): void;
+
+  hasRejectReason(): boolean;
+  clearRejectReason(): void;
+  getRejectReason(): TicketEditRejectReason | undefined;
+  setRejectReason(value?: TicketEditRejectReason): void;
+
+  getSelectionInfoMap(): jspb.Map<string, TicketSelectionRejectReason>;
+  clearSelectionInfoMap(): void;
+  hasRevision(): boolean;
+  clearRevision(): void;
+  getRevision(): google_protobuf_wrappers_pb.UInt32Value | undefined;
+  setRevision(value?: google_protobuf_wrappers_pb.UInt32Value): void;
+
+  getTotalOdds(): number;
+  setTotalOdds(value: number): void;
+
+  getAutoAcceptedOddsMap(): jspb.Map<string, AutoAcceptedOdds>;
+  clearAutoAcceptedOddsMap(): void;
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketEditState.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketEditState): TicketEditState.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketEditState, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketEditState;
+  static deserializeBinaryFromReader(message: TicketEditState, reader: jspb.BinaryReader): TicketEditState;
+}
+
+export namespace TicketEditState {
+  export type AsObject = {
+    id: string,
+    status: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap],
+    rejectReason?: TicketEditRejectReason.AsObject,
+    selectionInfoMap: Array<[string, TicketSelectionRejectReason.AsObject]>,
+    revision?: google_protobuf_wrappers_pb.UInt32Value.AsObject,
+    totalOdds: number,
+    autoAcceptedOddsMap: Array<[string, AutoAcceptedOdds.AsObject]>,
+  }
+}
+
+export class TicketEditRejectReason extends jspb.Message {
+  getCode(): TicketEditRejectReason.CodeMap[keyof TicketEditRejectReason.CodeMap];
+  setCode(value: TicketEditRejectReason.CodeMap[keyof TicketEditRejectReason.CodeMap]): void;
+
+  getMessage(): string;
+  setMessage(value: string): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketEditRejectReason.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketEditRejectReason): TicketEditRejectReason.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketEditRejectReason, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketEditRejectReason;
+  static deserializeBinaryFromReader(message: TicketEditRejectReason, reader: jspb.BinaryReader): TicketEditRejectReason;
+}
+
+export namespace TicketEditRejectReason {
+  export type AsObject = {
+    code: TicketEditRejectReason.CodeMap[keyof TicketEditRejectReason.CodeMap],
+    message: string,
+  }
+
+  export interface CodeMap {
+    CODE_UNSPECIFIED: 0;
+    CODE_INTERNAL: 1;
+    CODE_INVALID_ARGUMENT: 2;
+    CODE_NOT_FOUND: 3;
+    CODE_NOT_EDITABLE: 4;
+    CODE_STALE_REVISION: 5;
+    CODE_SELECTIONS_NOT_ACCEPTABLE: 6;
+    CODE_NOT_ACCEPTABLE: 7;
+  }
+
+  export const Code: CodeMap;
 }
 
 export class Ticket extends jspb.Message {

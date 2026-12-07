@@ -327,6 +327,9 @@ export class TicketResultState extends jspb.Message {
   getTicketResultStateType(): ots_enum_enums_pb.TicketResultStateTypeMap[keyof ots_enum_enums_pb.TicketResultStateTypeMap];
   setTicketResultStateType(value: ots_enum_enums_pb.TicketResultStateTypeMap[keyof ots_enum_enums_pb.TicketResultStateTypeMap]): void;
 
+  getRevision(): number;
+  setRevision(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketResultState.AsObject;
   static toObject(includeInstance: boolean, msg: TicketResultState): TicketResultState.AsObject;
@@ -351,6 +354,7 @@ export namespace TicketResultState {
     error?: TicketResultError.AsObject,
     modifiedAt?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     ticketResultStateType: ots_enum_enums_pb.TicketResultStateTypeMap[keyof ots_enum_enums_pb.TicketResultStateTypeMap],
+    revision: number,
   }
 }
 
