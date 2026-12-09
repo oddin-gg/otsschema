@@ -26,7 +26,7 @@ from google.protobuf import timestamp_pb2 as google_dot_protobuf_dot_timestamp__
 from ots_schema.ots.enum import enums_pb2 as ots_dot_enum_dot_enums__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17ots/ticket_cancel.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\"\xe3\x01\n\x13TicketCancelRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12.\n\rcancel_reason\x18\x02 \x01(\x0e\x32\x17.ots.enums.CancelReason\x12\x1c\n\x14\x63\x61ncel_reason_detail\x18\x03 \x01(\t\x12-\n\ttimestamp\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x16\n\x0e\x63\x61ncel_percent\x18\x05 \x01(\r\x12+\n\x0f\x63\x61ncel_bet_info\x18\x06 \x03(\x0b\x32\x12.ots.CancelBetInfo\"3\n\rCancelBetInfo\x12\n\n\x02id\x18\x01 \x01(\t\x12\x16\n\x0e\x63\x61ncel_percent\x18\x02 \x01(\r\"\xa8\x01\n\x14TicketCancelResponse\x12+\n\x06status\x18\x01 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x41\n\x17\x63\x61ncel_rejection_reason\x18\x02 \x01(\x0e\x32 .ots.enums.CancelRejectionReason\x12 \n\x18\x63\x61ncel_rejection_message\x18\x03 \x01(\tB\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x17ots/ticket_cancel.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\"\xe3\x01\n\x13TicketCancelRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12.\n\rcancel_reason\x18\x02 \x01(\x0e\x32\x17.ots.enums.CancelReason\x12\x1c\n\x14\x63\x61ncel_reason_detail\x18\x03 \x01(\t\x12-\n\ttimestamp\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x16\n\x0e\x63\x61ncel_percent\x18\x05 \x01(\r\x12+\n\x0f\x63\x61ncel_bet_info\x18\x06 \x03(\x0b\x32\x12.ots.CancelBetInfo\"3\n\rCancelBetInfo\x12\n\n\x02id\x18\x01 \x01(\t\x12\x16\n\x0e\x63\x61ncel_percent\x18\x02 \x01(\r\"\xc1\x01\n\x14TicketCancelResponse\x12+\n\x06status\x18\x01 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x41\n\x17\x63\x61ncel_rejection_reason\x18\x02 \x01(\x0e\x32 .ots.enums.CancelRejectionReason\x12 \n\x18\x63\x61ncel_rejection_message\x18\x03 \x01(\t\x12\x17\n\x0bsequence_id\x18\x04 \x01(\rB\x02\x18\x01\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -34,10 +34,12 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'ots.ticket_cancel_pb2', _gl
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\rcom.oddin.otsZ\014oddin.gg/ots'
+  _globals['_TICKETCANCELRESPONSE'].fields_by_name['sequence_id']._loaded_options = None
+  _globals['_TICKETCANCELRESPONSE'].fields_by_name['sequence_id']._serialized_options = b'\030\001'
   _globals['_TICKETCANCELREQUEST']._serialized_start=88
   _globals['_TICKETCANCELREQUEST']._serialized_end=315
   _globals['_CANCELBETINFO']._serialized_start=317
   _globals['_CANCELBETINFO']._serialized_end=368
   _globals['_TICKETCANCELRESPONSE']._serialized_start=371
-  _globals['_TICKETCANCELRESPONSE']._serialized_end=539
+  _globals['_TICKETCANCELRESPONSE']._serialized_end=564
 # @@protoc_insertion_point(module_scope)

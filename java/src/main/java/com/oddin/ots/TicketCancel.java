@@ -2512,6 +2512,20 @@ public final class TicketCancel {
      */
     com.google.protobuf.ByteString
         getCancelRejectionMessageBytes();
+
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+     * @deprecated ots.TicketCancelResponse.sequence_id is deprecated.
+     *     See ots/ticket_cancel.proto;l=51
+     * @return The sequenceId.
+     */
+    @java.lang.Deprecated int getSequenceId();
   }
   /**
    * Protobuf type {@code ots.TicketCancelResponse}
@@ -2655,6 +2669,25 @@ public final class TicketCancel {
       }
     }
 
+    public static final int SEQUENCE_ID_FIELD_NUMBER = 4;
+    private int sequenceId_ = 0;
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+     * @deprecated ots.TicketCancelResponse.sequence_id is deprecated.
+     *     See ots/ticket_cancel.proto;l=51
+     * @return The sequenceId.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated public int getSequenceId() {
+      return sequenceId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -2678,6 +2711,9 @@ public final class TicketCancel {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(cancelRejectionMessage_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 3, cancelRejectionMessage_);
       }
+      if (sequenceId_ != 0) {
+        output.writeUInt32(4, sequenceId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -2698,6 +2734,10 @@ public final class TicketCancel {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(cancelRejectionMessage_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(3, cancelRejectionMessage_);
       }
+      if (sequenceId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, sequenceId_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -2717,6 +2757,8 @@ public final class TicketCancel {
       if (cancelRejectionReason_ != other.cancelRejectionReason_) return false;
       if (!getCancelRejectionMessage()
           .equals(other.getCancelRejectionMessage())) return false;
+      if (getSequenceId()
+          != other.getSequenceId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -2734,6 +2776,8 @@ public final class TicketCancel {
       hash = (53 * hash) + cancelRejectionReason_;
       hash = (37 * hash) + CANCEL_REJECTION_MESSAGE_FIELD_NUMBER;
       hash = (53 * hash) + getCancelRejectionMessage().hashCode();
+      hash = (37 * hash) + SEQUENCE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSequenceId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -2866,6 +2910,7 @@ public final class TicketCancel {
         status_ = 0;
         cancelRejectionReason_ = 0;
         cancelRejectionMessage_ = "";
+        sequenceId_ = 0;
         return this;
       }
 
@@ -2907,6 +2952,9 @@ public final class TicketCancel {
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
           result.cancelRejectionMessage_ = cancelRejectionMessage_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
+          result.sequenceId_ = sequenceId_;
         }
       }
 
@@ -2965,6 +3013,9 @@ public final class TicketCancel {
           bitField0_ |= 0x00000004;
           onChanged();
         }
+        if (other.getSequenceId() != 0) {
+          setSequenceId(other.getSequenceId());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -3006,6 +3057,11 @@ public final class TicketCancel {
                 bitField0_ |= 0x00000004;
                 break;
               } // case 26
+              case 32: {
+                sequenceId_ = input.readUInt32();
+                bitField0_ |= 0x00000008;
+                break;
+              } // case 32
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -3260,6 +3316,62 @@ public final class TicketCancel {
         onChanged();
         return this;
       }
+
+      private int sequenceId_ ;
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCancelResponse.sequence_id is deprecated.
+       *     See ots/ticket_cancel.proto;l=51
+       * @return The sequenceId.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated public int getSequenceId() {
+        return sequenceId_;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCancelResponse.sequence_id is deprecated.
+       *     See ots/ticket_cancel.proto;l=51
+       * @param value The sequenceId to set.
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder setSequenceId(int value) {
+        
+        sequenceId_ = value;
+        bitField0_ |= 0x00000008;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCancelResponse.sequence_id is deprecated.
+       *     See ots/ticket_cancel.proto;l=51
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder clearSequenceId() {
+        bitField0_ = (bitField0_ & ~0x00000008);
+        sequenceId_ = 0;
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -3357,12 +3469,13 @@ public final class TicketCancel {
       "estamp\022\026\n\016cancel_percent\030\005 \001(\r\022+\n\017cancel" +
       "_bet_info\030\006 \003(\0132\022.ots.CancelBetInfo\"3\n\rC" +
       "ancelBetInfo\022\n\n\002id\030\001 \001(\t\022\026\n\016cancel_perce" +
-      "nt\030\002 \001(\r\"\250\001\n\024TicketCancelResponse\022+\n\006sta" +
+      "nt\030\002 \001(\r\"\301\001\n\024TicketCancelResponse\022+\n\006sta" +
       "tus\030\001 \001(\0162\033.ots.enums.AcceptanceStatus\022A" +
       "\n\027cancel_rejection_reason\030\002 \001(\0162 .ots.en" +
       "ums.CancelRejectionReason\022 \n\030cancel_reje" +
-      "ction_message\030\003 \001(\tB\035\n\rcom.oddin.otsZ\014od" +
-      "din.gg/otsb\006proto3"
+      "ction_message\030\003 \001(\t\022\027\n\013sequence_id\030\004 \001(\r" +
+      "B\002\030\001B\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006pro" +
+      "to3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -3387,7 +3500,7 @@ public final class TicketCancel {
     internal_static_ots_TicketCancelResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketCancelResponse_descriptor,
-        new java.lang.String[] { "Status", "CancelRejectionReason", "CancelRejectionMessage", });
+        new java.lang.String[] { "Status", "CancelRejectionReason", "CancelRejectionMessage", "SequenceId", });
     com.google.protobuf.TimestampProto.getDescriptor();
     com.oddin.ots.Enums.getDescriptor();
   }

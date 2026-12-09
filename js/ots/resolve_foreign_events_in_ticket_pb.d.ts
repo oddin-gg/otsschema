@@ -45,6 +45,9 @@ export class ResolveForeignEventsInTicketResponse extends jspb.Message {
   getReason(): ots_commons_pb.Reason | undefined;
   setReason(value?: ots_commons_pb.Reason): void;
 
+  getSequenceId(): number;
+  setSequenceId(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): ResolveForeignEventsInTicketResponse.AsObject;
   static toObject(includeInstance: boolean, msg: ResolveForeignEventsInTicketResponse): ResolveForeignEventsInTicketResponse.AsObject;
@@ -59,6 +62,7 @@ export namespace ResolveForeignEventsInTicketResponse {
   export type AsObject = {
     status: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap],
     reason?: ots_commons_pb.Reason.AsObject,
+    sequenceId: number,
   }
 }
 

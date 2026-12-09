@@ -1261,6 +1261,20 @@ public final class TicketAck {
   public interface TicketAckResponseOrBuilder extends
       // @@protoc_insertion_point(interface_extends:ots.TicketAckResponse)
       com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 1 [deprecated = true];</code>
+     * @deprecated ots.TicketAckResponse.sequence_id is deprecated.
+     *     See ots/ticket_ack.proto;l=29
+     * @return The sequenceId.
+     */
+    @java.lang.Deprecated int getSequenceId();
   }
   /**
    * Protobuf type {@code ots.TicketAckResponse}
@@ -1302,6 +1316,25 @@ public final class TicketAck {
               com.oddin.ots.TicketAck.TicketAckResponse.class, com.oddin.ots.TicketAck.TicketAckResponse.Builder.class);
     }
 
+    public static final int SEQUENCE_ID_FIELD_NUMBER = 1;
+    private int sequenceId_ = 0;
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 1 [deprecated = true];</code>
+     * @deprecated ots.TicketAckResponse.sequence_id is deprecated.
+     *     See ots/ticket_ack.proto;l=29
+     * @return The sequenceId.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated public int getSequenceId() {
+      return sequenceId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1316,6 +1349,9 @@ public final class TicketAck {
     @java.lang.Override
     public void writeTo(com.google.protobuf.CodedOutputStream output)
                         throws java.io.IOException {
+      if (sequenceId_ != 0) {
+        output.writeUInt32(1, sequenceId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1325,6 +1361,10 @@ public final class TicketAck {
       if (size != -1) return size;
 
       size = 0;
+      if (sequenceId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(1, sequenceId_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -1340,6 +1380,8 @@ public final class TicketAck {
       }
       com.oddin.ots.TicketAck.TicketAckResponse other = (com.oddin.ots.TicketAck.TicketAckResponse) obj;
 
+      if (getSequenceId()
+          != other.getSequenceId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -1351,6 +1393,8 @@ public final class TicketAck {
       }
       int hash = 41;
       hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + SEQUENCE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSequenceId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -1479,6 +1523,8 @@ public final class TicketAck {
       @java.lang.Override
       public Builder clear() {
         super.clear();
+        bitField0_ = 0;
+        sequenceId_ = 0;
         return this;
       }
 
@@ -1505,8 +1551,16 @@ public final class TicketAck {
       @java.lang.Override
       public com.oddin.ots.TicketAck.TicketAckResponse buildPartial() {
         com.oddin.ots.TicketAck.TicketAckResponse result = new com.oddin.ots.TicketAck.TicketAckResponse(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartial0(com.oddin.ots.TicketAck.TicketAckResponse result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.sequenceId_ = sequenceId_;
+        }
       }
 
       @java.lang.Override
@@ -1553,6 +1607,9 @@ public final class TicketAck {
 
       public Builder mergeFrom(com.oddin.ots.TicketAck.TicketAckResponse other) {
         if (other == com.oddin.ots.TicketAck.TicketAckResponse.getDefaultInstance()) return this;
+        if (other.getSequenceId() != 0) {
+          setSequenceId(other.getSequenceId());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -1579,6 +1636,11 @@ public final class TicketAck {
               case 0:
                 done = true;
                 break;
+              case 8: {
+                sequenceId_ = input.readUInt32();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 8
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1592,6 +1654,63 @@ public final class TicketAck {
         } finally {
           onChanged();
         } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private int sequenceId_ ;
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 1 [deprecated = true];</code>
+       * @deprecated ots.TicketAckResponse.sequence_id is deprecated.
+       *     See ots/ticket_ack.proto;l=29
+       * @return The sequenceId.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated public int getSequenceId() {
+        return sequenceId_;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 1 [deprecated = true];</code>
+       * @deprecated ots.TicketAckResponse.sequence_id is deprecated.
+       *     See ots/ticket_ack.proto;l=29
+       * @param value The sequenceId to set.
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder setSequenceId(int value) {
+        
+        sequenceId_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 1 [deprecated = true];</code>
+       * @deprecated ots.TicketAckResponse.sequence_id is deprecated.
+       *     See ots/ticket_ack.proto;l=29
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder clearSequenceId() {
+        bitField0_ = (bitField0_ & ~0x00000001);
+        sequenceId_ = 0;
+        onChanged();
         return this;
       }
       @java.lang.Override
@@ -1683,9 +1802,9 @@ public final class TicketAck {
       "st\022\n\n\002id\030\001 \001(\t\022-\n\ttimestamp\030\002 \001(\0132\032.goog" +
       "le.protobuf.Timestamp\0226\n\021acceptance_stat" +
       "us\030\003 \001(\0162\033.ots.enums.AcceptanceStatus\022\033\n" +
-      "\006reason\030\004 \001(\0132\013.ots.Reason\"\023\n\021TicketAckR" +
-      "esponseB\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006" +
-      "proto3"
+      "\006reason\030\004 \001(\0132\013.ots.Reason\",\n\021TicketAckR" +
+      "esponse\022\027\n\013sequence_id\030\001 \001(\rB\002\030\001B\035\n\rcom." +
+      "oddin.otsZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1705,7 +1824,7 @@ public final class TicketAck {
     internal_static_ots_TicketAckResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketAckResponse_descriptor,
-        new java.lang.String[] { });
+        new java.lang.String[] { "SequenceId", });
     com.google.protobuf.TimestampProto.getDescriptor();
     com.oddin.ots.Enums.getDescriptor();
     com.oddin.ots.Commons.getDescriptor();

@@ -289,6 +289,9 @@ export class TicketResultState extends jspb.Message {
   getId(): string;
   setId(value: string): void;
 
+  getSequenceId(): number;
+  setSequenceId(value: number): void;
+
   getTicketStatus(): ots_enum_enums_pb.ResultingStatusMap[keyof ots_enum_enums_pb.ResultingStatusMap];
   setTicketStatus(value: ots_enum_enums_pb.ResultingStatusMap[keyof ots_enum_enums_pb.ResultingStatusMap]): void;
 
@@ -337,6 +340,7 @@ export class TicketResultState extends jspb.Message {
 export namespace TicketResultState {
   export type AsObject = {
     id: string,
+    sequenceId: number,
     ticketStatus: ots_enum_enums_pb.ResultingStatusMap[keyof ots_enum_enums_pb.ResultingStatusMap],
     wonAmount?: google_protobuf_wrappers_pb.UInt64Value.AsObject,
     betInfoMap: Array<[string, TicketResultStateBetInfo.AsObject]>,

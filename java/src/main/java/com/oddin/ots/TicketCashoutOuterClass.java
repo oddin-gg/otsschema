@@ -964,6 +964,20 @@ public final class TicketCashoutOuterClass {
 
     /**
      * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+     * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
+     *     See ots/ticket_cashout.proto;l=47
+     * @return The sequenceId.
+     */
+    @java.lang.Deprecated int getSequenceId();
+
+    /**
+     * <pre>
      * Acceptance status - REJECTED | ACCEPTED. PENDING is not used.
      * </pre>
      *
@@ -1097,6 +1111,25 @@ public final class TicketCashoutOuterClass {
       }
     }
 
+    public static final int SEQUENCE_ID_FIELD_NUMBER = 4;
+    private int sequenceId_ = 0;
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+     * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
+     *     See ots/ticket_cashout.proto;l=47
+     * @return The sequenceId.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated public int getSequenceId() {
+      return sequenceId_;
+    }
+
     public static final int TICKET_STATUS_FIELD_NUMBER = 2;
     private int ticketStatus_ = 0;
     /**
@@ -1184,6 +1217,9 @@ public final class TicketCashoutOuterClass {
       if (rejectReason_ != null) {
         output.writeMessage(3, getRejectReason());
       }
+      if (sequenceId_ != 0) {
+        output.writeUInt32(4, sequenceId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1204,6 +1240,10 @@ public final class TicketCashoutOuterClass {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(3, getRejectReason());
       }
+      if (sequenceId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(4, sequenceId_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -1221,6 +1261,8 @@ public final class TicketCashoutOuterClass {
 
       if (!getId()
           .equals(other.getId())) return false;
+      if (getSequenceId()
+          != other.getSequenceId()) return false;
       if (ticketStatus_ != other.ticketStatus_) return false;
       if (hasRejectReason() != other.hasRejectReason()) return false;
       if (hasRejectReason()) {
@@ -1240,6 +1282,8 @@ public final class TicketCashoutOuterClass {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + ID_FIELD_NUMBER;
       hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + SEQUENCE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSequenceId();
       hash = (37 * hash) + TICKET_STATUS_FIELD_NUMBER;
       hash = (53 * hash) + ticketStatus_;
       if (hasRejectReason()) {
@@ -1376,6 +1420,7 @@ public final class TicketCashoutOuterClass {
         super.clear();
         bitField0_ = 0;
         id_ = "";
+        sequenceId_ = 0;
         ticketStatus_ = 0;
         rejectReason_ = null;
         if (rejectReasonBuilder_ != null) {
@@ -1419,9 +1464,12 @@ public final class TicketCashoutOuterClass {
           result.id_ = id_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.ticketStatus_ = ticketStatus_;
+          result.sequenceId_ = sequenceId_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.ticketStatus_ = ticketStatus_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.rejectReason_ = rejectReasonBuilder_ == null
               ? rejectReason_
               : rejectReasonBuilder_.build();
@@ -1477,6 +1525,9 @@ public final class TicketCashoutOuterClass {
           bitField0_ |= 0x00000001;
           onChanged();
         }
+        if (other.getSequenceId() != 0) {
+          setSequenceId(other.getSequenceId());
+        }
         if (other.ticketStatus_ != 0) {
           setTicketStatusValue(other.getTicketStatusValue());
         }
@@ -1516,16 +1567,21 @@ public final class TicketCashoutOuterClass {
               } // case 10
               case 16: {
                 ticketStatus_ = input.readEnum();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 16
               case 26: {
                 input.readMessage(
                     getRejectReasonFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 26
+              case 32: {
+                sequenceId_ = input.readUInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 32
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1635,6 +1691,62 @@ public final class TicketCashoutOuterClass {
         return this;
       }
 
+      private int sequenceId_ ;
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
+       *     See ots/ticket_cashout.proto;l=47
+       * @return The sequenceId.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated public int getSequenceId() {
+        return sequenceId_;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
+       *     See ots/ticket_cashout.proto;l=47
+       * @param value The sequenceId to set.
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder setSequenceId(int value) {
+        
+        sequenceId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 4 [deprecated = true];</code>
+       * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
+       *     See ots/ticket_cashout.proto;l=47
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder clearSequenceId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sequenceId_ = 0;
+        onChanged();
+        return this;
+      }
+
       private int ticketStatus_ = 0;
       /**
        * <pre>
@@ -1658,7 +1770,7 @@ public final class TicketCashoutOuterClass {
        */
       public Builder setTicketStatusValue(int value) {
         ticketStatus_ = value;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -1688,7 +1800,7 @@ public final class TicketCashoutOuterClass {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         ticketStatus_ = value.getNumber();
         onChanged();
         return this;
@@ -1702,7 +1814,7 @@ public final class TicketCashoutOuterClass {
        * @return This builder for chaining.
        */
       public Builder clearTicketStatus() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000004);
         ticketStatus_ = 0;
         onChanged();
         return this;
@@ -1720,7 +1832,7 @@ public final class TicketCashoutOuterClass {
        * @return Whether the rejectReason field is set.
        */
       public boolean hasRejectReason() {
-        return ((bitField0_ & 0x00000004) != 0);
+        return ((bitField0_ & 0x00000008) != 0);
       }
       /**
        * <pre>
@@ -1753,7 +1865,7 @@ public final class TicketCashoutOuterClass {
         } else {
           rejectReasonBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -1771,7 +1883,7 @@ public final class TicketCashoutOuterClass {
         } else {
           rejectReasonBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -1784,7 +1896,7 @@ public final class TicketCashoutOuterClass {
        */
       public Builder mergeRejectReason(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason value) {
         if (rejectReasonBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) != 0) &&
+          if (((bitField0_ & 0x00000008) != 0) &&
             rejectReason_ != null &&
             rejectReason_ != com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.getDefaultInstance()) {
             getRejectReasonBuilder().mergeFrom(value);
@@ -1794,7 +1906,7 @@ public final class TicketCashoutOuterClass {
         } else {
           rejectReasonBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -1806,7 +1918,7 @@ public final class TicketCashoutOuterClass {
        * <code>.ots.TicketCashoutRejectReason reject_reason = 3;</code>
        */
       public Builder clearRejectReason() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         rejectReason_ = null;
         if (rejectReasonBuilder_ != null) {
           rejectReasonBuilder_.dispose();
@@ -1823,7 +1935,7 @@ public final class TicketCashoutOuterClass {
        * <code>.ots.TicketCashoutRejectReason reject_reason = 3;</code>
        */
       public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Builder getRejectReasonBuilder() {
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return getRejectReasonFieldBuilder().getBuilder();
       }
@@ -4905,21 +5017,22 @@ public final class TicketCashoutOuterClass {
       "IFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INVAL" +
       "ID_ARGUMENT\020\002\022\022\n\016CODE_NOT_FOUND\020\003\022\033\n\027COD" +
       "E_WRONG_TICKET_STAKE\020\004\022\034\n\030CODE_MAX_PAYOU" +
-      "T_BREACHED\020\005\"\213\001\n\022TicketCashoutState\022\n\n\002i" +
-      "d\030\001 \001(\t\0222\n\rticket_status\030\002 \001(\0162\033.ots.enu" +
-      "ms.AcceptanceStatus\0225\n\rreject_reason\030\003 \001" +
-      "(\0132\036.ots.TicketCashoutRejectReason\"f\n\nBe" +
-      "tCashout\022\n\n\002id\030\001 \001(\t\022\025\n\rcashout_stake\030\002 " +
-      "\001(\004\0225\n\017cashout_percent\030\003 \001(\0132\034.google.pr" +
-      "otobuf.UInt64Value\"\224\002\n\rTicketCashout\022\n\n\002" +
-      "id\030\001 \001(\t\022-\n\ttimestamp\030\002 \001(\0132\032.google.pro" +
-      "tobuf.Timestamp\0223\n\rcashout_stake\030\003 \001(\0132\034" +
-      ".google.protobuf.UInt64Value\0225\n\017cashout_" +
-      "percent\030\004 \001(\0132\034.google.protobuf.UInt64Va" +
-      "lue\022$\n\013bet_cashout\030\005 \003(\0132\017.ots.BetCashou" +
-      "t\0226\n\020stake_multiplier\030\006 \001(\0132\034.google.pro" +
-      "tobuf.UInt64ValueB\035\n\rcom.oddin.otsZ\014oddi" +
-      "n.gg/otsb\006proto3"
+      "T_BREACHED\020\005\"\244\001\n\022TicketCashoutState\022\n\n\002i" +
+      "d\030\001 \001(\t\022\027\n\013sequence_id\030\004 \001(\rB\002\030\001\0222\n\rtick" +
+      "et_status\030\002 \001(\0162\033.ots.enums.AcceptanceSt" +
+      "atus\0225\n\rreject_reason\030\003 \001(\0132\036.ots.Ticket" +
+      "CashoutRejectReason\"f\n\nBetCashout\022\n\n\002id\030" +
+      "\001 \001(\t\022\025\n\rcashout_stake\030\002 \001(\004\0225\n\017cashout_" +
+      "percent\030\003 \001(\0132\034.google.protobuf.UInt64Va" +
+      "lue\"\224\002\n\rTicketCashout\022\n\n\002id\030\001 \001(\t\022-\n\ttim" +
+      "estamp\030\002 \001(\0132\032.google.protobuf.Timestamp" +
+      "\0223\n\rcashout_stake\030\003 \001(\0132\034.google.protobu" +
+      "f.UInt64Value\0225\n\017cashout_percent\030\004 \001(\0132\034" +
+      ".google.protobuf.UInt64Value\022$\n\013bet_cash" +
+      "out\030\005 \003(\0132\017.ots.BetCashout\0226\n\020stake_mult" +
+      "iplier\030\006 \001(\0132\034.google.protobuf.UInt64Val" +
+      "ueB\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006proto" +
+      "3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -4939,7 +5052,7 @@ public final class TicketCashoutOuterClass {
     internal_static_ots_TicketCashoutState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketCashoutState_descriptor,
-        new java.lang.String[] { "Id", "TicketStatus", "RejectReason", });
+        new java.lang.String[] { "Id", "SequenceId", "TicketStatus", "RejectReason", });
     internal_static_ots_BetCashout_descriptor =
       getDescriptor().getMessageTypes().get(2);
     internal_static_ots_BetCashout_fieldAccessorTable = new

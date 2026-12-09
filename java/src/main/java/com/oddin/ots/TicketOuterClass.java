@@ -17561,6 +17561,20 @@ java.lang.String defaultValue) {
 
     /**
      * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 11 [deprecated = true];</code>
+     * @deprecated ots.TicketState.sequence_id is deprecated.
+     *     See ots/ticket.proto;l=207
+     * @return The sequenceId.
+     */
+    @java.lang.Deprecated int getSequenceId();
+
+    /**
+     * <pre>
      * Acceptance status - PENDING | REJECTED | ACCEPTED.
      * </pre>
      *
@@ -17961,6 +17975,25 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue);
       } else {
         return (com.google.protobuf.ByteString) ref;
       }
+    }
+
+    public static final int SEQUENCE_ID_FIELD_NUMBER = 11;
+    private int sequenceId_ = 0;
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 11 [deprecated = true];</code>
+     * @deprecated ots.TicketState.sequence_id is deprecated.
+     *     See ots/ticket.proto;l=207
+     * @return The sequenceId.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated public int getSequenceId() {
+      return sequenceId_;
     }
 
     public static final int TICKET_STATUS_FIELD_NUMBER = 2;
@@ -18494,6 +18527,9 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       if (pendingDelay_ != null) {
         output.writeMessage(10, getPendingDelay());
       }
+      if (sequenceId_ != 0) {
+        output.writeUInt32(11, sequenceId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -18560,6 +18596,10 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(10, getPendingDelay());
       }
+      if (sequenceId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(11, sequenceId_);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -18577,6 +18617,8 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
 
       if (!getId()
           .equals(other.getId())) return false;
+      if (getSequenceId()
+          != other.getSequenceId()) return false;
       if (ticketStatus_ != other.ticketStatus_) return false;
       if (hasRejectReason() != other.hasRejectReason()) return false;
       if (hasRejectReason()) {
@@ -18619,6 +18661,8 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       hash = (19 * hash) + getDescriptor().hashCode();
       hash = (37 * hash) + ID_FIELD_NUMBER;
       hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + SEQUENCE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSequenceId();
       hash = (37 * hash) + TICKET_STATUS_FIELD_NUMBER;
       hash = (53 * hash) + ticketStatus_;
       if (hasRejectReason()) {
@@ -18812,6 +18856,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         super.clear();
         bitField0_ = 0;
         id_ = "";
+        sequenceId_ = 0;
         ticketStatus_ = 0;
         rejectReason_ = null;
         if (rejectReasonBuilder_ != null) {
@@ -18874,39 +18919,42 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
           result.id_ = id_;
         }
         if (((from_bitField0_ & 0x00000002) != 0)) {
-          result.ticketStatus_ = ticketStatus_;
+          result.sequenceId_ = sequenceId_;
         }
         if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.ticketStatus_ = ticketStatus_;
+        }
+        if (((from_bitField0_ & 0x00000008) != 0)) {
           result.rejectReason_ = rejectReasonBuilder_ == null
               ? rejectReason_
               : rejectReasonBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000008) != 0)) {
+        if (((from_bitField0_ & 0x00000010) != 0)) {
           result.betInfo_ = internalGetBetInfo();
           result.betInfo_.makeImmutable();
         }
-        if (((from_bitField0_ & 0x00000010) != 0)) {
+        if (((from_bitField0_ & 0x00000020) != 0)) {
           result.selectionInfo_ = internalGetSelectionInfo();
           result.selectionInfo_.makeImmutable();
         }
-        if (((from_bitField0_ & 0x00000020) != 0)) {
+        if (((from_bitField0_ & 0x00000040) != 0)) {
           result.exchangeRate_ = exchangeRateBuilder_ == null
               ? exchangeRate_
               : exchangeRateBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000040) != 0)) {
+        if (((from_bitField0_ & 0x00000080) != 0)) {
           result.autoAcceptedOdds_ = internalGetAutoAcceptedOdds();
           result.autoAcceptedOdds_.makeImmutable();
         }
-        if (((from_bitField0_ & 0x00000080) != 0)) {
+        if (((from_bitField0_ & 0x00000100) != 0)) {
           result.reoffer_ = reofferBuilder_ == null
               ? reoffer_
               : reofferBuilder_.build();
         }
-        if (((from_bitField0_ & 0x00000100) != 0)) {
+        if (((from_bitField0_ & 0x00000200) != 0)) {
           result.totalOdds_ = totalOdds_;
         }
-        if (((from_bitField0_ & 0x00000200) != 0)) {
+        if (((from_bitField0_ & 0x00000400) != 0)) {
           result.pendingDelay_ = pendingDelayBuilder_ == null
               ? pendingDelay_
               : pendingDelayBuilder_.build();
@@ -18962,6 +19010,9 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
           bitField0_ |= 0x00000001;
           onChanged();
         }
+        if (other.getSequenceId() != 0) {
+          setSequenceId(other.getSequenceId());
+        }
         if (other.ticketStatus_ != 0) {
           setTicketStatusValue(other.getTicketStatusValue());
         }
@@ -18970,16 +19021,16 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         }
         internalGetMutableBetInfo().mergeFrom(
             other.internalGetBetInfo());
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         internalGetMutableSelectionInfo().mergeFrom(
             other.internalGetSelectionInfo());
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         if (other.hasExchangeRate()) {
           mergeExchangeRate(other.getExchangeRate());
         }
         internalGetMutableAutoAcceptedOdds().mergeFrom(
             other.internalGetAutoAcceptedOdds());
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         if (other.hasReoffer()) {
           mergeReoffer(other.getReoffer());
         }
@@ -19022,14 +19073,14 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
               } // case 10
               case 16: {
                 ticketStatus_ = input.readEnum();
-                bitField0_ |= 0x00000002;
+                bitField0_ |= 0x00000004;
                 break;
               } // case 16
               case 26: {
                 input.readMessage(
                     getRejectReasonFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000004;
+                bitField0_ |= 0x00000008;
                 break;
               } // case 26
               case 34: {
@@ -19038,14 +19089,14 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
                     BetInfoDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableBetInfo().getMutableMap().put(
                     betInfo__.getKey(), betInfo__.getValue());
-                bitField0_ |= 0x00000008;
+                bitField0_ |= 0x00000010;
                 break;
               } // case 34
               case 42: {
                 input.readMessage(
                     getExchangeRateFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000020;
+                bitField0_ |= 0x00000040;
                 break;
               } // case 42
               case 50: {
@@ -19054,7 +19105,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
                     AutoAcceptedOddsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableAutoAcceptedOdds().getMutableMap().put(
                     autoAcceptedOdds__.getKey(), autoAcceptedOdds__.getValue());
-                bitField0_ |= 0x00000040;
+                bitField0_ |= 0x00000080;
                 break;
               } // case 50
               case 58: {
@@ -19063,28 +19114,33 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
                     SelectionInfoDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableSelectionInfo().getMutableMap().put(
                     selectionInfo__.getKey(), selectionInfo__.getValue());
-                bitField0_ |= 0x00000010;
+                bitField0_ |= 0x00000020;
                 break;
               } // case 58
               case 66: {
                 input.readMessage(
                     getReofferFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000080;
+                bitField0_ |= 0x00000100;
                 break;
               } // case 66
               case 72: {
                 totalOdds_ = input.readUInt64();
-                bitField0_ |= 0x00000100;
+                bitField0_ |= 0x00000200;
                 break;
               } // case 72
               case 82: {
                 input.readMessage(
                     getPendingDelayFieldBuilder().getBuilder(),
                     extensionRegistry);
-                bitField0_ |= 0x00000200;
+                bitField0_ |= 0x00000400;
                 break;
               } // case 82
+              case 88: {
+                sequenceId_ = input.readUInt32();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 88
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -19194,6 +19250,62 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         return this;
       }
 
+      private int sequenceId_ ;
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 11 [deprecated = true];</code>
+       * @deprecated ots.TicketState.sequence_id is deprecated.
+       *     See ots/ticket.proto;l=207
+       * @return The sequenceId.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated public int getSequenceId() {
+        return sequenceId_;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 11 [deprecated = true];</code>
+       * @deprecated ots.TicketState.sequence_id is deprecated.
+       *     See ots/ticket.proto;l=207
+       * @param value The sequenceId to set.
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder setSequenceId(int value) {
+        
+        sequenceId_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 11 [deprecated = true];</code>
+       * @deprecated ots.TicketState.sequence_id is deprecated.
+       *     See ots/ticket.proto;l=207
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder clearSequenceId() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        sequenceId_ = 0;
+        onChanged();
+        return this;
+      }
+
       private int ticketStatus_ = 0;
       /**
        * <pre>
@@ -19217,7 +19329,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        */
       public Builder setTicketStatusValue(int value) {
         ticketStatus_ = value;
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         onChanged();
         return this;
       }
@@ -19247,7 +19359,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         if (value == null) {
           throw new NullPointerException();
         }
-        bitField0_ |= 0x00000002;
+        bitField0_ |= 0x00000004;
         ticketStatus_ = value.getNumber();
         onChanged();
         return this;
@@ -19261,7 +19373,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearTicketStatus() {
-        bitField0_ = (bitField0_ & ~0x00000002);
+        bitField0_ = (bitField0_ & ~0x00000004);
         ticketStatus_ = 0;
         onChanged();
         return this;
@@ -19279,7 +19391,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return Whether the rejectReason field is set.
        */
       public boolean hasRejectReason() {
-        return ((bitField0_ & 0x00000004) != 0);
+        return ((bitField0_ & 0x00000008) != 0);
       }
       /**
        * <pre>
@@ -19312,7 +19424,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           rejectReasonBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -19330,7 +19442,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           rejectReasonBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -19343,7 +19455,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        */
       public Builder mergeRejectReason(com.oddin.ots.TicketOuterClass.TicketRejectReason value) {
         if (rejectReasonBuilder_ == null) {
-          if (((bitField0_ & 0x00000004) != 0) &&
+          if (((bitField0_ & 0x00000008) != 0) &&
             rejectReason_ != null &&
             rejectReason_ != com.oddin.ots.TicketOuterClass.TicketRejectReason.getDefaultInstance()) {
             getRejectReasonBuilder().mergeFrom(value);
@@ -19353,7 +19465,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           rejectReasonBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return this;
       }
@@ -19365,7 +19477,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.ots.TicketRejectReason reject_reason = 3;</code>
        */
       public Builder clearRejectReason() {
-        bitField0_ = (bitField0_ & ~0x00000004);
+        bitField0_ = (bitField0_ & ~0x00000008);
         rejectReason_ = null;
         if (rejectReasonBuilder_ != null) {
           rejectReasonBuilder_.dispose();
@@ -19382,7 +19494,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.ots.TicketRejectReason reject_reason = 3;</code>
        */
       public com.oddin.ots.TicketOuterClass.TicketRejectReason.Builder getRejectReasonBuilder() {
-        bitField0_ |= 0x00000004;
+        bitField0_ |= 0x00000008;
         onChanged();
         return getRejectReasonFieldBuilder().getBuilder();
       }
@@ -19441,7 +19553,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         if (!betInfo_.isMutable()) {
           betInfo_ = betInfo_.copy();
         }
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         onChanged();
         return betInfo_;
       }
@@ -19517,7 +19629,7 @@ com.oddin.ots.TicketOuterClass.TicketResponseBetInfo defaultValue) {
         return map.get(key);
       }
       public Builder clearBetInfo() {
-        bitField0_ = (bitField0_ & ~0x00000008);
+        bitField0_ = (bitField0_ & ~0x00000010);
         internalGetMutableBetInfo().getMutableMap()
             .clear();
         return this;
@@ -19542,7 +19654,7 @@ com.oddin.ots.TicketOuterClass.TicketResponseBetInfo defaultValue) {
       @java.lang.Deprecated
       public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketResponseBetInfo>
           getMutableBetInfo() {
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         return internalGetMutableBetInfo().getMutableMap();
       }
       /**
@@ -19559,7 +19671,7 @@ com.oddin.ots.TicketOuterClass.TicketResponseBetInfo defaultValue) {
         if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableBetInfo().getMutableMap()
             .put(key, value);
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         return this;
       }
       /**
@@ -19573,7 +19685,7 @@ com.oddin.ots.TicketOuterClass.TicketResponseBetInfo defaultValue) {
           java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketResponseBetInfo> values) {
         internalGetMutableBetInfo().getMutableMap()
             .putAll(values);
-        bitField0_ |= 0x00000008;
+        bitField0_ |= 0x00000010;
         return this;
       }
 
@@ -19596,7 +19708,7 @@ com.oddin.ots.TicketOuterClass.TicketResponseBetInfo defaultValue) {
         if (!selectionInfo_.isMutable()) {
           selectionInfo_ = selectionInfo_.copy();
         }
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         onChanged();
         return selectionInfo_;
       }
@@ -19672,7 +19784,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         return map.get(key);
       }
       public Builder clearSelectionInfo() {
-        bitField0_ = (bitField0_ & ~0x00000010);
+        bitField0_ = (bitField0_ & ~0x00000020);
         internalGetMutableSelectionInfo().getMutableMap()
             .clear();
         return this;
@@ -19697,7 +19809,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
       @java.lang.Deprecated
       public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason>
           getMutableSelectionInfo() {
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return internalGetMutableSelectionInfo().getMutableMap();
       }
       /**
@@ -19714,7 +19826,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableSelectionInfo().getMutableMap()
             .put(key, value);
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return this;
       }
       /**
@@ -19728,7 +19840,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
           java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason> values) {
         internalGetMutableSelectionInfo().getMutableMap()
             .putAll(values);
-        bitField0_ |= 0x00000010;
+        bitField0_ |= 0x00000020;
         return this;
       }
 
@@ -19744,7 +19856,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
        * @return Whether the exchangeRate field is set.
        */
       public boolean hasExchangeRate() {
-        return ((bitField0_ & 0x00000020) != 0);
+        return ((bitField0_ & 0x00000040) != 0);
       }
       /**
        * <pre>
@@ -19777,7 +19889,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         } else {
           exchangeRateBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -19795,7 +19907,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         } else {
           exchangeRateBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -19808,7 +19920,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
        */
       public Builder mergeExchangeRate(com.google.protobuf.UInt64Value value) {
         if (exchangeRateBuilder_ == null) {
-          if (((bitField0_ & 0x00000020) != 0) &&
+          if (((bitField0_ & 0x00000040) != 0) &&
             exchangeRate_ != null &&
             exchangeRate_ != com.google.protobuf.UInt64Value.getDefaultInstance()) {
             getExchangeRateBuilder().mergeFrom(value);
@@ -19818,7 +19930,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         } else {
           exchangeRateBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return this;
       }
@@ -19830,7 +19942,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
        * <code>.google.protobuf.UInt64Value exchange_rate = 5;</code>
        */
       public Builder clearExchangeRate() {
-        bitField0_ = (bitField0_ & ~0x00000020);
+        bitField0_ = (bitField0_ & ~0x00000040);
         exchangeRate_ = null;
         if (exchangeRateBuilder_ != null) {
           exchangeRateBuilder_.dispose();
@@ -19847,7 +19959,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
        * <code>.google.protobuf.UInt64Value exchange_rate = 5;</code>
        */
       public com.google.protobuf.UInt64Value.Builder getExchangeRateBuilder() {
-        bitField0_ |= 0x00000020;
+        bitField0_ |= 0x00000040;
         onChanged();
         return getExchangeRateFieldBuilder().getBuilder();
       }
@@ -19906,7 +20018,7 @@ com.oddin.ots.TicketOuterClass.TicketSelectionRejectReason defaultValue) {
         if (!autoAcceptedOdds_.isMutable()) {
           autoAcceptedOdds_ = autoAcceptedOdds_.copy();
         }
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         onChanged();
         return autoAcceptedOdds_;
       }
@@ -19982,7 +20094,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         return map.get(key);
       }
       public Builder clearAutoAcceptedOdds() {
-        bitField0_ = (bitField0_ & ~0x00000040);
+        bitField0_ = (bitField0_ & ~0x00000080);
         internalGetMutableAutoAcceptedOdds().getMutableMap()
             .clear();
         return this;
@@ -20007,7 +20119,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       @java.lang.Deprecated
       public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
           getMutableAutoAcceptedOdds() {
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         return internalGetMutableAutoAcceptedOdds().getMutableMap();
       }
       /**
@@ -20024,7 +20136,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableAutoAcceptedOdds().getMutableMap()
             .put(key, value);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         return this;
       }
       /**
@@ -20038,7 +20150,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
           java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> values) {
         internalGetMutableAutoAcceptedOdds().getMutableMap()
             .putAll(values);
-        bitField0_ |= 0x00000040;
+        bitField0_ |= 0x00000080;
         return this;
       }
 
@@ -20054,7 +20166,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return Whether the reoffer field is set.
        */
       public boolean hasReoffer() {
-        return ((bitField0_ & 0x00000080) != 0);
+        return ((bitField0_ & 0x00000100) != 0);
       }
       /**
        * <pre>
@@ -20087,7 +20199,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           reofferBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
@@ -20105,7 +20217,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           reofferBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
@@ -20118,7 +20230,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        */
       public Builder mergeReoffer(com.oddin.ots.TicketOuterClass.ResponseReoffer value) {
         if (reofferBuilder_ == null) {
-          if (((bitField0_ & 0x00000080) != 0) &&
+          if (((bitField0_ & 0x00000100) != 0) &&
             reoffer_ != null &&
             reoffer_ != com.oddin.ots.TicketOuterClass.ResponseReoffer.getDefaultInstance()) {
             getReofferBuilder().mergeFrom(value);
@@ -20128,7 +20240,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           reofferBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
         return this;
       }
@@ -20140,7 +20252,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.ots.ResponseReoffer reoffer = 8;</code>
        */
       public Builder clearReoffer() {
-        bitField0_ = (bitField0_ & ~0x00000080);
+        bitField0_ = (bitField0_ & ~0x00000100);
         reoffer_ = null;
         if (reofferBuilder_ != null) {
           reofferBuilder_.dispose();
@@ -20157,7 +20269,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.ots.ResponseReoffer reoffer = 8;</code>
        */
       public com.oddin.ots.TicketOuterClass.ResponseReoffer.Builder getReofferBuilder() {
-        bitField0_ |= 0x00000080;
+        bitField0_ |= 0x00000100;
         onChanged();
         return getReofferFieldBuilder().getBuilder();
       }
@@ -20222,7 +20334,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       public Builder setTotalOdds(long value) {
         
         totalOdds_ = value;
-        bitField0_ |= 0x00000100;
+        bitField0_ |= 0x00000200;
         onChanged();
         return this;
       }
@@ -20235,7 +20347,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return This builder for chaining.
        */
       public Builder clearTotalOdds() {
-        bitField0_ = (bitField0_ & ~0x00000100);
+        bitField0_ = (bitField0_ & ~0x00000200);
         totalOdds_ = 0L;
         onChanged();
         return this;
@@ -20253,7 +20365,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * @return Whether the pendingDelay field is set.
        */
       public boolean hasPendingDelay() {
-        return ((bitField0_ & 0x00000200) != 0);
+        return ((bitField0_ & 0x00000400) != 0);
       }
       /**
        * <pre>
@@ -20286,7 +20398,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           pendingDelayBuilder_.setMessage(value);
         }
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -20304,7 +20416,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           pendingDelayBuilder_.setMessage(builderForValue.build());
         }
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -20317,7 +20429,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        */
       public Builder mergePendingDelay(com.google.protobuf.UInt32Value value) {
         if (pendingDelayBuilder_ == null) {
-          if (((bitField0_ & 0x00000200) != 0) &&
+          if (((bitField0_ & 0x00000400) != 0) &&
             pendingDelay_ != null &&
             pendingDelay_ != com.google.protobuf.UInt32Value.getDefaultInstance()) {
             getPendingDelayBuilder().mergeFrom(value);
@@ -20327,7 +20439,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
         } else {
           pendingDelayBuilder_.mergeFrom(value);
         }
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return this;
       }
@@ -20339,7 +20451,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.google.protobuf.UInt32Value pending_delay = 10;</code>
        */
       public Builder clearPendingDelay() {
-        bitField0_ = (bitField0_ & ~0x00000200);
+        bitField0_ = (bitField0_ & ~0x00000400);
         pendingDelay_ = null;
         if (pendingDelayBuilder_ != null) {
           pendingDelayBuilder_.dispose();
@@ -20356,7 +20468,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>.google.protobuf.UInt32Value pending_delay = 10;</code>
        */
       public com.google.protobuf.UInt32Value.Builder getPendingDelayBuilder() {
-        bitField0_ |= 0x00000200;
+        bitField0_ |= 0x00000400;
         onChanged();
         return getPendingDelayFieldBuilder().getBuilder();
       }
@@ -25981,56 +26093,56 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       "ts.enums.BetBonusMode\"`\n\nBetFreeBet\022\n\n\002i" +
       "d\030\001 \001(\t\022\023\n\013campaign_id\030\002 \001(\t\0221\n\013payout_r" +
       "ule\030\003 \001(\0162\034.ots.enums.FreeBetPayoutRule\"" +
-      "\310\005\n\013TicketState\022\n\n\002id\030\001 \001(\t\0222\n\rticket_st" +
-      "atus\030\002 \001(\0162\033.ots.enums.AcceptanceStatus\022" +
-      ".\n\rreject_reason\030\003 \001(\0132\027.ots.TicketRejec" +
-      "tReason\022/\n\010bet_info\030\004 \003(\0132\035.ots.TicketSt" +
-      "ate.BetInfoEntry\022;\n\016selection_info\030\007 \003(\013" +
-      "2#.ots.TicketState.SelectionInfoEntry\0223\n" +
-      "\rexchange_rate\030\005 \001(\0132\034.google.protobuf.U" +
-      "Int64Value\022B\n\022auto_accepted_odds\030\006 \003(\0132&" +
-      ".ots.TicketState.AutoAcceptedOddsEntry\022%" +
-      "\n\007reoffer\030\010 \001(\0132\024.ots.ResponseReoffer\022\022\n" +
-      "\ntotal_odds\030\t \001(\004\0223\n\rpending_delay\030\n \001(\013" +
-      "2\034.google.protobuf.UInt32Value\032J\n\014BetInf" +
-      "oEntry\022\013\n\003key\030\001 \001(\t\022)\n\005value\030\002 \001(\0132\032.ots" +
-      ".TicketResponseBetInfo:\0028\001\032V\n\022SelectionI" +
-      "nfoEntry\022\013\n\003key\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 .o" +
-      "ts.TicketSelectionRejectReason:\0028\001\032N\n\025Au" +
-      "toAcceptedOddsEntry\022\013\n\003key\030\001 \001(\t\022$\n\005valu" +
-      "e\030\002 \001(\0132\025.ots.AutoAcceptedOdds:\0028\001\"I\n\020Au" +
-      "toAcceptedOdds\022\n\n\002id\030\001 \001(\t\022\026\n\016requested_" +
-      "odds\030\002 \001(\004\022\021\n\tused_odds\030\003 \001(\004\"\334\002\n\022Ticket" +
-      "RejectReason\022*\n\004code\030\001 \001(\0162\034.ots.TicketR" +
-      "ejectReason.Code\022\017\n\007message\030\002 \001(\t\"\210\002\n\004Co" +
-      "de\022\024\n\020CODE_UNSPECIFIED\020\000\022\021\n\rCODE_INTERNA" +
-      "L\020\001\022\031\n\025CODE_INVALID_ARGUMENT\020\002\022\027\n\023CODE_A" +
-      "LREADY_EXISTS\020\003\022\026\n\022CODE_STAKE_TOO_LOW\020\004\022" +
-      "\027\n\023CODE_STAKE_TOO_HIGH\020\005\022\034\n\030CODE_MAX_PAY" +
-      "OUT_BREACHED\020\006\022\034\n\030CODE_BETS_NOT_ACCEPTAB" +
-      "LE\020\007\022\"\n\036CODE_SELECTIONS_NOT_ACCEPTABLE\020\010" +
-      "\022\022\n\016CODE_NOT_FOUND\020\t\"\221\003\n\025TicketBetReject" +
-      "Reason\022-\n\004code\030\001 \001(\0162\037.ots.TicketBetReje" +
-      "ctReason.Code\022\017\n\007message\030\002 \001(\t\"\267\002\n\004Code\022" +
-      "\024\n\020CODE_UNSPECIFIED\020\000\022\025\n\021CODE_ODDS_CHANG" +
-      "ED\020\001\022\035\n\031CODE_SELECTION_NOT_ACTIVE\020\002\022\026\n\022C" +
-      "ODE_STAKE_TOO_LOW\020\003\022\027\n\023CODE_STAKE_TOO_HI" +
-      "GH\020\004\022\034\n\030CODE_MAX_PAYOUT_BREACHED\020\005\022\"\n\036CO" +
-      "DE_MARKET_LIABILITY_BREACHED\020\006\022\"\n\036CODE_B" +
-      "ETTOR_LIABILITY_BREACHED\020\007\022!\n\035CODE_EVENT" +
-      "_LIABILITY_BREACHED\020\010\022)\n%CODE_MARKET_BET" +
-      "TOR_LIABILITY_BREACHED\020\t\"\221\001\n\025TicketRespo" +
-      "nseBetInfo\022\n\n\002id\030\001 \001(\t\0221\n\rreject_reason\030" +
-      "\002 \001(\0132\032.ots.TicketBetRejectReason\022%\n\007reo" +
-      "ffer\030\003 \001(\0132\024.ots.ResponseReoffer\022\022\n\ntota" +
-      "l_odds\030\004 \001(\004\"\307\001\n\033TicketSelectionRejectRe" +
-      "ason\0223\n\004code\030\001 \001(\0162%.ots.TicketSelection" +
-      "RejectReason.Code\022\017\n\007message\030\002 \001(\t\"b\n\004Co" +
-      "de\022\024\n\020CODE_UNSPECIFIED\020\000\022\025\n\021CODE_ODDS_CH" +
-      "ANGED\020\001\022\023\n\017CODE_NOT_ACTIVE\020\002\022\030\n\024CODE_NOT" +
-      "_INDEPENDENT\020\003\" \n\017ResponseReoffer\022\r\n\005sta" +
-      "ke\030\001 \001(\004B\035\n\rcom.oddin.otsZ\014oddin.gg/otsb" +
-      "\006proto3"
+      "\341\005\n\013TicketState\022\n\n\002id\030\001 \001(\t\022\027\n\013sequence_" +
+      "id\030\013 \001(\rB\002\030\001\0222\n\rticket_status\030\002 \001(\0162\033.ot" +
+      "s.enums.AcceptanceStatus\022.\n\rreject_reaso" +
+      "n\030\003 \001(\0132\027.ots.TicketRejectReason\022/\n\010bet_" +
+      "info\030\004 \003(\0132\035.ots.TicketState.BetInfoEntr" +
+      "y\022;\n\016selection_info\030\007 \003(\0132#.ots.TicketSt" +
+      "ate.SelectionInfoEntry\0223\n\rexchange_rate\030" +
+      "\005 \001(\0132\034.google.protobuf.UInt64Value\022B\n\022a" +
+      "uto_accepted_odds\030\006 \003(\0132&.ots.TicketStat" +
+      "e.AutoAcceptedOddsEntry\022%\n\007reoffer\030\010 \001(\013" +
+      "2\024.ots.ResponseReoffer\022\022\n\ntotal_odds\030\t \001" +
+      "(\004\0223\n\rpending_delay\030\n \001(\0132\034.google.proto" +
+      "buf.UInt32Value\032J\n\014BetInfoEntry\022\013\n\003key\030\001" +
+      " \001(\t\022)\n\005value\030\002 \001(\0132\032.ots.TicketResponse" +
+      "BetInfo:\0028\001\032V\n\022SelectionInfoEntry\022\013\n\003key" +
+      "\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 .ots.TicketSelect" +
+      "ionRejectReason:\0028\001\032N\n\025AutoAcceptedOddsE" +
+      "ntry\022\013\n\003key\030\001 \001(\t\022$\n\005value\030\002 \001(\0132\025.ots.A" +
+      "utoAcceptedOdds:\0028\001\"I\n\020AutoAcceptedOdds\022" +
+      "\n\n\002id\030\001 \001(\t\022\026\n\016requested_odds\030\002 \001(\004\022\021\n\tu" +
+      "sed_odds\030\003 \001(\004\"\334\002\n\022TicketRejectReason\022*\n" +
+      "\004code\030\001 \001(\0162\034.ots.TicketRejectReason.Cod" +
+      "e\022\017\n\007message\030\002 \001(\t\"\210\002\n\004Code\022\024\n\020CODE_UNSP" +
+      "ECIFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INV" +
+      "ALID_ARGUMENT\020\002\022\027\n\023CODE_ALREADY_EXISTS\020\003" +
+      "\022\026\n\022CODE_STAKE_TOO_LOW\020\004\022\027\n\023CODE_STAKE_T" +
+      "OO_HIGH\020\005\022\034\n\030CODE_MAX_PAYOUT_BREACHED\020\006\022" +
+      "\034\n\030CODE_BETS_NOT_ACCEPTABLE\020\007\022\"\n\036CODE_SE" +
+      "LECTIONS_NOT_ACCEPTABLE\020\010\022\022\n\016CODE_NOT_FO" +
+      "UND\020\t\"\221\003\n\025TicketBetRejectReason\022-\n\004code\030" +
+      "\001 \001(\0162\037.ots.TicketBetRejectReason.Code\022\017" +
+      "\n\007message\030\002 \001(\t\"\267\002\n\004Code\022\024\n\020CODE_UNSPECI" +
+      "FIED\020\000\022\025\n\021CODE_ODDS_CHANGED\020\001\022\035\n\031CODE_SE" +
+      "LECTION_NOT_ACTIVE\020\002\022\026\n\022CODE_STAKE_TOO_L" +
+      "OW\020\003\022\027\n\023CODE_STAKE_TOO_HIGH\020\004\022\034\n\030CODE_MA" +
+      "X_PAYOUT_BREACHED\020\005\022\"\n\036CODE_MARKET_LIABI" +
+      "LITY_BREACHED\020\006\022\"\n\036CODE_BETTOR_LIABILITY" +
+      "_BREACHED\020\007\022!\n\035CODE_EVENT_LIABILITY_BREA" +
+      "CHED\020\010\022)\n%CODE_MARKET_BETTOR_LIABILITY_B" +
+      "REACHED\020\t\"\221\001\n\025TicketResponseBetInfo\022\n\n\002i" +
+      "d\030\001 \001(\t\0221\n\rreject_reason\030\002 \001(\0132\032.ots.Tic" +
+      "ketBetRejectReason\022%\n\007reoffer\030\003 \001(\0132\024.ot" +
+      "s.ResponseReoffer\022\022\n\ntotal_odds\030\004 \001(\004\"\307\001" +
+      "\n\033TicketSelectionRejectReason\0223\n\004code\030\001 " +
+      "\001(\0162%.ots.TicketSelectionRejectReason.Co" +
+      "de\022\017\n\007message\030\002 \001(\t\"b\n\004Code\022\024\n\020CODE_UNSP" +
+      "ECIFIED\020\000\022\025\n\021CODE_ODDS_CHANGED\020\001\022\023\n\017CODE" +
+      "_NOT_ACTIVE\020\002\022\030\n\024CODE_NOT_INDEPENDENT\020\003\"" +
+      " \n\017ResponseReoffer\022\r\n\005stake\030\001 \001(\004B\035\n\rcom" +
+      ".oddin.otsZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -26136,7 +26248,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
     internal_static_ots_TicketState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketState_descriptor,
-        new java.lang.String[] { "Id", "TicketStatus", "RejectReason", "BetInfo", "SelectionInfo", "ExchangeRate", "AutoAcceptedOdds", "Reoffer", "TotalOdds", "PendingDelay", });
+        new java.lang.String[] { "Id", "SequenceId", "TicketStatus", "RejectReason", "BetInfo", "SelectionInfo", "ExchangeRate", "AutoAcceptedOdds", "Reoffer", "TotalOdds", "PendingDelay", });
     internal_static_ots_TicketState_BetInfoEntry_descriptor =
       internal_static_ots_TicketState_descriptor.getNestedTypes().get(0);
     internal_static_ots_TicketState_BetInfoEntry_fieldAccessorTable = new

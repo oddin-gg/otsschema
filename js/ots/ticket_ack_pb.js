@@ -365,7 +365,7 @@ proto.ots.TicketAckResponse.prototype.toObject = function(opt_includeInstance) {
  */
 proto.ots.TicketAckResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
-
+sequenceId: jspb.Message.getFieldWithDefault(msg, 1, 0)
   };
 
   if (includeInstance) {
@@ -402,6 +402,10 @@ proto.ots.TicketAckResponse.deserializeBinaryFromReader = function(msg, reader) 
     }
     var field = reader.getFieldNumber();
     switch (field) {
+    case 1:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setSequenceId(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -431,6 +435,31 @@ proto.ots.TicketAckResponse.prototype.serializeBinary = function() {
  */
 proto.ots.TicketAckResponse.serializeBinaryToWriter = function(message, writer) {
   var f = undefined;
+  f = message.getSequenceId();
+  if (f !== 0) {
+    writer.writeUint32(
+      1,
+      f
+    );
+  }
+};
+
+
+/**
+ * optional uint32 sequence_id = 1;
+ * @return {number}
+ */
+proto.ots.TicketAckResponse.prototype.getSequenceId = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 1, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.ots.TicketAckResponse} returns this
+ */
+proto.ots.TicketAckResponse.prototype.setSequenceId = function(value) {
+  return jspb.Message.setProto3IntField(this, 1, value);
 };
 
 

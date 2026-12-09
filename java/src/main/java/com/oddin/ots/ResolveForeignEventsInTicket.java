@@ -1008,6 +1008,20 @@ public final class ResolveForeignEventsInTicket {
      * <code>.ots.Reason reason = 2;</code>
      */
     com.oddin.ots.Commons.ReasonOrBuilder getReasonOrBuilder();
+
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 3 [deprecated = true];</code>
+     * @deprecated ots.ResolveForeignEventsInTicketResponse.sequence_id is deprecated.
+     *     See ots/resolve_foreign_events_in_ticket.proto;l=33
+     * @return The sequenceId.
+     */
+    @java.lang.Deprecated int getSequenceId();
   }
   /**
    * Protobuf type {@code ots.ResolveForeignEventsInTicketResponse}
@@ -1114,6 +1128,25 @@ public final class ResolveForeignEventsInTicket {
       return reason_ == null ? com.oddin.ots.Commons.Reason.getDefaultInstance() : reason_;
     }
 
+    public static final int SEQUENCE_ID_FIELD_NUMBER = 3;
+    private int sequenceId_ = 0;
+    /**
+     * <pre>
+     * Sequence id represents ticket state version.
+     * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+     * The deprecation will be removed in the future.
+     * </pre>
+     *
+     * <code>uint32 sequence_id = 3 [deprecated = true];</code>
+     * @deprecated ots.ResolveForeignEventsInTicketResponse.sequence_id is deprecated.
+     *     See ots/resolve_foreign_events_in_ticket.proto;l=33
+     * @return The sequenceId.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated public int getSequenceId() {
+      return sequenceId_;
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -1134,6 +1167,9 @@ public final class ResolveForeignEventsInTicket {
       if (reason_ != null) {
         output.writeMessage(2, getReason());
       }
+      if (sequenceId_ != 0) {
+        output.writeUInt32(3, sequenceId_);
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -1150,6 +1186,10 @@ public final class ResolveForeignEventsInTicket {
       if (reason_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(2, getReason());
+      }
+      if (sequenceId_ != 0) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt32Size(3, sequenceId_);
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -1172,6 +1212,8 @@ public final class ResolveForeignEventsInTicket {
         if (!getReason()
             .equals(other.getReason())) return false;
       }
+      if (getSequenceId()
+          != other.getSequenceId()) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -1189,6 +1231,8 @@ public final class ResolveForeignEventsInTicket {
         hash = (37 * hash) + REASON_FIELD_NUMBER;
         hash = (53 * hash) + getReason().hashCode();
       }
+      hash = (37 * hash) + SEQUENCE_ID_FIELD_NUMBER;
+      hash = (53 * hash) + getSequenceId();
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -1324,6 +1368,7 @@ public final class ResolveForeignEventsInTicket {
           reasonBuilder_.dispose();
           reasonBuilder_ = null;
         }
+        sequenceId_ = 0;
         return this;
       }
 
@@ -1364,6 +1409,9 @@ public final class ResolveForeignEventsInTicket {
           result.reason_ = reasonBuilder_ == null
               ? reason_
               : reasonBuilder_.build();
+        }
+        if (((from_bitField0_ & 0x00000004) != 0)) {
+          result.sequenceId_ = sequenceId_;
         }
       }
 
@@ -1417,6 +1465,9 @@ public final class ResolveForeignEventsInTicket {
         if (other.hasReason()) {
           mergeReason(other.getReason());
         }
+        if (other.getSequenceId() != 0) {
+          setSequenceId(other.getSequenceId());
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -1455,6 +1506,11 @@ public final class ResolveForeignEventsInTicket {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+              case 24: {
+                sequenceId_ = input.readUInt32();
+                bitField0_ |= 0x00000004;
+                break;
+              } // case 24
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -1699,6 +1755,62 @@ public final class ResolveForeignEventsInTicket {
         }
         return reasonBuilder_;
       }
+
+      private int sequenceId_ ;
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 3 [deprecated = true];</code>
+       * @deprecated ots.ResolveForeignEventsInTicketResponse.sequence_id is deprecated.
+       *     See ots/resolve_foreign_events_in_ticket.proto;l=33
+       * @return The sequenceId.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated public int getSequenceId() {
+        return sequenceId_;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 3 [deprecated = true];</code>
+       * @deprecated ots.ResolveForeignEventsInTicketResponse.sequence_id is deprecated.
+       *     See ots/resolve_foreign_events_in_ticket.proto;l=33
+       * @param value The sequenceId to set.
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder setSequenceId(int value) {
+        
+        sequenceId_ = value;
+        bitField0_ |= 0x00000004;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Sequence id represents ticket state version.
+       * Deprecated: not populated properly yet, currently it serves as preparation for future features.
+       * The deprecation will be removed in the future.
+       * </pre>
+       *
+       * <code>uint32 sequence_id = 3 [deprecated = true];</code>
+       * @deprecated ots.ResolveForeignEventsInTicketResponse.sequence_id is deprecated.
+       *     See ots/resolve_foreign_events_in_ticket.proto;l=33
+       * @return This builder for chaining.
+       */
+      @java.lang.Deprecated public Builder clearSequenceId() {
+        bitField0_ = (bitField0_ & ~0x00000004);
+        sequenceId_ = 0;
+        onChanged();
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -1788,10 +1900,11 @@ public final class ResolveForeignEventsInTicket {
       "oto\"w\n#ResolveForeignEventsInTicketReque" +
       "st\022\n\n\002id\030\001 \001(\t\022\025\n\rforeign_stake\030\003 \001(\004\022-\n" +
       "\ttimestamp\030\004 \001(\0132\032.google.protobuf.Times" +
-      "tamp\"p\n$ResolveForeignEventsInTicketResp" +
-      "onse\022+\n\006status\030\001 \001(\0162\033.ots.enums.Accepta" +
-      "nceStatus\022\033\n\006reason\030\002 \001(\0132\013.ots.ReasonB\035" +
-      "\n\rcom.oddin.otsZ\014oddin.gg/otsb\006proto3"
+      "tamp\"\211\001\n$ResolveForeignEventsInTicketRes" +
+      "ponse\022+\n\006status\030\001 \001(\0162\033.ots.enums.Accept" +
+      "anceStatus\022\033\n\006reason\030\002 \001(\0132\013.ots.Reason\022" +
+      "\027\n\013sequence_id\030\003 \001(\rB\002\030\001B\035\n\rcom.oddin.ot" +
+      "sZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -1811,7 +1924,7 @@ public final class ResolveForeignEventsInTicket {
     internal_static_ots_ResolveForeignEventsInTicketResponse_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_ResolveForeignEventsInTicketResponse_descriptor,
-        new java.lang.String[] { "Status", "Reason", });
+        new java.lang.String[] { "Status", "Reason", "SequenceId", });
     com.google.protobuf.TimestampProto.getDescriptor();
     com.oddin.ots.Enums.getDescriptor();
     com.oddin.ots.Commons.getDescriptor();
