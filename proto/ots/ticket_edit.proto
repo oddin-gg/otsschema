@@ -18,7 +18,8 @@ message TicketEdit {
   // Unique ticket id from operator’s system.
   string id = 1;
 
-  // Sequence id represents ticket state version last applied in clients ticket.
+  // Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+  // to sequence_id + 1.
   uint32 sequence_id = 2;
 
   // Timestamp of request creation.

@@ -40,7 +40,8 @@ public final class TicketEditOuterClass {
 
     /**
      * <pre>
-     * Sequence id represents ticket state version last applied in clients ticket.
+     * Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+     * to sequence_id + 1.
      * </pre>
      *
      * <code>uint32 sequence_id = 2;</code>
@@ -208,6 +209,13 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue);
    * selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
    * added selections take current odds under accept_odds_change, and a removed selection must be unresolved, active,
    * prematch and its odds must not have moved by more than the client's allowed percentage since it was accepted.
+   * Resending is idempotent. After a timeout, the client resends the same TicketEdit until it gets a definitive answer.
+   * An edit counts as already applied when both of these hold:
+   * * its sequence_id is one below the ticket's current sequence id;
+   * * it removes and adds the same selection ids as the edit that produced the current version.
+   * For such a resend, the response is that edit's ACCEPTED TicketEditState again, with the same sequence_id,
+   * total_odds and auto_accepted_odds. It is not rejected with CODE_STALE_SEQUENCE_ID.
+   * A rejected edit changes nothing, so a resend of it is evaluated again and can get a different answer.
    * </pre>
    *
    * Protobuf type {@code ots.TicketEdit}
@@ -316,7 +324,8 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue);
     private int sequenceId_ = 0;
     /**
      * <pre>
-     * Sequence id represents ticket state version last applied in clients ticket.
+     * Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+     * to sequence_id + 1.
      * </pre>
      *
      * <code>uint32 sequence_id = 2;</code>
@@ -822,6 +831,13 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
      * selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
      * added selections take current odds under accept_odds_change, and a removed selection must be unresolved, active,
      * prematch and its odds must not have moved by more than the client's allowed percentage since it was accepted.
+     * Resending is idempotent. After a timeout, the client resends the same TicketEdit until it gets a definitive answer.
+     * An edit counts as already applied when both of these hold:
+     * * its sequence_id is one below the ticket's current sequence id;
+     * * it removes and adds the same selection ids as the edit that produced the current version.
+     * For such a resend, the response is that edit's ACCEPTED TicketEditState again, with the same sequence_id,
+     * total_odds and auto_accepted_odds. It is not rejected with CODE_STALE_SEQUENCE_ID.
+     * A rejected edit changes nothing, so a resend of it is evaluated again and can get a different answer.
      * </pre>
      *
      * Protobuf type {@code ots.TicketEdit}
@@ -1192,7 +1208,8 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
       private int sequenceId_ ;
       /**
        * <pre>
-       * Sequence id represents ticket state version last applied in clients ticket.
+       * Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+       * to sequence_id + 1.
        * </pre>
        *
        * <code>uint32 sequence_id = 2;</code>
@@ -1204,7 +1221,8 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
       }
       /**
        * <pre>
-       * Sequence id represents ticket state version last applied in clients ticket.
+       * Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+       * to sequence_id + 1.
        * </pre>
        *
        * <code>uint32 sequence_id = 2;</code>
@@ -1220,7 +1238,8 @@ com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
       }
       /**
        * <pre>
-       * Sequence id represents ticket state version last applied in clients ticket.
+       * Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+       * to sequence_id + 1.
        * </pre>
        *
        * <code>uint32 sequence_id = 2;</code>
@@ -4569,6 +4588,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       /**
        * <pre>
        * TicketEdit.sequence_id is not the ticket's current version; TicketEditState.sequence_id carries it.
+       * Not returned for a resend of the last accepted edit; see TicketEdit.
        * </pre>
        *
        * <code>CODE_STALE_SEQUENCE_ID = 5;</code>
@@ -4637,6 +4657,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       /**
        * <pre>
        * TicketEdit.sequence_id is not the ticket's current version; TicketEditState.sequence_id carries it.
+       * Not returned for a resend of the last accepted edit; see TicketEdit.
        * </pre>
        *
        * <code>CODE_STALE_SEQUENCE_ID = 5;</code>
