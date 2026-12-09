@@ -28,10 +28,10 @@ message TicketEdit {
   enums.AcceptOddsChange accept_odds_change = 4;
 
   // Array of selections which should be removed from ticket
-  map<string, TicketSelection> remove_selections = 5;
+  map<string, TicketEditSelection> remove_selections = 5;
 
   // Array of selections which should be added from ticket
-  map<string, TicketSelection> add_selections = 6;
+  map<string, TicketEditSelection> add_selections = 6;
 }
 
 message TicketEditState {
@@ -53,6 +53,18 @@ message TicketEditState {
 
   // Total odds of the edited ticket, multiplied by 10000 (or the ticket stake multiplier); set when accepted.
   uint64 total_odds = 6;
+
+  // Alternative odds used to accept bet.
+  map<string, AutoAcceptedOdds> auto_accepted_odds = 7;
+}
+
+message TicketEditSelection {
+  // Selection ID must have specific format:
+  // * Only Regular TicketSelection: "od:<product_id>:<event_id>/<market_id>/<outcome_id>?<specifier1>=<value1>[&<specifierN=valueN>]*"
+  string id = 1;
+
+  // Odds multiplied by 10000 and rounded to uint value.
+  uint64 odds = 2;
 }
 
 message TicketEditRejectReason {
