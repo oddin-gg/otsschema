@@ -17,7 +17,6 @@ message TicketRequest {
     StreamKeepalive keepalive = 2;
     TicketCashout cashout = 3;
     TicketMaxStake max_stake = 4;
-    TicketEdit edit = 5;
   }
 }
 
@@ -27,7 +26,6 @@ message TicketResponse {
     StreamKeepalive keepalive = 2;
     TicketCashoutState cashout = 3;
     TicketMaxStakeState max_stake = 4;
-    TicketEditState edit = 5;
   }
 }
 
@@ -40,77 +38,6 @@ message TicketMaxStakeState {
   string id = 1;
 
   TicketState state = 2;
-}
-
-// TicketEdit edits the selections of an accepted prematch single or combo in place: it adds, removes or replaces
-// selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
-// added selections take current odds under accept_odds_change, and a removed selection must be unresolved, active,
-// prematch and its odds must not have moved by more than the client's allowed percentage since it was accepted.
-message TicketEdit {
-  // Revision the edit is based on: 0 for the ticket as placed, otherwise the revision of the last applied edit. A
-  // repeated edit with the base revision of the last applied edit and the same selections answers ACCEPTED again
-  // and changes nothing; any other mismatch is REJECTED with CODE_STALE_REVISION.
-  uint32 base_revision = 1;
-
-  // The whole ticket after the edit: the same id and the same single bet stake, every selection the ticket should
-  // carry. The untouched ones keep their ids (their odds are ignored), the new ones carry the odds shown to the
-  // bettor, and a ticket selection missing here is removed. accept_odds_change applies to the added selections.
-  // Only id, timestamp, selections, accept_odds_change and the bet stake are read.
-  Ticket ticket = 2;
-}
-
-message TicketEditState {
-  // Unique ticket id from operator’s system.
-  string id = 1;
-
-  // Acceptance of the edit - REJECTED | ACCEPTED, PENDING is not used. It is the status of the edit, not of the
-  // ticket: the ticket stays accepted either way, and a rejected edit leaves it unchanged.
-  enums.AcceptanceStatus status = 2;
-
-  // Why the edit was rejected.
-  TicketEditRejectReason reject_reason = 3;
-
-  // Rejection details of the selections, with CODE_SELECTIONS_NOT_ACCEPTABLE.
-  map<string, TicketSelectionRejectReason> selection_info = 4;
-
-  // Ticket revision after this answer: the new one when accepted, the current one when rejected. Absent when the
-  // edit was refused before the ticket was read (CODE_NOT_FOUND, a malformed request, ticket edit not enabled) or
-  // failed internally on the way to it.
-  google.protobuf.UInt32Value revision = 5;
-
-  // Total odds of the edited ticket, multiplied by 10000 (or the ticket stake multiplier); set when accepted.
-  uint64 total_odds = 6;
-
-  // Odds the added selections were accepted at when they differ from the odds sent; set when accepted.
-  map<string, AutoAcceptedOdds> auto_accepted_odds = 7;
-}
-
-message TicketEditRejectReason {
-  enum Code {
-    // Not a valid value. Used for blocking 0 as invalid state.
-    CODE_UNSPECIFIED = 0;
-    // We are having internal problems.
-    CODE_INTERNAL = 1;
-    // The edit is not valid: a malformed request, no change, a changed stake, or an event the client has not booked.
-    CODE_INVALID_ARGUMENT = 2;
-    // Ticket not found.
-    CODE_NOT_FOUND = 3;
-    // The ticket cannot be edited: not accepted, cashed out, with a bonus, an OBB or a foreign selection; or ticket
-    // edit is not enabled.
-    CODE_NOT_EDITABLE = 4;
-    // TicketEdit.base_revision is not the ticket's current revision; TicketEditState.revision carries it.
-    CODE_STALE_REVISION = 5;
-    // At least one selection cannot be added or removed; see TicketEditState.selection_info.
-    CODE_SELECTIONS_NOT_ACCEPTABLE = 6;
-    // The edit cannot be accepted right now, e.g. while the odds feed is unavailable; it can be retried later.
-    CODE_NOT_ACCEPTABLE = 7;
-  }
-
-  // Reason code.
-  Code code = 1;
-
-  // Message describing a reason.
-  string message = 2;
 }
 
 // TicketRequest is used as request for Ticket RPC call.
@@ -399,28 +326,6 @@ message TicketResponseBetInfo {
 
   // Total odds for whole bet
   uint64 total_odds = 4;
-}
-
-message TicketSelectionRejectReason {
-  enum Code {
-    // Not a valid value. Used for blocking 0 as invalid state.
-    CODE_UNSPECIFIED = 0;
-
-    // Selection Odds is different from current odds.
-    CODE_ODDS_CHANGED = 1;
-
-    // Selection is not active.
-    CODE_NOT_ACTIVE = 2;
-
-    // Selection is not independent.
-    CODE_NOT_INDEPENDENT = 3;
-  }
-
-  // Reason code.
-  Code code = 1;
-
-  // Message describing a reason.
-  string message = 2;
 }
 
 message ResponseReoffer {

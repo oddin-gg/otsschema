@@ -126,7 +126,4 @@ message TicketResultState {
 
   // Information about type of resulting.
   enums.TicketResultStateType ticket_result_state_type = 11;
-
-  // Revision of the ticket this result was computed for: 0 as placed, n after the n-th applied TicketEdit.
-  uint32 revision = 12;
 }
