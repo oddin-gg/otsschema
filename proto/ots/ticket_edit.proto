@@ -8,7 +8,7 @@ option java_package = "com.oddin.ots";
 import "google/protobuf/timestamp.proto";
 import "ots/enum/enums.proto";
 import "ots/commons.proto";
-import "ticket.proto";
+import "ots/ticket.proto";
 
 // TicketEdit edits the selections of an accepted prematch single or combo in place: it adds, removes or replaces
 // selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
