@@ -81,7 +81,7 @@ message TicketEditRejectReason {
     // The ticket cannot be edited: not accepted, cashed out, with a bonus, an OBB or a foreign selection; or ticket
     // edit is not enabled.
     CODE_NOT_EDITABLE = 4;
-    // TicketEdit.sequence_id is not the ticket's current version; TicketEditState.sequence_id carries it.
+    // TicketEdit.sequence_id is stale. Fetch latest ticket via gRPC unary endpoint.
     CODE_STALE_SEQUENCE_ID = 5;
     // At least one selection cannot be added or removed; see TicketEditState.selection_info.
     CODE_SELECTIONS_NOT_ACCEPTABLE = 6;
