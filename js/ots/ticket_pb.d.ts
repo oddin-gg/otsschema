@@ -482,6 +482,9 @@ export class TicketState extends jspb.Message {
   getId(): string;
   setId(value: string): void;
 
+  getSequenceId(): number;
+  setSequenceId(value: number): void;
+
   getTicketStatus(): ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap];
   setTicketStatus(value: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap]): void;
 
@@ -527,6 +530,7 @@ export class TicketState extends jspb.Message {
 export namespace TicketState {
   export type AsObject = {
     id: string,
+    sequenceId: number,
     ticketStatus: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap],
     rejectReason?: TicketRejectReason.AsObject,
     betInfoMap: Array<[string, TicketResponseBetInfo.AsObject]>,

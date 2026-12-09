@@ -2210,6 +2210,7 @@ proto.ots.TicketResultState.prototype.toObject = function(opt_includeInstance) {
 proto.ots.TicketResultState.toObject = function(includeInstance, msg) {
   var f, obj = {
 id: jspb.Message.getFieldWithDefault(msg, 1, ""),
+sequenceId: jspb.Message.getFieldWithDefault(msg, 12, 0),
 ticketStatus: jspb.Message.getFieldWithDefault(msg, 2, 0),
 wonAmount: (f = msg.getWonAmount()) && google_protobuf_wrappers_pb.UInt64Value.toObject(includeInstance, f),
 betInfoMap: (f = msg.getBetInfoMap()) ? f.toObject(includeInstance, proto.ots.TicketResultStateBetInfo.toObject) : [],
@@ -2259,6 +2260,10 @@ proto.ots.TicketResultState.deserializeBinaryFromReader = function(msg, reader) 
     case 1:
       var value = /** @type {string} */ (reader.readString());
       msg.setId(value);
+      break;
+    case 12:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setSequenceId(value);
       break;
     case 2:
       var value = /** @type {!proto.ots.enums.ResultingStatus} */ (reader.readEnum());
@@ -2346,6 +2351,13 @@ proto.ots.TicketResultState.serializeBinaryToWriter = function(message, writer) 
       f
     );
   }
+  f = message.getSequenceId();
+  if (f !== 0) {
+    writer.writeUint32(
+      12,
+      f
+    );
+  }
   f = message.getTicketStatus();
   if (f !== 0.0) {
     writer.writeEnum(
@@ -2429,6 +2441,24 @@ proto.ots.TicketResultState.prototype.getId = function() {
  */
 proto.ots.TicketResultState.prototype.setId = function(value) {
   return jspb.Message.setProto3StringField(this, 1, value);
+};
+
+
+/**
+ * optional uint32 sequence_id = 12;
+ * @return {number}
+ */
+proto.ots.TicketResultState.prototype.getSequenceId = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 12, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.ots.TicketResultState} returns this
+ */
+proto.ots.TicketResultState.prototype.setSequenceId = function(value) {
+  return jspb.Message.setProto3IntField(this, 12, value);
 };
 
 

@@ -83,6 +83,9 @@ export class TicketCancelResponse extends jspb.Message {
   getCancelRejectionMessage(): string;
   setCancelRejectionMessage(value: string): void;
 
+  getSequenceId(): number;
+  setSequenceId(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketCancelResponse.AsObject;
   static toObject(includeInstance: boolean, msg: TicketCancelResponse): TicketCancelResponse.AsObject;
@@ -98,6 +101,7 @@ export namespace TicketCancelResponse {
     status: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap],
     cancelRejectionReason: ots_enum_enums_pb.CancelRejectionReasonMap[keyof ots_enum_enums_pb.CancelRejectionReasonMap],
     cancelRejectionMessage: string,
+    sequenceId: number,
   }
 }
 

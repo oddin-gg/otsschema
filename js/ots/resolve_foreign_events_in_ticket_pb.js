@@ -315,7 +315,8 @@ proto.ots.ResolveForeignEventsInTicketResponse.prototype.toObject = function(opt
 proto.ots.ResolveForeignEventsInTicketResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
 status: jspb.Message.getFieldWithDefault(msg, 1, 0),
-reason: (f = msg.getReason()) && ots_commons_pb.Reason.toObject(includeInstance, f)
+reason: (f = msg.getReason()) && ots_commons_pb.Reason.toObject(includeInstance, f),
+sequenceId: jspb.Message.getFieldWithDefault(msg, 3, 0)
   };
 
   if (includeInstance) {
@@ -361,6 +362,10 @@ proto.ots.ResolveForeignEventsInTicketResponse.deserializeBinaryFromReader = fun
       reader.readMessage(value,ots_commons_pb.Reason.deserializeBinaryFromReader);
       msg.setReason(value);
       break;
+    case 3:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setSequenceId(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -403,6 +408,13 @@ proto.ots.ResolveForeignEventsInTicketResponse.serializeBinaryToWriter = functio
       2,
       f,
       ots_commons_pb.Reason.serializeBinaryToWriter
+    );
+  }
+  f = message.getSequenceId();
+  if (f !== 0) {
+    writer.writeUint32(
+      3,
+      f
     );
   }
 };
@@ -460,6 +472,24 @@ proto.ots.ResolveForeignEventsInTicketResponse.prototype.clearReason = function(
  */
 proto.ots.ResolveForeignEventsInTicketResponse.prototype.hasReason = function() {
   return jspb.Message.getField(this, 2) != null;
+};
+
+
+/**
+ * optional uint32 sequence_id = 3;
+ * @return {number}
+ */
+proto.ots.ResolveForeignEventsInTicketResponse.prototype.getSequenceId = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 3, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.ots.ResolveForeignEventsInTicketResponse} returns this
+ */
+proto.ots.ResolveForeignEventsInTicketResponse.prototype.setSequenceId = function(value) {
+  return jspb.Message.setProto3IntField(this, 3, value);
 };
 
 

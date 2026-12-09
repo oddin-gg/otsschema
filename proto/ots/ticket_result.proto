@@ -87,6 +87,11 @@ message TicketResultState {
   // Unique ticket id from operator’s system.
   string id = 1;
 
+  // Sequence id represents ticket state version.
+  // Deprecated: not populated properly yet, currently it serves as preparation for future features.
+  // The deprecation will be removed in the future.
+  uint32 sequence_id = 12 [deprecated = true];
+
   // Resulting status - WON | VOIDED | LOST | PENDING_LOST | NOT_RESULTED | REJECTED.
   enums.ResultingStatus ticket_status = 2;
 
