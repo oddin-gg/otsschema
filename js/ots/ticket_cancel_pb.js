@@ -616,7 +616,8 @@ proto.ots.TicketCancelResponse.toObject = function(includeInstance, msg) {
   var f, obj = {
 status: jspb.Message.getFieldWithDefault(msg, 1, 0),
 cancelRejectionReason: jspb.Message.getFieldWithDefault(msg, 2, 0),
-cancelRejectionMessage: jspb.Message.getFieldWithDefault(msg, 3, "")
+cancelRejectionMessage: jspb.Message.getFieldWithDefault(msg, 3, ""),
+sequenceId: jspb.Message.getFieldWithDefault(msg, 4, 0)
   };
 
   if (includeInstance) {
@@ -665,6 +666,10 @@ proto.ots.TicketCancelResponse.deserializeBinaryFromReader = function(msg, reade
       var value = /** @type {string} */ (reader.readString());
       msg.setCancelRejectionMessage(value);
       break;
+    case 4:
+      var value = /** @type {number} */ (reader.readUint32());
+      msg.setSequenceId(value);
+      break;
     default:
       reader.skipField();
       break;
@@ -712,6 +717,13 @@ proto.ots.TicketCancelResponse.serializeBinaryToWriter = function(message, write
   if (f.length > 0) {
     writer.writeString(
       3,
+      f
+    );
+  }
+  f = message.getSequenceId();
+  if (f !== 0) {
+    writer.writeUint32(
+      4,
       f
     );
   }
@@ -769,6 +781,24 @@ proto.ots.TicketCancelResponse.prototype.getCancelRejectionMessage = function() 
  */
 proto.ots.TicketCancelResponse.prototype.setCancelRejectionMessage = function(value) {
   return jspb.Message.setProto3StringField(this, 3, value);
+};
+
+
+/**
+ * optional uint32 sequence_id = 4;
+ * @return {number}
+ */
+proto.ots.TicketCancelResponse.prototype.getSequenceId = function() {
+  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 4, 0));
+};
+
+
+/**
+ * @param {number} value
+ * @return {!proto.ots.TicketCancelResponse} returns this
+ */
+proto.ots.TicketCancelResponse.prototype.setSequenceId = function(value) {
+  return jspb.Message.setProto3IntField(this, 4, value);
 };
 
 

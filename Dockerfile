@@ -77,7 +77,7 @@ FROM eclipse-temurin:17-jdk AS java-gen
 
 ARG PROTOBUF_COMPILER_VERSION
 
-RUN apt-get update && apt-get install -y protobuf-compiler=${PROTOBUF_COMPILER_VERSION}
+RUN apt-get update && apt-get install -y protobuf-compiler=${PROTOBUF_COMPILER_VERSION} libprotobuf-dev=${PROTOBUF_COMPILER_VERSION}
 
 WORKDIR /app
 

@@ -27,7 +27,7 @@ from ots_schema.ots.enum import enums_pb2 as ots_dot_enum_dot_enums__pb2
 from ots_schema.ots import commons_pb2 as ots_dot_commons__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n*ots/resolve_foreign_events_in_ticket.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\"w\n#ResolveForeignEventsInTicketRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12\x15\n\rforeign_stake\x18\x03 \x01(\x04\x12-\n\ttimestamp\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"p\n$ResolveForeignEventsInTicketResponse\x12+\n\x06status\x18\x01 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x1b\n\x06reason\x18\x02 \x01(\x0b\x32\x0b.ots.ReasonB\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n*ots/resolve_foreign_events_in_ticket.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\"w\n#ResolveForeignEventsInTicketRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12\x15\n\rforeign_stake\x18\x03 \x01(\x04\x12-\n\ttimestamp\x18\x04 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\"\x89\x01\n$ResolveForeignEventsInTicketResponse\x12+\n\x06status\x18\x01 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x1b\n\x06reason\x18\x02 \x01(\x0b\x32\x0b.ots.Reason\x12\x17\n\x0bsequence_id\x18\x03 \x01(\rB\x02\x18\x01\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,8 +35,10 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'ots.resolve_foreign_events_
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\rcom.oddin.otsZ\014oddin.gg/ots'
+  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE'].fields_by_name['sequence_id']._loaded_options = None
+  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE'].fields_by_name['sequence_id']._serialized_options = b'\030\001'
   _globals['_RESOLVEFOREIGNEVENTSINTICKETREQUEST']._serialized_start=125
   _globals['_RESOLVEFOREIGNEVENTSINTICKETREQUEST']._serialized_end=244
-  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE']._serialized_start=246
-  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE']._serialized_end=358
+  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE']._serialized_start=247
+  _globals['_RESOLVEFOREIGNEVENTSINTICKETRESPONSE']._serialized_end=384
 # @@protoc_insertion_point(module_scope)
