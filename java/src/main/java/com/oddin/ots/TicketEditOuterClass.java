@@ -99,7 +99,7 @@ public final class TicketEditOuterClass {
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     int getRemoveSelectionsCount();
     /**
@@ -107,7 +107,7 @@ public final class TicketEditOuterClass {
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     boolean containsRemoveSelections(
         java.lang.String key);
@@ -115,37 +115,37 @@ public final class TicketEditOuterClass {
      * Use {@link #getRemoveSelectionsMap()} instead.
      */
     @java.lang.Deprecated
-    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+    java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     getRemoveSelections();
     /**
      * <pre>
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
-    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+    java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     getRemoveSelectionsMap();
     /**
      * <pre>
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrDefault(
         java.lang.String key,
         /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue);
     /**
      * <pre>
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
-    com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrThrow(
+    com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrThrow(
         java.lang.String key);
 
     /**
@@ -153,7 +153,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     int getAddSelectionsCount();
     /**
@@ -161,7 +161,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     boolean containsAddSelections(
         java.lang.String key);
@@ -169,37 +169,37 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Use {@link #getAddSelectionsMap()} instead.
      */
     @java.lang.Deprecated
-    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+    java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     getAddSelections();
     /**
      * <pre>
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
-    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+    java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     getAddSelectionsMap();
     /**
      * <pre>
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrDefault(
         java.lang.String key,
         /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue);
     /**
      * <pre>
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
-    com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrThrow(
+    com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrThrow(
         java.lang.String key);
   }
   /**
@@ -394,19 +394,19 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
     public static final int REMOVE_SELECTIONS_FIELD_NUMBER = 5;
     private static final class RemoveSelectionsDefaultEntryHolder {
       static final com.google.protobuf.MapEntry<
-          java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> defaultEntry =
+          java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> defaultEntry =
               com.google.protobuf.MapEntry
-              .<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>newDefaultInstance(
+              .<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>newDefaultInstance(
                   com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEdit_RemoveSelectionsEntry_descriptor, 
                   com.google.protobuf.WireFormat.FieldType.STRING,
                   "",
                   com.google.protobuf.WireFormat.FieldType.MESSAGE,
-                  com.oddin.ots.TicketOuterClass.TicketSelection.getDefaultInstance());
+                  com.oddin.ots.TicketEditOuterClass.TicketEditSelection.getDefaultInstance());
     }
     @SuppressWarnings("serial")
     private com.google.protobuf.MapField<
-        java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> removeSelections_;
-    private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+        java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> removeSelections_;
+    private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     internalGetRemoveSelections() {
       if (removeSelections_ == null) {
         return com.google.protobuf.MapField.emptyMapField(
@@ -422,7 +422,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     @java.lang.Override
     public boolean containsRemoveSelections(
@@ -435,7 +435,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      */
     @java.lang.Override
     @java.lang.Deprecated
-    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getRemoveSelections() {
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getRemoveSelections() {
       return getRemoveSelectionsMap();
     }
     /**
@@ -443,10 +443,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     @java.lang.Override
-    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getRemoveSelectionsMap() {
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getRemoveSelectionsMap() {
       return internalGetRemoveSelections().getMap();
     }
     /**
@@ -454,16 +454,16 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue);
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     @java.lang.Override
     public /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrDefault(
         java.lang.String key,
         /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+      java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
           internalGetRemoveSelections().getMap();
       return map.containsKey(key) ? map.get(key) : defaultValue;
     }
@@ -472,13 +472,13 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      * Array of selections which should be removed from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
      */
     @java.lang.Override
-    public com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrThrow(
+    public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrThrow(
         java.lang.String key) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+      java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
           internalGetRemoveSelections().getMap();
       if (!map.containsKey(key)) {
         throw new java.lang.IllegalArgumentException();
@@ -489,19 +489,19 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
     public static final int ADD_SELECTIONS_FIELD_NUMBER = 6;
     private static final class AddSelectionsDefaultEntryHolder {
       static final com.google.protobuf.MapEntry<
-          java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> defaultEntry =
+          java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> defaultEntry =
               com.google.protobuf.MapEntry
-              .<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>newDefaultInstance(
+              .<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>newDefaultInstance(
                   com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEdit_AddSelectionsEntry_descriptor, 
                   com.google.protobuf.WireFormat.FieldType.STRING,
                   "",
                   com.google.protobuf.WireFormat.FieldType.MESSAGE,
-                  com.oddin.ots.TicketOuterClass.TicketSelection.getDefaultInstance());
+                  com.oddin.ots.TicketEditOuterClass.TicketEditSelection.getDefaultInstance());
     }
     @SuppressWarnings("serial")
     private com.google.protobuf.MapField<
-        java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> addSelections_;
-    private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+        java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> addSelections_;
+    private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
     internalGetAddSelections() {
       if (addSelections_ == null) {
         return com.google.protobuf.MapField.emptyMapField(
@@ -517,7 +517,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     @java.lang.Override
     public boolean containsAddSelections(
@@ -530,7 +530,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      */
     @java.lang.Override
     @java.lang.Deprecated
-    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getAddSelections() {
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getAddSelections() {
       return getAddSelectionsMap();
     }
     /**
@@ -538,10 +538,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     @java.lang.Override
-    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getAddSelectionsMap() {
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getAddSelectionsMap() {
       return internalGetAddSelections().getMap();
     }
     /**
@@ -549,16 +549,16 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     @java.lang.Override
     public /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrDefault(
         java.lang.String key,
         /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+      java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
           internalGetAddSelections().getMap();
       return map.containsKey(key) ? map.get(key) : defaultValue;
     }
@@ -567,13 +567,13 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
      * Array of selections which should be added from ticket
      * </pre>
      *
-     * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+     * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
      */
     @java.lang.Override
-    public com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrThrow(
+    public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrThrow(
         java.lang.String key) {
       if (key == null) { throw new NullPointerException("map key"); }
-      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+      java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
           internalGetAddSelections().getMap();
       if (!map.containsKey(key)) {
         throw new java.lang.IllegalArgumentException();
@@ -643,9 +643,9 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeEnumSize(4, acceptOddsChange_);
       }
-      for (java.util.Map.Entry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> entry
+      for (java.util.Map.Entry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> entry
            : internalGetRemoveSelections().getMap().entrySet()) {
-        com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+        com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
         removeSelections__ = RemoveSelectionsDefaultEntryHolder.defaultEntry.newBuilderForType()
             .setKey(entry.getKey())
             .setValue(entry.getValue())
@@ -653,9 +653,9 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
         size += com.google.protobuf.CodedOutputStream
             .computeMessageSize(5, removeSelections__);
       }
-      for (java.util.Map.Entry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> entry
+      for (java.util.Map.Entry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> entry
            : internalGetAddSelections().getMap().entrySet()) {
-        com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+        com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
         addSelections__ = AddSelectionsDefaultEntryHolder.defaultEntry.newBuilderForType()
             .setKey(entry.getKey())
             .setValue(entry.getValue())
@@ -1063,7 +1063,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
                 break;
               } // case 32
               case 42: {
-                com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+                com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
                 removeSelections__ = input.readMessage(
                     RemoveSelectionsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableRemoveSelections().getMutableMap().put(
@@ -1072,7 +1072,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
                 break;
               } // case 42
               case 50: {
-                com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+                com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
                 addSelections__ = input.readMessage(
                     AddSelectionsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
                 internalGetMutableAddSelections().getMutableMap().put(
@@ -1462,8 +1462,8 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
       }
 
       private com.google.protobuf.MapField<
-          java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> removeSelections_;
-      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+          java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> removeSelections_;
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           internalGetRemoveSelections() {
         if (removeSelections_ == null) {
           return com.google.protobuf.MapField.emptyMapField(
@@ -1471,7 +1471,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
         }
         return removeSelections_;
       }
-      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           internalGetMutableRemoveSelections() {
         if (removeSelections_ == null) {
           removeSelections_ = com.google.protobuf.MapField.newMapField(
@@ -1492,7 +1492,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       @java.lang.Override
       public boolean containsRemoveSelections(
@@ -1505,7 +1505,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        */
       @java.lang.Override
       @java.lang.Deprecated
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getRemoveSelections() {
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getRemoveSelections() {
         return getRemoveSelectionsMap();
       }
       /**
@@ -1513,10 +1513,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       @java.lang.Override
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getRemoveSelectionsMap() {
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getRemoveSelectionsMap() {
         return internalGetRemoveSelections().getMap();
       }
       /**
@@ -1524,16 +1524,16 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       @java.lang.Override
       public /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrDefault(
           java.lang.String key,
           /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
         if (key == null) { throw new NullPointerException("map key"); }
-        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+        java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
             internalGetRemoveSelections().getMap();
         return map.containsKey(key) ? map.get(key) : defaultValue;
       }
@@ -1542,13 +1542,13 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       @java.lang.Override
-      public com.oddin.ots.TicketOuterClass.TicketSelection getRemoveSelectionsOrThrow(
+      public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getRemoveSelectionsOrThrow(
           java.lang.String key) {
         if (key == null) { throw new NullPointerException("map key"); }
-        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+        java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
             internalGetRemoveSelections().getMap();
         if (!map.containsKey(key)) {
           throw new java.lang.IllegalArgumentException();
@@ -1566,7 +1566,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       public Builder removeRemoveSelections(
           java.lang.String key) {
@@ -1579,7 +1579,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Use alternate mutation accessors instead.
        */
       @java.lang.Deprecated
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           getMutableRemoveSelections() {
         bitField0_ |= 0x00000010;
         return internalGetMutableRemoveSelections().getMutableMap();
@@ -1589,11 +1589,11 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       public Builder putRemoveSelections(
           java.lang.String key,
-          com.oddin.ots.TicketOuterClass.TicketSelection value) {
+          com.oddin.ots.TicketEditOuterClass.TicketEditSelection value) {
         if (key == null) { throw new NullPointerException("map key"); }
         if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableRemoveSelections().getMutableMap()
@@ -1606,10 +1606,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be removed from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; remove_selections = 5;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; remove_selections = 5;</code>
        */
       public Builder putAllRemoveSelections(
-          java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> values) {
+          java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> values) {
         internalGetMutableRemoveSelections().getMutableMap()
             .putAll(values);
         bitField0_ |= 0x00000010;
@@ -1617,8 +1617,8 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
       }
 
       private com.google.protobuf.MapField<
-          java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> addSelections_;
-      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+          java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> addSelections_;
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           internalGetAddSelections() {
         if (addSelections_ == null) {
           return com.google.protobuf.MapField.emptyMapField(
@@ -1626,7 +1626,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
         }
         return addSelections_;
       }
-      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           internalGetMutableAddSelections() {
         if (addSelections_ == null) {
           addSelections_ = com.google.protobuf.MapField.newMapField(
@@ -1647,7 +1647,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       @java.lang.Override
       public boolean containsAddSelections(
@@ -1660,7 +1660,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        */
       @java.lang.Override
       @java.lang.Deprecated
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getAddSelections() {
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getAddSelections() {
         return getAddSelectionsMap();
       }
       /**
@@ -1668,10 +1668,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       @java.lang.Override
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> getAddSelectionsMap() {
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> getAddSelectionsMap() {
         return internalGetAddSelections().getMap();
       }
       /**
@@ -1679,16 +1679,16 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       @java.lang.Override
       public /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrDefault(
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrDefault(
           java.lang.String key,
           /* nullable */
-com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
+com.oddin.ots.TicketEditOuterClass.TicketEditSelection defaultValue) {
         if (key == null) { throw new NullPointerException("map key"); }
-        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+        java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
             internalGetAddSelections().getMap();
         return map.containsKey(key) ? map.get(key) : defaultValue;
       }
@@ -1697,13 +1697,13 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       @java.lang.Override
-      public com.oddin.ots.TicketOuterClass.TicketSelection getAddSelectionsOrThrow(
+      public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getAddSelectionsOrThrow(
           java.lang.String key) {
         if (key == null) { throw new NullPointerException("map key"); }
-        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> map =
+        java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> map =
             internalGetAddSelections().getMap();
         if (!map.containsKey(key)) {
           throw new java.lang.IllegalArgumentException();
@@ -1721,7 +1721,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       public Builder removeAddSelections(
           java.lang.String key) {
@@ -1734,7 +1734,7 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Use alternate mutation accessors instead.
        */
       @java.lang.Deprecated
-      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection>
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection>
           getMutableAddSelections() {
         bitField0_ |= 0x00000020;
         return internalGetMutableAddSelections().getMutableMap();
@@ -1744,11 +1744,11 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       public Builder putAddSelections(
           java.lang.String key,
-          com.oddin.ots.TicketOuterClass.TicketSelection value) {
+          com.oddin.ots.TicketEditOuterClass.TicketEditSelection value) {
         if (key == null) { throw new NullPointerException("map key"); }
         if (value == null) { throw new NullPointerException("map value"); }
         internalGetMutableAddSelections().getMutableMap()
@@ -1761,10 +1761,10 @@ com.oddin.ots.TicketOuterClass.TicketSelection defaultValue) {
        * Array of selections which should be added from ticket
        * </pre>
        *
-       * <code>map&lt;string, .ots.TicketSelection&gt; add_selections = 6;</code>
+       * <code>map&lt;string, .ots.TicketEditSelection&gt; add_selections = 6;</code>
        */
       public Builder putAllAddSelections(
-          java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.TicketSelection> values) {
+          java.util.Map<java.lang.String, com.oddin.ots.TicketEditOuterClass.TicketEditSelection> values) {
         internalGetMutableAddSelections().getMutableMap()
             .putAll(values);
         bitField0_ |= 0x00000020;
@@ -1979,6 +1979,60 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
      * @return The totalOdds.
      */
     long getTotalOdds();
+
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    int getAutoAcceptedOddsCount();
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    boolean containsAutoAcceptedOdds(
+        java.lang.String key);
+    /**
+     * Use {@link #getAutoAcceptedOddsMap()} instead.
+     */
+    @java.lang.Deprecated
+    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+    getAutoAcceptedOdds();
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+    getAutoAcceptedOddsMap();
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrDefault(
+        java.lang.String key,
+        /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue);
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrThrow(
+        java.lang.String key);
   }
   /**
    * Protobuf type {@code ots.TicketEditState}
@@ -2021,6 +2075,8 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
       switch (number) {
         case 5:
           return internalGetSelectionInfo();
+        case 7:
+          return internalGetAutoAcceptedOdds();
         default:
           throw new RuntimeException(
               "Invalid map field number: " + number);
@@ -2272,6 +2328,101 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       return totalOdds_;
     }
 
+    public static final int AUTO_ACCEPTED_ODDS_FIELD_NUMBER = 7;
+    private static final class AutoAcceptedOddsDefaultEntryHolder {
+      static final com.google.protobuf.MapEntry<
+          java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> defaultEntry =
+              com.google.protobuf.MapEntry
+              .<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>newDefaultInstance(
+                  com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_descriptor, 
+                  com.google.protobuf.WireFormat.FieldType.STRING,
+                  "",
+                  com.google.protobuf.WireFormat.FieldType.MESSAGE,
+                  com.oddin.ots.TicketOuterClass.AutoAcceptedOdds.getDefaultInstance());
+    }
+    @SuppressWarnings("serial")
+    private com.google.protobuf.MapField<
+        java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> autoAcceptedOdds_;
+    private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+    internalGetAutoAcceptedOdds() {
+      if (autoAcceptedOdds_ == null) {
+        return com.google.protobuf.MapField.emptyMapField(
+            AutoAcceptedOddsDefaultEntryHolder.defaultEntry);
+      }
+      return autoAcceptedOdds_;
+    }
+    public int getAutoAcceptedOddsCount() {
+      return internalGetAutoAcceptedOdds().getMap().size();
+    }
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    @java.lang.Override
+    public boolean containsAutoAcceptedOdds(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      return internalGetAutoAcceptedOdds().getMap().containsKey(key);
+    }
+    /**
+     * Use {@link #getAutoAcceptedOddsMap()} instead.
+     */
+    @java.lang.Override
+    @java.lang.Deprecated
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> getAutoAcceptedOdds() {
+      return getAutoAcceptedOddsMap();
+    }
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    @java.lang.Override
+    public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> getAutoAcceptedOddsMap() {
+      return internalGetAutoAcceptedOdds().getMap();
+    }
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    @java.lang.Override
+    public /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrDefault(
+        java.lang.String key,
+        /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> map =
+          internalGetAutoAcceptedOdds().getMap();
+      return map.containsKey(key) ? map.get(key) : defaultValue;
+    }
+    /**
+     * <pre>
+     * Alternative odds used to accept bet.
+     * </pre>
+     *
+     * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrThrow(
+        java.lang.String key) {
+      if (key == null) { throw new NullPointerException("map key"); }
+      java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> map =
+          internalGetAutoAcceptedOdds().getMap();
+      if (!map.containsKey(key)) {
+        throw new java.lang.IllegalArgumentException();
+      }
+      return map.get(key);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -2307,6 +2458,12 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       if (totalOdds_ != 0L) {
         output.writeUInt64(6, totalOdds_);
       }
+      com.google.protobuf.GeneratedMessageV3
+        .serializeStringMapTo(
+          output,
+          internalGetAutoAcceptedOdds(),
+          AutoAcceptedOddsDefaultEntryHolder.defaultEntry,
+          7);
       getUnknownFields().writeTo(output);
     }
 
@@ -2345,6 +2502,16 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         size += com.google.protobuf.CodedOutputStream
           .computeUInt64Size(6, totalOdds_);
       }
+      for (java.util.Map.Entry<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> entry
+           : internalGetAutoAcceptedOdds().getMap().entrySet()) {
+        com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+        autoAcceptedOdds__ = AutoAcceptedOddsDefaultEntryHolder.defaultEntry.newBuilderForType()
+            .setKey(entry.getKey())
+            .setValue(entry.getValue())
+            .build();
+        size += com.google.protobuf.CodedOutputStream
+            .computeMessageSize(7, autoAcceptedOdds__);
+      }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
       return size;
@@ -2374,6 +2541,8 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
           other.internalGetSelectionInfo())) return false;
       if (getTotalOdds()
           != other.getTotalOdds()) return false;
+      if (!internalGetAutoAcceptedOdds().equals(
+          other.internalGetAutoAcceptedOdds())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -2402,6 +2571,10 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       hash = (37 * hash) + TOTAL_ODDS_FIELD_NUMBER;
       hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
           getTotalOdds());
+      if (!internalGetAutoAcceptedOdds().getMap().isEmpty()) {
+        hash = (37 * hash) + AUTO_ACCEPTED_ODDS_FIELD_NUMBER;
+        hash = (53 * hash) + internalGetAutoAcceptedOdds().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -2515,6 +2688,8 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         switch (number) {
           case 5:
             return internalGetSelectionInfo();
+          case 7:
+            return internalGetAutoAcceptedOdds();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -2526,6 +2701,8 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         switch (number) {
           case 5:
             return internalGetMutableSelectionInfo();
+          case 7:
+            return internalGetMutableAutoAcceptedOdds();
           default:
             throw new RuntimeException(
                 "Invalid map field number: " + number);
@@ -2563,6 +2740,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         }
         internalGetMutableSelectionInfo().clear();
         totalOdds_ = 0L;
+        internalGetMutableAutoAcceptedOdds().clear();
         return this;
       }
 
@@ -2616,6 +2794,10 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         }
         if (((from_bitField0_ & 0x00000020) != 0)) {
           result.totalOdds_ = totalOdds_;
+        }
+        if (((from_bitField0_ & 0x00000040) != 0)) {
+          result.autoAcceptedOdds_ = internalGetAutoAcceptedOdds();
+          result.autoAcceptedOdds_.makeImmutable();
         }
       }
 
@@ -2683,6 +2865,9 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         if (other.getTotalOdds() != 0L) {
           setTotalOdds(other.getTotalOdds());
         }
+        internalGetMutableAutoAcceptedOdds().mergeFrom(
+            other.internalGetAutoAcceptedOdds());
+        bitField0_ |= 0x00000040;
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -2745,6 +2930,15 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 48
+              case 58: {
+                com.google.protobuf.MapEntry<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+                autoAcceptedOdds__ = input.readMessage(
+                    AutoAcceptedOddsDefaultEntryHolder.defaultEntry.getParserForType(), extensionRegistry);
+                internalGetMutableAutoAcceptedOdds().getMutableMap().put(
+                    autoAcceptedOdds__.getKey(), autoAcceptedOdds__.getValue());
+                bitField0_ |= 0x00000040;
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -3329,6 +3523,161 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
         onChanged();
         return this;
       }
+
+      private com.google.protobuf.MapField<
+          java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> autoAcceptedOdds_;
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+          internalGetAutoAcceptedOdds() {
+        if (autoAcceptedOdds_ == null) {
+          return com.google.protobuf.MapField.emptyMapField(
+              AutoAcceptedOddsDefaultEntryHolder.defaultEntry);
+        }
+        return autoAcceptedOdds_;
+      }
+      private com.google.protobuf.MapField<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+          internalGetMutableAutoAcceptedOdds() {
+        if (autoAcceptedOdds_ == null) {
+          autoAcceptedOdds_ = com.google.protobuf.MapField.newMapField(
+              AutoAcceptedOddsDefaultEntryHolder.defaultEntry);
+        }
+        if (!autoAcceptedOdds_.isMutable()) {
+          autoAcceptedOdds_ = autoAcceptedOdds_.copy();
+        }
+        bitField0_ |= 0x00000040;
+        onChanged();
+        return autoAcceptedOdds_;
+      }
+      public int getAutoAcceptedOddsCount() {
+        return internalGetAutoAcceptedOdds().getMap().size();
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      @java.lang.Override
+      public boolean containsAutoAcceptedOdds(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        return internalGetAutoAcceptedOdds().getMap().containsKey(key);
+      }
+      /**
+       * Use {@link #getAutoAcceptedOddsMap()} instead.
+       */
+      @java.lang.Override
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> getAutoAcceptedOdds() {
+        return getAutoAcceptedOddsMap();
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      @java.lang.Override
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> getAutoAcceptedOddsMap() {
+        return internalGetAutoAcceptedOdds().getMap();
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      @java.lang.Override
+      public /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrDefault(
+          java.lang.String key,
+          /* nullable */
+com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> map =
+            internalGetAutoAcceptedOdds().getMap();
+        return map.containsKey(key) ? map.get(key) : defaultValue;
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      @java.lang.Override
+      public com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrThrow(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> map =
+            internalGetAutoAcceptedOdds().getMap();
+        if (!map.containsKey(key)) {
+          throw new java.lang.IllegalArgumentException();
+        }
+        return map.get(key);
+      }
+      public Builder clearAutoAcceptedOdds() {
+        bitField0_ = (bitField0_ & ~0x00000040);
+        internalGetMutableAutoAcceptedOdds().getMutableMap()
+            .clear();
+        return this;
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      public Builder removeAutoAcceptedOdds(
+          java.lang.String key) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        internalGetMutableAutoAcceptedOdds().getMutableMap()
+            .remove(key);
+        return this;
+      }
+      /**
+       * Use alternate mutation accessors instead.
+       */
+      @java.lang.Deprecated
+      public java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds>
+          getMutableAutoAcceptedOdds() {
+        bitField0_ |= 0x00000040;
+        return internalGetMutableAutoAcceptedOdds().getMutableMap();
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      public Builder putAutoAcceptedOdds(
+          java.lang.String key,
+          com.oddin.ots.TicketOuterClass.AutoAcceptedOdds value) {
+        if (key == null) { throw new NullPointerException("map key"); }
+        if (value == null) { throw new NullPointerException("map value"); }
+        internalGetMutableAutoAcceptedOdds().getMutableMap()
+            .put(key, value);
+        bitField0_ |= 0x00000040;
+        return this;
+      }
+      /**
+       * <pre>
+       * Alternative odds used to accept bet.
+       * </pre>
+       *
+       * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 7;</code>
+       */
+      public Builder putAllAutoAcceptedOdds(
+          java.util.Map<java.lang.String, com.oddin.ots.TicketOuterClass.AutoAcceptedOdds> values) {
+        internalGetMutableAutoAcceptedOdds().getMutableMap()
+            .putAll(values);
+        bitField0_ |= 0x00000040;
+        return this;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -3388,6 +3737,699 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
 
     @java.lang.Override
     public com.oddin.ots.TicketEditOuterClass.TicketEditState getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
+  public interface TicketEditSelectionOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ots.TicketEditSelection)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Selection ID must have specific format:
+     * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Selection ID must have specific format:
+     * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * Odds multiplied by 10000 and rounded to uint value.
+     * </pre>
+     *
+     * <code>uint64 odds = 2;</code>
+     * @return The odds.
+     */
+    long getOdds();
+  }
+  /**
+   * Protobuf type {@code ots.TicketEditSelection}
+   */
+  public static final class TicketEditSelection extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:ots.TicketEditSelection)
+      TicketEditSelectionOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use TicketEditSelection.newBuilder() to construct.
+    private TicketEditSelection(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private TicketEditSelection() {
+      id_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new TicketEditSelection();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditSelection_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditSelection_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.oddin.ots.TicketEditOuterClass.TicketEditSelection.class, com.oddin.ots.TicketEditOuterClass.TicketEditSelection.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Selection ID must have specific format:
+     * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Selection ID must have specific format:
+     * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ODDS_FIELD_NUMBER = 2;
+    private long odds_ = 0L;
+    /**
+     * <pre>
+     * Odds multiplied by 10000 and rounded to uint value.
+     * </pre>
+     *
+     * <code>uint64 odds = 2;</code>
+     * @return The odds.
+     */
+    @java.lang.Override
+    public long getOdds() {
+      return odds_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
+      }
+      if (odds_ != 0L) {
+        output.writeUInt64(2, odds_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
+      }
+      if (odds_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, odds_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.oddin.ots.TicketEditOuterClass.TicketEditSelection)) {
+        return super.equals(obj);
+      }
+      com.oddin.ots.TicketEditOuterClass.TicketEditSelection other = (com.oddin.ots.TicketEditOuterClass.TicketEditSelection) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (getOdds()
+          != other.getOdds()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + ODDS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOdds());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.oddin.ots.TicketEditOuterClass.TicketEditSelection prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * Protobuf type {@code ots.TicketEditSelection}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ots.TicketEditSelection)
+        com.oddin.ots.TicketEditOuterClass.TicketEditSelectionOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditSelection_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditSelection_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.oddin.ots.TicketEditOuterClass.TicketEditSelection.class, com.oddin.ots.TicketEditOuterClass.TicketEditSelection.Builder.class);
+      }
+
+      // Construct using com.oddin.ots.TicketEditOuterClass.TicketEditSelection.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        odds_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.oddin.ots.TicketEditOuterClass.internal_static_ots_TicketEditSelection_descriptor;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getDefaultInstanceForType() {
+        return com.oddin.ots.TicketEditOuterClass.TicketEditSelection.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketEditOuterClass.TicketEditSelection build() {
+        com.oddin.ots.TicketEditOuterClass.TicketEditSelection result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketEditOuterClass.TicketEditSelection buildPartial() {
+        com.oddin.ots.TicketEditOuterClass.TicketEditSelection result = new com.oddin.ots.TicketEditOuterClass.TicketEditSelection(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.oddin.ots.TicketEditOuterClass.TicketEditSelection result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.odds_ = odds_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.oddin.ots.TicketEditOuterClass.TicketEditSelection) {
+          return mergeFrom((com.oddin.ots.TicketEditOuterClass.TicketEditSelection)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.oddin.ots.TicketEditOuterClass.TicketEditSelection other) {
+        if (other == com.oddin.ots.TicketEditOuterClass.TicketEditSelection.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getOdds() != 0L) {
+          setOdds(other.getOdds());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                odds_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Selection ID must have specific format:
+       * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID must have specific format:
+       * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID must have specific format:
+       * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID must have specific format:
+       * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID must have specific format:
+       * * Only Regular TicketSelection: "od:&lt;product_id&gt;:&lt;event_id&gt;/&lt;market_id&gt;/&lt;outcome_id&gt;?&lt;specifier1&gt;=&lt;value1&gt;[&amp;&lt;specifierN=valueN&gt;]*"
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private long odds_ ;
+      /**
+       * <pre>
+       * Odds multiplied by 10000 and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @return The odds.
+       */
+      @java.lang.Override
+      public long getOdds() {
+        return odds_;
+      }
+      /**
+       * <pre>
+       * Odds multiplied by 10000 and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @param value The odds to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOdds(long value) {
+        
+        odds_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Odds multiplied by 10000 and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOdds() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        odds_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:ots.TicketEditSelection)
+    }
+
+    // @@protoc_insertion_point(class_scope:ots.TicketEditSelection)
+    private static final com.oddin.ots.TicketEditOuterClass.TicketEditSelection DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.oddin.ots.TicketEditOuterClass.TicketEditSelection();
+    }
+
+    public static com.oddin.ots.TicketEditOuterClass.TicketEditSelection getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<TicketEditSelection>
+        PARSER = new com.google.protobuf.AbstractParser<TicketEditSelection>() {
+      @java.lang.Override
+      public TicketEditSelection parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<TicketEditSelection> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TicketEditSelection> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.oddin.ots.TicketEditOuterClass.TicketEditSelection getDefaultInstanceForType() {
       return DEFAULT_INSTANCE;
     }
 
@@ -4379,6 +5421,16 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_ots_TicketEditState_SelectionInfoEntry_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ots_TicketEditSelection_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_ots_TicketEditSelection_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ots_TicketEditRejectReason_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -4395,34 +5447,39 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       "\n\025ots/ticket_edit.proto\022\003ots\032\037google/pro" +
       "tobuf/timestamp.proto\032\024ots/enum/enums.pr" +
       "oto\032\021ots/commons.proto\032\020ots/ticket.proto" +
-      "\"\256\003\n\nTicketEdit\022\n\n\002id\030\001 \001(\t\022\023\n\013sequence_" +
+      "\"\266\003\n\nTicketEdit\022\n\n\002id\030\001 \001(\t\022\023\n\013sequence_" +
       "id\030\002 \001(\r\022-\n\ttimestamp\030\003 \001(\0132\032.google.pro" +
       "tobuf.Timestamp\0227\n\022accept_odds_change\030\004 " +
       "\001(\0162\033.ots.enums.AcceptOddsChange\022@\n\021remo" +
       "ve_selections\030\005 \003(\0132%.ots.TicketEdit.Rem" +
       "oveSelectionsEntry\022:\n\016add_selections\030\006 \003" +
-      "(\0132\".ots.TicketEdit.AddSelectionsEntry\032M" +
-      "\n\025RemoveSelectionsEntry\022\013\n\003key\030\001 \001(\t\022#\n\005" +
-      "value\030\002 \001(\0132\024.ots.TicketSelection:\0028\001\032J\n" +
-      "\022AddSelectionsEntry\022\013\n\003key\030\001 \001(\t\022#\n\005valu" +
-      "e\030\002 \001(\0132\024.ots.TicketSelection:\0028\001\"\300\002\n\017Ti" +
-      "cketEditState\022\n\n\002id\030\001 \001(\t\022\023\n\013sequence_id" +
-      "\030\002 \001(\r\022+\n\006status\030\003 \001(\0162\033.ots.enums.Accep" +
-      "tanceStatus\0222\n\rreject_reason\030\004 \001(\0132\033.ots" +
-      ".TicketEditRejectReason\022?\n\016selection_inf" +
-      "o\030\005 \003(\0132\'.ots.TicketEditState.SelectionI" +
-      "nfoEntry\022\022\n\ntotal_odds\030\006 \001(\004\032V\n\022Selectio" +
+      "(\0132\".ots.TicketEdit.AddSelectionsEntry\032Q" +
+      "\n\025RemoveSelectionsEntry\022\013\n\003key\030\001 \001(\t\022\'\n\005" +
+      "value\030\002 \001(\0132\030.ots.TicketEditSelection:\0028" +
+      "\001\032N\n\022AddSelectionsEntry\022\013\n\003key\030\001 \001(\t\022\'\n\005" +
+      "value\030\002 \001(\0132\030.ots.TicketEditSelection:\0028" +
+      "\001\"\330\003\n\017TicketEditState\022\n\n\002id\030\001 \001(\t\022\023\n\013seq" +
+      "uence_id\030\002 \001(\r\022+\n\006status\030\003 \001(\0162\033.ots.enu" +
+      "ms.AcceptanceStatus\0222\n\rreject_reason\030\004 \001" +
+      "(\0132\033.ots.TicketEditRejectReason\022?\n\016selec" +
+      "tion_info\030\005 \003(\0132\'.ots.TicketEditState.Se" +
+      "lectionInfoEntry\022\022\n\ntotal_odds\030\006 \001(\004\022F\n\022" +
+      "auto_accepted_odds\030\007 \003(\0132*.ots.TicketEdi" +
+      "tState.AutoAcceptedOddsEntry\032V\n\022Selectio" +
       "nInfoEntry\022\013\n\003key\030\001 \001(\t\022/\n\005value\030\002 \001(\0132 " +
-      ".ots.TicketSelectionRejectReason:\0028\001\"\252\002\n" +
-      "\026TicketEditRejectReason\022.\n\004code\030\001 \001(\0162 ." +
-      "ots.TicketEditRejectReason.Code\022\017\n\007messa" +
-      "ge\030\002 \001(\t\"\316\001\n\004Code\022\024\n\020CODE_UNSPECIFIED\020\000\022" +
-      "\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INVALID_ARGUM" +
-      "ENT\020\002\022\022\n\016CODE_NOT_FOUND\020\003\022\025\n\021CODE_NOT_ED" +
-      "ITABLE\020\004\022\032\n\026CODE_STALE_SEQUENCE_ID\020\005\022\"\n\036" +
-      "CODE_SELECTIONS_NOT_ACCEPTABLE\020\006\022\027\n\023CODE" +
-      "_NOT_ACCEPTABLE\020\007B\035\n\rcom.oddin.otsZ\014oddi" +
-      "n.gg/otsb\006proto3"
+      ".ots.TicketSelectionRejectReason:\0028\001\032N\n\025" +
+      "AutoAcceptedOddsEntry\022\013\n\003key\030\001 \001(\t\022$\n\005va" +
+      "lue\030\002 \001(\0132\025.ots.AutoAcceptedOdds:\0028\001\"/\n\023" +
+      "TicketEditSelection\022\n\n\002id\030\001 \001(\t\022\014\n\004odds\030" +
+      "\002 \001(\004\"\252\002\n\026TicketEditRejectReason\022.\n\004code" +
+      "\030\001 \001(\0162 .ots.TicketEditRejectReason.Code" +
+      "\022\017\n\007message\030\002 \001(\t\"\316\001\n\004Code\022\024\n\020CODE_UNSPE" +
+      "CIFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INVA" +
+      "LID_ARGUMENT\020\002\022\022\n\016CODE_NOT_FOUND\020\003\022\025\n\021CO" +
+      "DE_NOT_EDITABLE\020\004\022\032\n\026CODE_STALE_SEQUENCE" +
+      "_ID\020\005\022\"\n\036CODE_SELECTIONS_NOT_ACCEPTABLE\020" +
+      "\006\022\027\n\023CODE_NOT_ACCEPTABLE\020\007B\035\n\rcom.oddin." +
+      "otsZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -4455,15 +5512,27 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
     internal_static_ots_TicketEditState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketEditState_descriptor,
-        new java.lang.String[] { "Id", "SequenceId", "Status", "RejectReason", "SelectionInfo", "TotalOdds", });
+        new java.lang.String[] { "Id", "SequenceId", "Status", "RejectReason", "SelectionInfo", "TotalOdds", "AutoAcceptedOdds", });
     internal_static_ots_TicketEditState_SelectionInfoEntry_descriptor =
       internal_static_ots_TicketEditState_descriptor.getNestedTypes().get(0);
     internal_static_ots_TicketEditState_SelectionInfoEntry_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketEditState_SelectionInfoEntry_descriptor,
         new java.lang.String[] { "Key", "Value", });
-    internal_static_ots_TicketEditRejectReason_descriptor =
+    internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_descriptor =
+      internal_static_ots_TicketEditState_descriptor.getNestedTypes().get(1);
+    internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_ots_TicketEditState_AutoAcceptedOddsEntry_descriptor,
+        new java.lang.String[] { "Key", "Value", });
+    internal_static_ots_TicketEditSelection_descriptor =
       getDescriptor().getMessageTypes().get(2);
+    internal_static_ots_TicketEditSelection_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_ots_TicketEditSelection_descriptor,
+        new java.lang.String[] { "Id", "Odds", });
+    internal_static_ots_TicketEditRejectReason_descriptor =
+      getDescriptor().getMessageTypes().get(3);
     internal_static_ots_TicketEditRejectReason_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketEditRejectReason_descriptor,

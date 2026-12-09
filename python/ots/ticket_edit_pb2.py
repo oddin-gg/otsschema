@@ -28,7 +28,7 @@ from ots_schema.ots import commons_pb2 as ots_dot_commons__pb2
 from ots_schema.ots import ticket_pb2 as ots_dot_ticket__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15ots/ticket_edit.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\x1a\x10ots/ticket.proto\"\xae\x03\n\nTicketEdit\x12\n\n\x02id\x18\x01 \x01(\t\x12\x13\n\x0bsequence_id\x18\x02 \x01(\r\x12-\n\ttimestamp\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x37\n\x12\x61\x63\x63\x65pt_odds_change\x18\x04 \x01(\x0e\x32\x1b.ots.enums.AcceptOddsChange\x12@\n\x11remove_selections\x18\x05 \x03(\x0b\x32%.ots.TicketEdit.RemoveSelectionsEntry\x12:\n\x0e\x61\x64\x64_selections\x18\x06 \x03(\x0b\x32\".ots.TicketEdit.AddSelectionsEntry\x1aM\n\x15RemoveSelectionsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12#\n\x05value\x18\x02 \x01(\x0b\x32\x14.ots.TicketSelection:\x02\x38\x01\x1aJ\n\x12\x41\x64\x64SelectionsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12#\n\x05value\x18\x02 \x01(\x0b\x32\x14.ots.TicketSelection:\x02\x38\x01\"\xc0\x02\n\x0fTicketEditState\x12\n\n\x02id\x18\x01 \x01(\t\x12\x13\n\x0bsequence_id\x18\x02 \x01(\r\x12+\n\x06status\x18\x03 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x32\n\rreject_reason\x18\x04 \x01(\x0b\x32\x1b.ots.TicketEditRejectReason\x12?\n\x0eselection_info\x18\x05 \x03(\x0b\x32\'.ots.TicketEditState.SelectionInfoEntry\x12\x12\n\ntotal_odds\x18\x06 \x01(\x04\x1aV\n\x12SelectionInfoEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12/\n\x05value\x18\x02 \x01(\x0b\x32 .ots.TicketSelectionRejectReason:\x02\x38\x01\"\xaa\x02\n\x16TicketEditRejectReason\x12.\n\x04\x63ode\x18\x01 \x01(\x0e\x32 .ots.TicketEditRejectReason.Code\x12\x0f\n\x07message\x18\x02 \x01(\t\"\xce\x01\n\x04\x43ode\x12\x14\n\x10\x43ODE_UNSPECIFIED\x10\x00\x12\x11\n\rCODE_INTERNAL\x10\x01\x12\x19\n\x15\x43ODE_INVALID_ARGUMENT\x10\x02\x12\x12\n\x0e\x43ODE_NOT_FOUND\x10\x03\x12\x15\n\x11\x43ODE_NOT_EDITABLE\x10\x04\x12\x1a\n\x16\x43ODE_STALE_SEQUENCE_ID\x10\x05\x12\"\n\x1e\x43ODE_SELECTIONS_NOT_ACCEPTABLE\x10\x06\x12\x17\n\x13\x43ODE_NOT_ACCEPTABLE\x10\x07\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x15ots/ticket_edit.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\x1a\x10ots/ticket.proto\"\xb6\x03\n\nTicketEdit\x12\n\n\x02id\x18\x01 \x01(\t\x12\x13\n\x0bsequence_id\x18\x02 \x01(\r\x12-\n\ttimestamp\x18\x03 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x37\n\x12\x61\x63\x63\x65pt_odds_change\x18\x04 \x01(\x0e\x32\x1b.ots.enums.AcceptOddsChange\x12@\n\x11remove_selections\x18\x05 \x03(\x0b\x32%.ots.TicketEdit.RemoveSelectionsEntry\x12:\n\x0e\x61\x64\x64_selections\x18\x06 \x03(\x0b\x32\".ots.TicketEdit.AddSelectionsEntry\x1aQ\n\x15RemoveSelectionsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\'\n\x05value\x18\x02 \x01(\x0b\x32\x18.ots.TicketEditSelection:\x02\x38\x01\x1aN\n\x12\x41\x64\x64SelectionsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12\'\n\x05value\x18\x02 \x01(\x0b\x32\x18.ots.TicketEditSelection:\x02\x38\x01\"\xd8\x03\n\x0fTicketEditState\x12\n\n\x02id\x18\x01 \x01(\t\x12\x13\n\x0bsequence_id\x18\x02 \x01(\r\x12+\n\x06status\x18\x03 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x32\n\rreject_reason\x18\x04 \x01(\x0b\x32\x1b.ots.TicketEditRejectReason\x12?\n\x0eselection_info\x18\x05 \x03(\x0b\x32\'.ots.TicketEditState.SelectionInfoEntry\x12\x12\n\ntotal_odds\x18\x06 \x01(\x04\x12\x46\n\x12\x61uto_accepted_odds\x18\x07 \x03(\x0b\x32*.ots.TicketEditState.AutoAcceptedOddsEntry\x1aV\n\x12SelectionInfoEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12/\n\x05value\x18\x02 \x01(\x0b\x32 .ots.TicketSelectionRejectReason:\x02\x38\x01\x1aN\n\x15\x41utoAcceptedOddsEntry\x12\x0b\n\x03key\x18\x01 \x01(\t\x12$\n\x05value\x18\x02 \x01(\x0b\x32\x15.ots.AutoAcceptedOdds:\x02\x38\x01\"/\n\x13TicketEditSelection\x12\n\n\x02id\x18\x01 \x01(\t\x12\x0c\n\x04odds\x18\x02 \x01(\x04\"\xaa\x02\n\x16TicketEditRejectReason\x12.\n\x04\x63ode\x18\x01 \x01(\x0e\x32 .ots.TicketEditRejectReason.Code\x12\x0f\n\x07message\x18\x02 \x01(\t\"\xce\x01\n\x04\x43ode\x12\x14\n\x10\x43ODE_UNSPECIFIED\x10\x00\x12\x11\n\rCODE_INTERNAL\x10\x01\x12\x19\n\x15\x43ODE_INVALID_ARGUMENT\x10\x02\x12\x12\n\x0e\x43ODE_NOT_FOUND\x10\x03\x12\x15\n\x11\x43ODE_NOT_EDITABLE\x10\x04\x12\x1a\n\x16\x43ODE_STALE_SEQUENCE_ID\x10\x05\x12\"\n\x1e\x43ODE_SELECTIONS_NOT_ACCEPTABLE\x10\x06\x12\x17\n\x13\x43ODE_NOT_ACCEPTABLE\x10\x07\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -42,18 +42,24 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['_TICKETEDIT_ADDSELECTIONSENTRY']._serialized_options = b'8\001'
   _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._loaded_options = None
   _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._serialized_options = b'8\001'
+  _globals['_TICKETEDITSTATE_AUTOACCEPTEDODDSENTRY']._loaded_options = None
+  _globals['_TICKETEDITSTATE_AUTOACCEPTEDODDSENTRY']._serialized_options = b'8\001'
   _globals['_TICKETEDIT']._serialized_start=123
-  _globals['_TICKETEDIT']._serialized_end=553
+  _globals['_TICKETEDIT']._serialized_end=561
   _globals['_TICKETEDIT_REMOVESELECTIONSENTRY']._serialized_start=400
-  _globals['_TICKETEDIT_REMOVESELECTIONSENTRY']._serialized_end=477
-  _globals['_TICKETEDIT_ADDSELECTIONSENTRY']._serialized_start=479
-  _globals['_TICKETEDIT_ADDSELECTIONSENTRY']._serialized_end=553
-  _globals['_TICKETEDITSTATE']._serialized_start=556
-  _globals['_TICKETEDITSTATE']._serialized_end=876
-  _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._serialized_start=790
-  _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._serialized_end=876
-  _globals['_TICKETEDITREJECTREASON']._serialized_start=879
-  _globals['_TICKETEDITREJECTREASON']._serialized_end=1177
-  _globals['_TICKETEDITREJECTREASON_CODE']._serialized_start=971
-  _globals['_TICKETEDITREJECTREASON_CODE']._serialized_end=1177
+  _globals['_TICKETEDIT_REMOVESELECTIONSENTRY']._serialized_end=481
+  _globals['_TICKETEDIT_ADDSELECTIONSENTRY']._serialized_start=483
+  _globals['_TICKETEDIT_ADDSELECTIONSENTRY']._serialized_end=561
+  _globals['_TICKETEDITSTATE']._serialized_start=564
+  _globals['_TICKETEDITSTATE']._serialized_end=1036
+  _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._serialized_start=870
+  _globals['_TICKETEDITSTATE_SELECTIONINFOENTRY']._serialized_end=956
+  _globals['_TICKETEDITSTATE_AUTOACCEPTEDODDSENTRY']._serialized_start=958
+  _globals['_TICKETEDITSTATE_AUTOACCEPTEDODDSENTRY']._serialized_end=1036
+  _globals['_TICKETEDITSELECTION']._serialized_start=1038
+  _globals['_TICKETEDITSELECTION']._serialized_end=1085
+  _globals['_TICKETEDITREJECTREASON']._serialized_start=1088
+  _globals['_TICKETEDITREJECTREASON']._serialized_end=1386
+  _globals['_TICKETEDITREJECTREASON_CODE']._serialized_start=1180
+  _globals['_TICKETEDITREJECTREASON_CODE']._serialized_end=1386
 # @@protoc_insertion_point(module_scope)

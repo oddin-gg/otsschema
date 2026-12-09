@@ -22,9 +22,9 @@ export class TicketEdit extends jspb.Message {
   getAcceptOddsChange(): ots_enum_enums_pb.AcceptOddsChangeMap[keyof ots_enum_enums_pb.AcceptOddsChangeMap];
   setAcceptOddsChange(value: ots_enum_enums_pb.AcceptOddsChangeMap[keyof ots_enum_enums_pb.AcceptOddsChangeMap]): void;
 
-  getRemoveSelectionsMap(): jspb.Map<string, ots_ticket_pb.TicketSelection>;
+  getRemoveSelectionsMap(): jspb.Map<string, TicketEditSelection>;
   clearRemoveSelectionsMap(): void;
-  getAddSelectionsMap(): jspb.Map<string, ots_ticket_pb.TicketSelection>;
+  getAddSelectionsMap(): jspb.Map<string, TicketEditSelection>;
   clearAddSelectionsMap(): void;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketEdit.AsObject;
@@ -42,8 +42,8 @@ export namespace TicketEdit {
     sequenceId: number,
     timestamp?: google_protobuf_timestamp_pb.Timestamp.AsObject,
     acceptOddsChange: ots_enum_enums_pb.AcceptOddsChangeMap[keyof ots_enum_enums_pb.AcceptOddsChangeMap],
-    removeSelectionsMap: Array<[string, ots_ticket_pb.TicketSelection.AsObject]>,
-    addSelectionsMap: Array<[string, ots_ticket_pb.TicketSelection.AsObject]>,
+    removeSelectionsMap: Array<[string, TicketEditSelection.AsObject]>,
+    addSelectionsMap: Array<[string, TicketEditSelection.AsObject]>,
   }
 }
 
@@ -67,6 +67,8 @@ export class TicketEditState extends jspb.Message {
   getTotalOdds(): number;
   setTotalOdds(value: number): void;
 
+  getAutoAcceptedOddsMap(): jspb.Map<string, ots_ticket_pb.AutoAcceptedOdds>;
+  clearAutoAcceptedOddsMap(): void;
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketEditState.AsObject;
   static toObject(includeInstance: boolean, msg: TicketEditState): TicketEditState.AsObject;
@@ -85,6 +87,31 @@ export namespace TicketEditState {
     rejectReason?: TicketEditRejectReason.AsObject,
     selectionInfoMap: Array<[string, ots_commons_pb.TicketSelectionRejectReason.AsObject]>,
     totalOdds: number,
+    autoAcceptedOddsMap: Array<[string, ots_ticket_pb.AutoAcceptedOdds.AsObject]>,
+  }
+}
+
+export class TicketEditSelection extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getOdds(): number;
+  setOdds(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketEditSelection.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketEditSelection): TicketEditSelection.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketEditSelection, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketEditSelection;
+  static deserializeBinaryFromReader(message: TicketEditSelection, reader: jspb.BinaryReader): TicketEditSelection;
+}
+
+export namespace TicketEditSelection {
+  export type AsObject = {
+    id: string,
+    odds: number,
   }
 }
 
