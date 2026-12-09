@@ -27,7 +27,7 @@ from ots_schema.ots.enum import enums_pb2 as ots_dot_enum_dot_enums__pb2
 from ots_schema.ots import commons_pb2 as ots_dot_commons__pb2
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14ots/ticket_ack.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\"\xa2\x01\n\x10TicketAckRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12-\n\ttimestamp\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x36\n\x11\x61\x63\x63\x65ptance_status\x18\x03 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x1b\n\x06reason\x18\x04 \x01(\x0b\x32\x0b.ots.Reason\"\x13\n\x11TicketAckResponseB\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n\x14ots/ticket_ack.proto\x12\x03ots\x1a\x1fgoogle/protobuf/timestamp.proto\x1a\x14ots/enum/enums.proto\x1a\x11ots/commons.proto\"\xa2\x01\n\x10TicketAckRequest\x12\n\n\x02id\x18\x01 \x01(\t\x12-\n\ttimestamp\x18\x02 \x01(\x0b\x32\x1a.google.protobuf.Timestamp\x12\x36\n\x11\x61\x63\x63\x65ptance_status\x18\x03 \x01(\x0e\x32\x1b.ots.enums.AcceptanceStatus\x12\x1b\n\x06reason\x18\x04 \x01(\x0b\x32\x0b.ots.Reason\",\n\x11TicketAckResponse\x12\x17\n\x0bsequence_id\x18\x01 \x01(\rB\x02\x18\x01\x42\x1d\n\rcom.oddin.otsZ\x0coddin.gg/otsb\x06proto3')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -35,8 +35,10 @@ _builder.BuildTopDescriptorsAndMessages(DESCRIPTOR, 'ots.ticket_ack_pb2', _globa
 if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'\n\rcom.oddin.otsZ\014oddin.gg/ots'
+  _globals['_TICKETACKRESPONSE'].fields_by_name['sequence_id']._loaded_options = None
+  _globals['_TICKETACKRESPONSE'].fields_by_name['sequence_id']._serialized_options = b'\030\001'
   _globals['_TICKETACKREQUEST']._serialized_start=104
   _globals['_TICKETACKREQUEST']._serialized_end=266
   _globals['_TICKETACKRESPONSE']._serialized_start=268
-  _globals['_TICKETACKRESPONSE']._serialized_end=287
+  _globals['_TICKETACKRESPONSE']._serialized_end=312
 # @@protoc_insertion_point(module_scope)

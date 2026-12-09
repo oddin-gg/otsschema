@@ -182,62 +182,6 @@ func (TicketBetRejectReason_Code) EnumDescriptor() ([]byte, []int) {
 	return file_ots_ticket_proto_rawDescGZIP(), []int{15, 0}
 }
 
-type TicketSelectionRejectReason_Code int32
-
-const (
-	// Not a valid value. Used for blocking 0 as invalid state.
-	TicketSelectionRejectReason_CODE_UNSPECIFIED TicketSelectionRejectReason_Code = 0
-	// Selection Odds is different from current odds.
-	TicketSelectionRejectReason_CODE_ODDS_CHANGED TicketSelectionRejectReason_Code = 1
-	// Selection is not active.
-	TicketSelectionRejectReason_CODE_NOT_ACTIVE TicketSelectionRejectReason_Code = 2
-	// Selection is not independent.
-	TicketSelectionRejectReason_CODE_NOT_INDEPENDENT TicketSelectionRejectReason_Code = 3
-)
-
-// Enum value maps for TicketSelectionRejectReason_Code.
-var (
-	TicketSelectionRejectReason_Code_name = map[int32]string{
-		0: "CODE_UNSPECIFIED",
-		1: "CODE_ODDS_CHANGED",
-		2: "CODE_NOT_ACTIVE",
-		3: "CODE_NOT_INDEPENDENT",
-	}
-	TicketSelectionRejectReason_Code_value = map[string]int32{
-		"CODE_UNSPECIFIED":     0,
-		"CODE_ODDS_CHANGED":    1,
-		"CODE_NOT_ACTIVE":      2,
-		"CODE_NOT_INDEPENDENT": 3,
-	}
-)
-
-func (x TicketSelectionRejectReason_Code) Enum() *TicketSelectionRejectReason_Code {
-	p := new(TicketSelectionRejectReason_Code)
-	*p = x
-	return p
-}
-
-func (x TicketSelectionRejectReason_Code) String() string {
-	return protoimpl.X.EnumStringOf(x.Descriptor(), protoreflect.EnumNumber(x))
-}
-
-func (TicketSelectionRejectReason_Code) Descriptor() protoreflect.EnumDescriptor {
-	return file_ots_ticket_proto_enumTypes[2].Descriptor()
-}
-
-func (TicketSelectionRejectReason_Code) Type() protoreflect.EnumType {
-	return &file_ots_ticket_proto_enumTypes[2]
-}
-
-func (x TicketSelectionRejectReason_Code) Number() protoreflect.EnumNumber {
-	return protoreflect.EnumNumber(x)
-}
-
-// Deprecated: Use TicketSelectionRejectReason_Code.Descriptor instead.
-func (TicketSelectionRejectReason_Code) EnumDescriptor() ([]byte, []int) {
-	return file_ots_ticket_proto_rawDescGZIP(), []int{17, 0}
-}
-
 type TicketRequest struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1634,63 +1578,6 @@ func (x *TicketResponseBetInfo) GetTotalOdds() uint64 {
 	return 0
 }
 
-type TicketSelectionRejectReason struct {
-	state         protoimpl.MessageState
-	sizeCache     protoimpl.SizeCache
-	unknownFields protoimpl.UnknownFields
-
-	// Reason code.
-	Code TicketSelectionRejectReason_Code `protobuf:"varint,1,opt,name=code,proto3,enum=ots.TicketSelectionRejectReason_Code" json:"code,omitempty"`
-	// Message describing a reason.
-	Message string `protobuf:"bytes,2,opt,name=message,proto3" json:"message,omitempty"`
-}
-
-func (x *TicketSelectionRejectReason) Reset() {
-	*x = TicketSelectionRejectReason{}
-	if protoimpl.UnsafeEnabled {
-		mi := &file_ots_ticket_proto_msgTypes[17]
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		ms.StoreMessageInfo(mi)
-	}
-}
-
-func (x *TicketSelectionRejectReason) String() string {
-	return protoimpl.X.MessageStringOf(x)
-}
-
-func (*TicketSelectionRejectReason) ProtoMessage() {}
-
-func (x *TicketSelectionRejectReason) ProtoReflect() protoreflect.Message {
-	mi := &file_ots_ticket_proto_msgTypes[17]
-	if protoimpl.UnsafeEnabled && x != nil {
-		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
-		if ms.LoadMessageInfo() == nil {
-			ms.StoreMessageInfo(mi)
-		}
-		return ms
-	}
-	return mi.MessageOf(x)
-}
-
-// Deprecated: Use TicketSelectionRejectReason.ProtoReflect.Descriptor instead.
-func (*TicketSelectionRejectReason) Descriptor() ([]byte, []int) {
-	return file_ots_ticket_proto_rawDescGZIP(), []int{17}
-}
-
-func (x *TicketSelectionRejectReason) GetCode() TicketSelectionRejectReason_Code {
-	if x != nil {
-		return x.Code
-	}
-	return TicketSelectionRejectReason_CODE_UNSPECIFIED
-}
-
-func (x *TicketSelectionRejectReason) GetMessage() string {
-	if x != nil {
-		return x.Message
-	}
-	return ""
-}
-
 type ResponseReoffer struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache
@@ -1702,7 +1589,7 @@ type ResponseReoffer struct {
 func (x *ResponseReoffer) Reset() {
 	*x = ResponseReoffer{}
 	if protoimpl.UnsafeEnabled {
-		mi := &file_ots_ticket_proto_msgTypes[18]
+		mi := &file_ots_ticket_proto_msgTypes[17]
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		ms.StoreMessageInfo(mi)
 	}
@@ -1715,7 +1602,7 @@ func (x *ResponseReoffer) String() string {
 func (*ResponseReoffer) ProtoMessage() {}
 
 func (x *ResponseReoffer) ProtoReflect() protoreflect.Message {
-	mi := &file_ots_ticket_proto_msgTypes[18]
+	mi := &file_ots_ticket_proto_msgTypes[17]
 	if protoimpl.UnsafeEnabled && x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -1728,7 +1615,7 @@ func (x *ResponseReoffer) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ResponseReoffer.ProtoReflect.Descriptor instead.
 func (*ResponseReoffer) Descriptor() ([]byte, []int) {
-	return file_ots_ticket_proto_rawDescGZIP(), []int{18}
+	return file_ots_ticket_proto_rawDescGZIP(), []int{17}
 }
 
 func (x *ResponseReoffer) GetStake() uint64 {
@@ -2041,25 +1928,12 @@ var file_ots_ticket_proto_rawDesc = []byte{
 	0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x52, 0x65, 0x6f, 0x66, 0x66, 0x65, 0x72, 0x52, 0x07,
 	0x72, 0x65, 0x6f, 0x66, 0x66, 0x65, 0x72, 0x12, 0x1d, 0x0a, 0x0a, 0x74, 0x6f, 0x74, 0x61, 0x6c,
 	0x5f, 0x6f, 0x64, 0x64, 0x73, 0x18, 0x04, 0x20, 0x01, 0x28, 0x04, 0x52, 0x09, 0x74, 0x6f, 0x74,
-	0x61, 0x6c, 0x4f, 0x64, 0x64, 0x73, 0x22, 0xd6, 0x01, 0x0a, 0x1b, 0x54, 0x69, 0x63, 0x6b, 0x65,
-	0x74, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x6a, 0x65, 0x63, 0x74,
-	0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x12, 0x39, 0x0a, 0x04, 0x63, 0x6f, 0x64, 0x65, 0x18, 0x01,
-	0x20, 0x01, 0x28, 0x0e, 0x32, 0x25, 0x2e, 0x6f, 0x74, 0x73, 0x2e, 0x54, 0x69, 0x63, 0x6b, 0x65,
-	0x74, 0x53, 0x65, 0x6c, 0x65, 0x63, 0x74, 0x69, 0x6f, 0x6e, 0x52, 0x65, 0x6a, 0x65, 0x63, 0x74,
-	0x52, 0x65, 0x61, 0x73, 0x6f, 0x6e, 0x2e, 0x43, 0x6f, 0x64, 0x65, 0x52, 0x04, 0x63, 0x6f, 0x64,
-	0x65, 0x12, 0x18, 0x0a, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x18, 0x02, 0x20, 0x01,
-	0x28, 0x09, 0x52, 0x07, 0x6d, 0x65, 0x73, 0x73, 0x61, 0x67, 0x65, 0x22, 0x62, 0x0a, 0x04, 0x43,
-	0x6f, 0x64, 0x65, 0x12, 0x14, 0x0a, 0x10, 0x43, 0x4f, 0x44, 0x45, 0x5f, 0x55, 0x4e, 0x53, 0x50,
-	0x45, 0x43, 0x49, 0x46, 0x49, 0x45, 0x44, 0x10, 0x00, 0x12, 0x15, 0x0a, 0x11, 0x43, 0x4f, 0x44,
-	0x45, 0x5f, 0x4f, 0x44, 0x44, 0x53, 0x5f, 0x43, 0x48, 0x41, 0x4e, 0x47, 0x45, 0x44, 0x10, 0x01,
-	0x12, 0x13, 0x0a, 0x0f, 0x43, 0x4f, 0x44, 0x45, 0x5f, 0x4e, 0x4f, 0x54, 0x5f, 0x41, 0x43, 0x54,
-	0x49, 0x56, 0x45, 0x10, 0x02, 0x12, 0x18, 0x0a, 0x14, 0x43, 0x4f, 0x44, 0x45, 0x5f, 0x4e, 0x4f,
-	0x54, 0x5f, 0x49, 0x4e, 0x44, 0x45, 0x50, 0x45, 0x4e, 0x44, 0x45, 0x4e, 0x54, 0x10, 0x03, 0x22,
-	0x27, 0x0a, 0x0f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e, 0x73, 0x65, 0x52, 0x65, 0x6f, 0x66, 0x66,
-	0x65, 0x72, 0x12, 0x14, 0x0a, 0x05, 0x73, 0x74, 0x61, 0x6b, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28,
-	0x04, 0x52, 0x05, 0x73, 0x74, 0x61, 0x6b, 0x65, 0x42, 0x1d, 0x0a, 0x0d, 0x63, 0x6f, 0x6d, 0x2e,
-	0x6f, 0x64, 0x64, 0x69, 0x6e, 0x2e, 0x6f, 0x74, 0x73, 0x5a, 0x0c, 0x6f, 0x64, 0x64, 0x69, 0x6e,
-	0x2e, 0x67, 0x67, 0x2f, 0x6f, 0x74, 0x73, 0x62, 0x06, 0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
+	0x61, 0x6c, 0x4f, 0x64, 0x64, 0x73, 0x22, 0x27, 0x0a, 0x0f, 0x52, 0x65, 0x73, 0x70, 0x6f, 0x6e,
+	0x73, 0x65, 0x52, 0x65, 0x6f, 0x66, 0x66, 0x65, 0x72, 0x12, 0x14, 0x0a, 0x05, 0x73, 0x74, 0x61,
+	0x6b, 0x65, 0x18, 0x01, 0x20, 0x01, 0x28, 0x04, 0x52, 0x05, 0x73, 0x74, 0x61, 0x6b, 0x65, 0x42,
+	0x1d, 0x0a, 0x0d, 0x63, 0x6f, 0x6d, 0x2e, 0x6f, 0x64, 0x64, 0x69, 0x6e, 0x2e, 0x6f, 0x74, 0x73,
+	0x5a, 0x0c, 0x6f, 0x64, 0x64, 0x69, 0x6e, 0x2e, 0x67, 0x67, 0x2f, 0x6f, 0x74, 0x73, 0x62, 0x06,
+	0x70, 0x72, 0x6f, 0x74, 0x6f, 0x33,
 }
 
 var (
@@ -2074,110 +1948,108 @@ func file_ots_ticket_proto_rawDescGZIP() []byte {
 	return file_ots_ticket_proto_rawDescData
 }
 
-var file_ots_ticket_proto_enumTypes = make([]protoimpl.EnumInfo, 3)
-var file_ots_ticket_proto_msgTypes = make([]protoimpl.MessageInfo, 24)
+var file_ots_ticket_proto_enumTypes = make([]protoimpl.EnumInfo, 2)
+var file_ots_ticket_proto_msgTypes = make([]protoimpl.MessageInfo, 23)
 var file_ots_ticket_proto_goTypes = []interface{}{
-	(TicketRejectReason_Code)(0),          // 0: ots.TicketRejectReason.Code
-	(TicketBetRejectReason_Code)(0),       // 1: ots.TicketBetRejectReason.Code
-	(TicketSelectionRejectReason_Code)(0), // 2: ots.TicketSelectionRejectReason.Code
-	(*TicketRequest)(nil),                 // 3: ots.TicketRequest
-	(*TicketResponse)(nil),                // 4: ots.TicketResponse
-	(*TicketMaxStake)(nil),                // 5: ots.TicketMaxStake
-	(*TicketMaxStakeState)(nil),           // 6: ots.TicketMaxStakeState
-	(*Ticket)(nil),                        // 7: ots.Ticket
-	(*TicketSelection)(nil),               // 8: ots.TicketSelection
-	(*OBBSessionInfo)(nil),                // 9: ots.OBBSessionInfo
-	(*TicketCustomer)(nil),                // 10: ots.TicketCustomer
-	(*Bet)(nil),                           // 11: ots.Bet
-	(*BetSelection)(nil),                  // 12: ots.BetSelection
-	(*BetStake)(nil),                      // 13: ots.BetStake
-	(*BetBonus)(nil),                      // 14: ots.BetBonus
-	(*TicketState)(nil),                   // 15: ots.TicketState
-	(*AutoAcceptedOdds)(nil),              // 16: ots.AutoAcceptedOdds
-	(*TicketRejectReason)(nil),            // 17: ots.TicketRejectReason
-	(*TicketBetRejectReason)(nil),         // 18: ots.TicketBetRejectReason
-	(*TicketResponseBetInfo)(nil),         // 19: ots.TicketResponseBetInfo
-	(*TicketSelectionRejectReason)(nil),   // 20: ots.TicketSelectionRejectReason
-	(*ResponseReoffer)(nil),               // 21: ots.ResponseReoffer
-	nil,                                   // 22: ots.Ticket.SelectionsEntry
-	nil,                                   // 23: ots.Ticket.MetadataEntry
-	nil,                                   // 24: ots.TicketState.BetInfoEntry
-	nil,                                   // 25: ots.TicketState.SelectionInfoEntry
-	nil,                                   // 26: ots.TicketState.AutoAcceptedOddsEntry
-	(*StreamKeepalive)(nil),               // 27: ots.StreamKeepalive
-	(*TicketCashout)(nil),                 // 28: ots.TicketCashout
-	(*TicketCashoutState)(nil),            // 29: ots.TicketCashoutState
-	(*timestamppb.Timestamp)(nil),         // 30: google.protobuf.Timestamp
-	(AcceptOddsChange)(0),                 // 31: ots.enums.AcceptOddsChange
-	(*wrapperspb.StringValue)(nil),        // 32: google.protobuf.StringValue
-	(TicketChannel)(0),                    // 33: ots.enums.TicketChannel
-	(*wrapperspb.UInt64Value)(nil),        // 34: google.protobuf.UInt64Value
-	(*wrapperspb.BoolValue)(nil),          // 35: google.protobuf.BoolValue
-	(BetStakeType)(0),                     // 36: ots.enums.BetStakeType
-	(BetBonusType)(0),                     // 37: ots.enums.BetBonusType
-	(BetBonusMode)(0),                     // 38: ots.enums.BetBonusMode
-	(AcceptanceStatus)(0),                 // 39: ots.enums.AcceptanceStatus
-	(*wrapperspb.UInt32Value)(nil),        // 40: google.protobuf.UInt32Value
+	(TicketRejectReason_Code)(0),        // 0: ots.TicketRejectReason.Code
+	(TicketBetRejectReason_Code)(0),     // 1: ots.TicketBetRejectReason.Code
+	(*TicketRequest)(nil),               // 2: ots.TicketRequest
+	(*TicketResponse)(nil),              // 3: ots.TicketResponse
+	(*TicketMaxStake)(nil),              // 4: ots.TicketMaxStake
+	(*TicketMaxStakeState)(nil),         // 5: ots.TicketMaxStakeState
+	(*Ticket)(nil),                      // 6: ots.Ticket
+	(*TicketSelection)(nil),             // 7: ots.TicketSelection
+	(*OBBSessionInfo)(nil),              // 8: ots.OBBSessionInfo
+	(*TicketCustomer)(nil),              // 9: ots.TicketCustomer
+	(*Bet)(nil),                         // 10: ots.Bet
+	(*BetSelection)(nil),                // 11: ots.BetSelection
+	(*BetStake)(nil),                    // 12: ots.BetStake
+	(*BetBonus)(nil),                    // 13: ots.BetBonus
+	(*TicketState)(nil),                 // 14: ots.TicketState
+	(*AutoAcceptedOdds)(nil),            // 15: ots.AutoAcceptedOdds
+	(*TicketRejectReason)(nil),          // 16: ots.TicketRejectReason
+	(*TicketBetRejectReason)(nil),       // 17: ots.TicketBetRejectReason
+	(*TicketResponseBetInfo)(nil),       // 18: ots.TicketResponseBetInfo
+	(*ResponseReoffer)(nil),             // 19: ots.ResponseReoffer
+	nil,                                 // 20: ots.Ticket.SelectionsEntry
+	nil,                                 // 21: ots.Ticket.MetadataEntry
+	nil,                                 // 22: ots.TicketState.BetInfoEntry
+	nil,                                 // 23: ots.TicketState.SelectionInfoEntry
+	nil,                                 // 24: ots.TicketState.AutoAcceptedOddsEntry
+	(*StreamKeepalive)(nil),             // 25: ots.StreamKeepalive
+	(*TicketCashout)(nil),               // 26: ots.TicketCashout
+	(*TicketCashoutState)(nil),          // 27: ots.TicketCashoutState
+	(*timestamppb.Timestamp)(nil),       // 28: google.protobuf.Timestamp
+	(AcceptOddsChange)(0),               // 29: ots.enums.AcceptOddsChange
+	(*wrapperspb.StringValue)(nil),      // 30: google.protobuf.StringValue
+	(TicketChannel)(0),                  // 31: ots.enums.TicketChannel
+	(*wrapperspb.UInt64Value)(nil),      // 32: google.protobuf.UInt64Value
+	(*wrapperspb.BoolValue)(nil),        // 33: google.protobuf.BoolValue
+	(BetStakeType)(0),                   // 34: ots.enums.BetStakeType
+	(BetBonusType)(0),                   // 35: ots.enums.BetBonusType
+	(BetBonusMode)(0),                   // 36: ots.enums.BetBonusMode
+	(AcceptanceStatus)(0),               // 37: ots.enums.AcceptanceStatus
+	(*wrapperspb.UInt32Value)(nil),      // 38: google.protobuf.UInt32Value
+	(*TicketSelectionRejectReason)(nil), // 39: ots.TicketSelectionRejectReason
 }
 var file_ots_ticket_proto_depIdxs = []int32{
-	7,  // 0: ots.TicketRequest.ticket:type_name -> ots.Ticket
-	27, // 1: ots.TicketRequest.keepalive:type_name -> ots.StreamKeepalive
-	28, // 2: ots.TicketRequest.cashout:type_name -> ots.TicketCashout
-	5,  // 3: ots.TicketRequest.max_stake:type_name -> ots.TicketMaxStake
-	15, // 4: ots.TicketResponse.state:type_name -> ots.TicketState
-	27, // 5: ots.TicketResponse.keepalive:type_name -> ots.StreamKeepalive
-	29, // 6: ots.TicketResponse.cashout:type_name -> ots.TicketCashoutState
-	6,  // 7: ots.TicketResponse.max_stake:type_name -> ots.TicketMaxStakeState
-	7,  // 8: ots.TicketMaxStake.ticket:type_name -> ots.Ticket
-	15, // 9: ots.TicketMaxStakeState.state:type_name -> ots.TicketState
-	30, // 10: ots.Ticket.timestamp:type_name -> google.protobuf.Timestamp
-	11, // 11: ots.Ticket.bets:type_name -> ots.Bet
-	31, // 12: ots.Ticket.accept_odds_change:type_name -> ots.enums.AcceptOddsChange
-	10, // 13: ots.Ticket.customer:type_name -> ots.TicketCustomer
-	32, // 14: ots.Ticket.reoffer_id:type_name -> google.protobuf.StringValue
-	22, // 15: ots.Ticket.selections:type_name -> ots.Ticket.SelectionsEntry
-	32, // 16: ots.Ticket.location_id:type_name -> google.protobuf.StringValue
-	33, // 17: ots.Ticket.channel:type_name -> ots.enums.TicketChannel
-	30, // 18: ots.Ticket.lastForeignEventStartTime:type_name -> google.protobuf.Timestamp
-	30, // 19: ots.Ticket.lastForeignEventEndTime:type_name -> google.protobuf.Timestamp
-	34, // 20: ots.Ticket.stake_multiplier:type_name -> google.protobuf.UInt64Value
-	23, // 21: ots.Ticket.metadata:type_name -> ots.Ticket.MetadataEntry
-	35, // 22: ots.TicketSelection.foreign:type_name -> google.protobuf.BoolValue
-	9,  // 23: ots.TicketSelection.obb_session_info:type_name -> ots.OBBSessionInfo
-	32, // 24: ots.TicketCustomer.ip:type_name -> google.protobuf.StringValue
-	32, // 25: ots.TicketCustomer.device_id:type_name -> google.protobuf.StringValue
-	32, // 26: ots.TicketCustomer.nickname:type_name -> google.protobuf.StringValue
-	32, // 27: ots.Bet.id:type_name -> google.protobuf.StringValue
-	14, // 28: ots.Bet.bonus:type_name -> ots.BetBonus
-	13, // 29: ots.Bet.stake:type_name -> ots.BetStake
-	32, // 30: ots.Bet.reoffer_id:type_name -> google.protobuf.StringValue
-	34, // 31: ots.Bet.total_wins:type_name -> google.protobuf.UInt64Value
-	12, // 32: ots.Bet.selections:type_name -> ots.BetSelection
-	36, // 33: ots.BetStake.type:type_name -> ots.enums.BetStakeType
-	37, // 34: ots.BetBonus.type:type_name -> ots.enums.BetBonusType
-	38, // 35: ots.BetBonus.mode:type_name -> ots.enums.BetBonusMode
-	39, // 36: ots.TicketState.ticket_status:type_name -> ots.enums.AcceptanceStatus
-	17, // 37: ots.TicketState.reject_reason:type_name -> ots.TicketRejectReason
-	24, // 38: ots.TicketState.bet_info:type_name -> ots.TicketState.BetInfoEntry
-	25, // 39: ots.TicketState.selection_info:type_name -> ots.TicketState.SelectionInfoEntry
-	34, // 40: ots.TicketState.exchange_rate:type_name -> google.protobuf.UInt64Value
-	26, // 41: ots.TicketState.auto_accepted_odds:type_name -> ots.TicketState.AutoAcceptedOddsEntry
-	21, // 42: ots.TicketState.reoffer:type_name -> ots.ResponseReoffer
-	40, // 43: ots.TicketState.pending_delay:type_name -> google.protobuf.UInt32Value
+	6,  // 0: ots.TicketRequest.ticket:type_name -> ots.Ticket
+	25, // 1: ots.TicketRequest.keepalive:type_name -> ots.StreamKeepalive
+	26, // 2: ots.TicketRequest.cashout:type_name -> ots.TicketCashout
+	4,  // 3: ots.TicketRequest.max_stake:type_name -> ots.TicketMaxStake
+	14, // 4: ots.TicketResponse.state:type_name -> ots.TicketState
+	25, // 5: ots.TicketResponse.keepalive:type_name -> ots.StreamKeepalive
+	27, // 6: ots.TicketResponse.cashout:type_name -> ots.TicketCashoutState
+	5,  // 7: ots.TicketResponse.max_stake:type_name -> ots.TicketMaxStakeState
+	6,  // 8: ots.TicketMaxStake.ticket:type_name -> ots.Ticket
+	14, // 9: ots.TicketMaxStakeState.state:type_name -> ots.TicketState
+	28, // 10: ots.Ticket.timestamp:type_name -> google.protobuf.Timestamp
+	10, // 11: ots.Ticket.bets:type_name -> ots.Bet
+	29, // 12: ots.Ticket.accept_odds_change:type_name -> ots.enums.AcceptOddsChange
+	9,  // 13: ots.Ticket.customer:type_name -> ots.TicketCustomer
+	30, // 14: ots.Ticket.reoffer_id:type_name -> google.protobuf.StringValue
+	20, // 15: ots.Ticket.selections:type_name -> ots.Ticket.SelectionsEntry
+	30, // 16: ots.Ticket.location_id:type_name -> google.protobuf.StringValue
+	31, // 17: ots.Ticket.channel:type_name -> ots.enums.TicketChannel
+	28, // 18: ots.Ticket.lastForeignEventStartTime:type_name -> google.protobuf.Timestamp
+	28, // 19: ots.Ticket.lastForeignEventEndTime:type_name -> google.protobuf.Timestamp
+	32, // 20: ots.Ticket.stake_multiplier:type_name -> google.protobuf.UInt64Value
+	21, // 21: ots.Ticket.metadata:type_name -> ots.Ticket.MetadataEntry
+	33, // 22: ots.TicketSelection.foreign:type_name -> google.protobuf.BoolValue
+	8,  // 23: ots.TicketSelection.obb_session_info:type_name -> ots.OBBSessionInfo
+	30, // 24: ots.TicketCustomer.ip:type_name -> google.protobuf.StringValue
+	30, // 25: ots.TicketCustomer.device_id:type_name -> google.protobuf.StringValue
+	30, // 26: ots.TicketCustomer.nickname:type_name -> google.protobuf.StringValue
+	30, // 27: ots.Bet.id:type_name -> google.protobuf.StringValue
+	13, // 28: ots.Bet.bonus:type_name -> ots.BetBonus
+	12, // 29: ots.Bet.stake:type_name -> ots.BetStake
+	30, // 30: ots.Bet.reoffer_id:type_name -> google.protobuf.StringValue
+	32, // 31: ots.Bet.total_wins:type_name -> google.protobuf.UInt64Value
+	11, // 32: ots.Bet.selections:type_name -> ots.BetSelection
+	34, // 33: ots.BetStake.type:type_name -> ots.enums.BetStakeType
+	35, // 34: ots.BetBonus.type:type_name -> ots.enums.BetBonusType
+	36, // 35: ots.BetBonus.mode:type_name -> ots.enums.BetBonusMode
+	37, // 36: ots.TicketState.ticket_status:type_name -> ots.enums.AcceptanceStatus
+	16, // 37: ots.TicketState.reject_reason:type_name -> ots.TicketRejectReason
+	22, // 38: ots.TicketState.bet_info:type_name -> ots.TicketState.BetInfoEntry
+	23, // 39: ots.TicketState.selection_info:type_name -> ots.TicketState.SelectionInfoEntry
+	32, // 40: ots.TicketState.exchange_rate:type_name -> google.protobuf.UInt64Value
+	24, // 41: ots.TicketState.auto_accepted_odds:type_name -> ots.TicketState.AutoAcceptedOddsEntry
+	19, // 42: ots.TicketState.reoffer:type_name -> ots.ResponseReoffer
+	38, // 43: ots.TicketState.pending_delay:type_name -> google.protobuf.UInt32Value
 	0,  // 44: ots.TicketRejectReason.code:type_name -> ots.TicketRejectReason.Code
 	1,  // 45: ots.TicketBetRejectReason.code:type_name -> ots.TicketBetRejectReason.Code
-	18, // 46: ots.TicketResponseBetInfo.reject_reason:type_name -> ots.TicketBetRejectReason
-	21, // 47: ots.TicketResponseBetInfo.reoffer:type_name -> ots.ResponseReoffer
-	2,  // 48: ots.TicketSelectionRejectReason.code:type_name -> ots.TicketSelectionRejectReason.Code
-	8,  // 49: ots.Ticket.SelectionsEntry.value:type_name -> ots.TicketSelection
-	19, // 50: ots.TicketState.BetInfoEntry.value:type_name -> ots.TicketResponseBetInfo
-	20, // 51: ots.TicketState.SelectionInfoEntry.value:type_name -> ots.TicketSelectionRejectReason
-	16, // 52: ots.TicketState.AutoAcceptedOddsEntry.value:type_name -> ots.AutoAcceptedOdds
-	53, // [53:53] is the sub-list for method output_type
-	53, // [53:53] is the sub-list for method input_type
-	53, // [53:53] is the sub-list for extension type_name
-	53, // [53:53] is the sub-list for extension extendee
-	0,  // [0:53] is the sub-list for field type_name
+	17, // 46: ots.TicketResponseBetInfo.reject_reason:type_name -> ots.TicketBetRejectReason
+	19, // 47: ots.TicketResponseBetInfo.reoffer:type_name -> ots.ResponseReoffer
+	7,  // 48: ots.Ticket.SelectionsEntry.value:type_name -> ots.TicketSelection
+	18, // 49: ots.TicketState.BetInfoEntry.value:type_name -> ots.TicketResponseBetInfo
+	39, // 50: ots.TicketState.SelectionInfoEntry.value:type_name -> ots.TicketSelectionRejectReason
+	15, // 51: ots.TicketState.AutoAcceptedOddsEntry.value:type_name -> ots.AutoAcceptedOdds
+	52, // [52:52] is the sub-list for method output_type
+	52, // [52:52] is the sub-list for method input_type
+	52, // [52:52] is the sub-list for extension type_name
+	52, // [52:52] is the sub-list for extension extendee
+	0,  // [0:52] is the sub-list for field type_name
 }
 
 func init() { file_ots_ticket_proto_init() }
@@ -2394,18 +2266,6 @@ func file_ots_ticket_proto_init() {
 			}
 		}
 		file_ots_ticket_proto_msgTypes[17].Exporter = func(v interface{}, i int) interface{} {
-			switch v := v.(*TicketSelectionRejectReason); i {
-			case 0:
-				return &v.state
-			case 1:
-				return &v.sizeCache
-			case 2:
-				return &v.unknownFields
-			default:
-				return nil
-			}
-		}
-		file_ots_ticket_proto_msgTypes[18].Exporter = func(v interface{}, i int) interface{} {
 			switch v := v.(*ResponseReoffer); i {
 			case 0:
 				return &v.state
@@ -2436,8 +2296,8 @@ func file_ots_ticket_proto_init() {
 		File: protoimpl.DescBuilder{
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: file_ots_ticket_proto_rawDesc,
-			NumEnums:      3,
-			NumMessages:   24,
+			NumEnums:      2,
+			NumMessages:   23,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

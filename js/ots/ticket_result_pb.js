@@ -2220,8 +2220,7 @@ exchangeRate: jspb.Message.getFieldWithDefault(msg, 6, 0),
 resultedAt: (f = msg.getResultedAt()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
 error: (f = msg.getError()) && proto.ots.TicketResultError.toObject(includeInstance, f),
 modifiedAt: (f = msg.getModifiedAt()) && google_protobuf_timestamp_pb.Timestamp.toObject(includeInstance, f),
-ticketResultStateType: jspb.Message.getFieldWithDefault(msg, 11, 0),
-revision: jspb.Message.getFieldWithDefault(msg, 12, 0)
+ticketResultStateType: jspb.Message.getFieldWithDefault(msg, 11, 0)
   };
 
   if (includeInstance) {
@@ -2315,10 +2314,6 @@ proto.ots.TicketResultState.deserializeBinaryFromReader = function(msg, reader) 
     case 11:
       var value = /** @type {!proto.ots.enums.TicketResultStateType} */ (reader.readEnum());
       msg.setTicketResultStateType(value);
-      break;
-    case 12:
-      var value = /** @type {number} */ (reader.readUint32());
-      msg.setRevision(value);
       break;
     default:
       reader.skipField();
@@ -2425,13 +2420,6 @@ proto.ots.TicketResultState.serializeBinaryToWriter = function(message, writer) 
   if (f !== 0.0) {
     writer.writeEnum(
       11,
-      f
-    );
-  }
-  f = message.getRevision();
-  if (f !== 0) {
-    writer.writeUint32(
-      12,
       f
     );
   }
@@ -2742,24 +2730,6 @@ proto.ots.TicketResultState.prototype.getTicketResultStateType = function() {
  */
 proto.ots.TicketResultState.prototype.setTicketResultStateType = function(value) {
   return jspb.Message.setProto3EnumField(this, 11, value);
-};
-
-
-/**
- * optional uint32 revision = 12;
- * @return {number}
- */
-proto.ots.TicketResultState.prototype.getRevision = function() {
-  return /** @type {number} */ (jspb.Message.getFieldWithDefault(this, 12, 0));
-};
-
-
-/**
- * @param {number} value
- * @return {!proto.ots.TicketResultState} returns this
- */
-proto.ots.TicketResultState.prototype.setRevision = function(value) {
-  return jspb.Message.setProto3IntField(this, 12, value);
 };
 
 

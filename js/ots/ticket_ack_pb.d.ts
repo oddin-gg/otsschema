@@ -43,6 +43,9 @@ export namespace TicketAckRequest {
 }
 
 export class TicketAckResponse extends jspb.Message {
+  getSequenceId(): number;
+  setSequenceId(value: number): void;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketAckResponse.AsObject;
   static toObject(includeInstance: boolean, msg: TicketAckResponse): TicketAckResponse.AsObject;
@@ -55,6 +58,7 @@ export class TicketAckResponse extends jspb.Message {
 
 export namespace TicketAckResponse {
   export type AsObject = {
+    sequenceId: number,
   }
 }
 
