@@ -103,6 +103,14 @@ export interface BetBonusModeMap {
 
 export const BetBonusMode: BetBonusModeMap;
 
+export interface FreeBetPayoutRuleMap {
+  FREE_BET_PAYOUT_RULE_UNSPECIFIED: 0;
+  FREE_BET_PAYOUT_RULE_WINNINGS_ONLY: 1;
+  FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE: 2;
+}
+
+export const FreeBetPayoutRule: FreeBetPayoutRuleMap;
+
 export interface ReasonCodeMap {
   REASON_CODE_UNSPECIFIED: 0;
   REASON_CODE_INVALID_ARGUMENT: 1;

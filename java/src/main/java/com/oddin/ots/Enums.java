@@ -1537,6 +1537,152 @@ public final class Enums {
   }
 
   /**
+   * <pre>
+   * What a winning free bet ticket pays the bettor, as set by the operator's campaign.
+   * OTS stores it; amounts on the ticket stay gross (the stake included) under both rules.
+   * </pre>
+   *
+   * Protobuf enum {@code ots.enums.FreeBetPayoutRule}
+   */
+  public enum FreeBetPayoutRule
+      implements com.google.protobuf.ProtocolMessageEnum {
+    /**
+     * <pre>
+     * Not a valid value. Used for blocking 0 as invalid state.
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_UNSPECIFIED = 0;</code>
+     */
+    FREE_BET_PAYOUT_RULE_UNSPECIFIED(0),
+    /**
+     * <pre>
+     * The winnings without the free bet value (10 at odds 3.00 pays 20).
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_WINNINGS_ONLY = 1;</code>
+     */
+    FREE_BET_PAYOUT_RULE_WINNINGS_ONLY(1),
+    /**
+     * <pre>
+     * The winnings including the free bet value (10 at odds 3.00 pays 30).
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE = 2;</code>
+     */
+    FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE(2),
+    UNRECOGNIZED(-1),
+    ;
+
+    /**
+     * <pre>
+     * Not a valid value. Used for blocking 0 as invalid state.
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_UNSPECIFIED = 0;</code>
+     */
+    public static final int FREE_BET_PAYOUT_RULE_UNSPECIFIED_VALUE = 0;
+    /**
+     * <pre>
+     * The winnings without the free bet value (10 at odds 3.00 pays 20).
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_WINNINGS_ONLY = 1;</code>
+     */
+    public static final int FREE_BET_PAYOUT_RULE_WINNINGS_ONLY_VALUE = 1;
+    /**
+     * <pre>
+     * The winnings including the free bet value (10 at odds 3.00 pays 30).
+     * </pre>
+     *
+     * <code>FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE = 2;</code>
+     */
+    public static final int FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE_VALUE = 2;
+
+
+    public final int getNumber() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalArgumentException(
+            "Can't get the number of an unknown enum value.");
+      }
+      return value;
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     * @deprecated Use {@link #forNumber(int)} instead.
+     */
+    @java.lang.Deprecated
+    public static FreeBetPayoutRule valueOf(int value) {
+      return forNumber(value);
+    }
+
+    /**
+     * @param value The numeric wire value of the corresponding enum entry.
+     * @return The enum associated with the given numeric wire value.
+     */
+    public static FreeBetPayoutRule forNumber(int value) {
+      switch (value) {
+        case 0: return FREE_BET_PAYOUT_RULE_UNSPECIFIED;
+        case 1: return FREE_BET_PAYOUT_RULE_WINNINGS_ONLY;
+        case 2: return FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE;
+        default: return null;
+      }
+    }
+
+    public static com.google.protobuf.Internal.EnumLiteMap<FreeBetPayoutRule>
+        internalGetValueMap() {
+      return internalValueMap;
+    }
+    private static final com.google.protobuf.Internal.EnumLiteMap<
+        FreeBetPayoutRule> internalValueMap =
+          new com.google.protobuf.Internal.EnumLiteMap<FreeBetPayoutRule>() {
+            public FreeBetPayoutRule findValueByNumber(int number) {
+              return FreeBetPayoutRule.forNumber(number);
+            }
+          };
+
+    public final com.google.protobuf.Descriptors.EnumValueDescriptor
+        getValueDescriptor() {
+      if (this == UNRECOGNIZED) {
+        throw new java.lang.IllegalStateException(
+            "Can't get the descriptor of an unrecognized enum value.");
+      }
+      return getDescriptor().getValues().get(ordinal());
+    }
+    public final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptorForType() {
+      return getDescriptor();
+    }
+    public static final com.google.protobuf.Descriptors.EnumDescriptor
+        getDescriptor() {
+      return com.oddin.ots.Enums.getDescriptor().getEnumTypes().get(10);
+    }
+
+    private static final FreeBetPayoutRule[] VALUES = values();
+
+    public static FreeBetPayoutRule valueOf(
+        com.google.protobuf.Descriptors.EnumValueDescriptor desc) {
+      if (desc.getType() != getDescriptor()) {
+        throw new java.lang.IllegalArgumentException(
+          "EnumValueDescriptor is not for this type.");
+      }
+      if (desc.getIndex() == -1) {
+        return UNRECOGNIZED;
+      }
+      return VALUES[desc.getIndex()];
+    }
+
+    private final int value;
+
+    private FreeBetPayoutRule(int value) {
+      this.value = value;
+    }
+
+    // @@protoc_insertion_point(enum_scope:ots.enums.FreeBetPayoutRule)
+  }
+
+  /**
    * Protobuf enum {@code ots.enums.ReasonCode}
    */
   public enum ReasonCode
@@ -1662,7 +1808,7 @@ public final class Enums {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return com.oddin.ots.Enums.getDescriptor().getEnumTypes().get(10);
+      return com.oddin.ots.Enums.getDescriptor().getEnumTypes().get(11);
     }
 
     private static final ReasonCode[] VALUES = values();
@@ -1788,7 +1934,7 @@ public final class Enums {
     }
     public static final com.google.protobuf.Descriptors.EnumDescriptor
         getDescriptor() {
-      return com.oddin.ots.Enums.getDescriptor().getEnumTypes().get(11);
+      return com.oddin.ots.Enums.getDescriptor().getEnumTypes().get(12);
     }
 
     private static final TicketResultStateType[] VALUES = values();
@@ -1867,17 +2013,21 @@ public final class Enums {
       "_UNSPECIFIED\020\000\022\030\n\024BET_BONUS_TYPE_TOTAL\020\001" +
       "\022\035\n\031BET_BONUS_TYPE_ACCA_BOOST\020\002*F\n\014BetBo" +
       "nusMode\022\036\n\032BET_BONUS_MODE_UNSPECIFIED\020\000\022" +
-      "\026\n\022BET_BONUS_MODE_ALL\020\001*\275\001\n\nReasonCode\022\033" +
-      "\n\027REASON_CODE_UNSPECIFIED\020\000\022 \n\034REASON_CO" +
-      "DE_INVALID_ARGUMENT\020\001\022\036\n\032REASON_CODE_ALR" +
-      "EADY_EXISTS\020\002\022\031\n\025REASON_CODE_NOT_FOUND\020\003" +
-      "\022\033\n\027REASON_CODE_UNAVAILABLE\020\004\022\030\n\024REASON_" +
-      "CODE_INTERNAL\020\005*\265\001\n\025TicketResultStateTyp" +
-      "e\022(\n$TICKET_RESULT_STATE_TYPE_UNSPECIFIE" +
-      "D\020\000\022%\n!TICKET_RESULT_STATE_TYPE_RESULTED" +
-      "\020\001\022&\n\"TICKET_RESULT_STATE_TYPE_CORRECTED" +
-      "\020\002\022#\n\037TICKET_RESULT_STATE_TYPE_RESEND\020\003B" +
-      "\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006proto3"
+      "\026\n\022BET_BONUS_MODE_ALL\020\001*\217\001\n\021FreeBetPayou" +
+      "tRule\022$\n FREE_BET_PAYOUT_RULE_UNSPECIFIE" +
+      "D\020\000\022&\n\"FREE_BET_PAYOUT_RULE_WINNINGS_ONL" +
+      "Y\020\001\022,\n(FREE_BET_PAYOUT_RULE_WINNINGS_PLU" +
+      "S_STAKE\020\002*\275\001\n\nReasonCode\022\033\n\027REASON_CODE_" +
+      "UNSPECIFIED\020\000\022 \n\034REASON_CODE_INVALID_ARG" +
+      "UMENT\020\001\022\036\n\032REASON_CODE_ALREADY_EXISTS\020\002\022" +
+      "\031\n\025REASON_CODE_NOT_FOUND\020\003\022\033\n\027REASON_COD" +
+      "E_UNAVAILABLE\020\004\022\030\n\024REASON_CODE_INTERNAL\020" +
+      "\005*\265\001\n\025TicketResultStateType\022(\n$TICKET_RE" +
+      "SULT_STATE_TYPE_UNSPECIFIED\020\000\022%\n!TICKET_" +
+      "RESULT_STATE_TYPE_RESULTED\020\001\022&\n\"TICKET_R" +
+      "ESULT_STATE_TYPE_CORRECTED\020\002\022#\n\037TICKET_R" +
+      "ESULT_STATE_TYPE_RESEND\020\003B\035\n\rcom.oddin.o" +
+      "tsZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

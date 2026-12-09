@@ -29,6 +29,7 @@ goog.exportSymbol('proto.ots.enums.BetStakeType', null, global);
 goog.exportSymbol('proto.ots.enums.CancelReason', null, global);
 goog.exportSymbol('proto.ots.enums.CancelRejectionReason', null, global);
 goog.exportSymbol('proto.ots.enums.CancelStatus', null, global);
+goog.exportSymbol('proto.ots.enums.FreeBetPayoutRule', null, global);
 goog.exportSymbol('proto.ots.enums.ReasonCode', null, global);
 goog.exportSymbol('proto.ots.enums.ResultingStatus', null, global);
 goog.exportSymbol('proto.ots.enums.TicketChannel', null, global);
@@ -141,6 +142,15 @@ proto.ots.enums.BetBonusType = {
 proto.ots.enums.BetBonusMode = {
   BET_BONUS_MODE_UNSPECIFIED: 0,
   BET_BONUS_MODE_ALL: 1
+};
+
+/**
+ * @enum {number}
+ */
+proto.ots.enums.FreeBetPayoutRule = {
+  FREE_BET_PAYOUT_RULE_UNSPECIFIED: 0,
+  FREE_BET_PAYOUT_RULE_WINNINGS_ONLY: 1,
+  FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE: 2
 };
 
 /**
