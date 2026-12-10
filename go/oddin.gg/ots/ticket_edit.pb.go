@@ -35,8 +35,7 @@ const (
 	// The ticket cannot be edited: not accepted, cashed out, with a bonus, an OBB or a foreign selection; or ticket
 	// edit is not enabled.
 	TicketEditRejectReason_CODE_NOT_EDITABLE TicketEditRejectReason_Code = 4
-	// TicketEdit.sequence_id is not the ticket's current version; TicketEditState.sequence_id carries it.
-	// Not returned for a resend of the last accepted edit; see TicketEdit.
+	// TicketEdit.sequence_id is stale. Fetch latest ticket version.
 	TicketEditRejectReason_CODE_STALE_SEQUENCE_ID TicketEditRejectReason_Code = 5
 	// At least one selection cannot be added or removed; see TicketEditState.selection_info.
 	TicketEditRejectReason_CODE_SELECTIONS_NOT_ACCEPTABLE TicketEditRejectReason_Code = 6
@@ -99,14 +98,6 @@ func (TicketEditRejectReason_Code) EnumDescriptor() ([]byte, []int) {
 // selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
 // added selections take current odds under accept_odds_change, and a removed selection must be unresolved, active,
 // prematch and its odds must not have moved by more than the client's allowed percentage since it was accepted.
-//
-// Resending is idempotent. After a timeout, the client resends the same TicketEdit until it gets a definitive answer.
-// An edit counts as already applied when both of these hold:
-// * its sequence_id is one below the ticket's current sequence id;
-// * it removes and adds the same selection ids as the edit that produced the current version.
-// For such a resend, the response is that edit's ACCEPTED TicketEditState again, with the same sequence_id,
-// total_odds and auto_accepted_odds. It is not rejected with CODE_STALE_SEQUENCE_ID.
-// A rejected edit changes nothing, so a resend of it is evaluated again and can get a different answer.
 type TicketEdit struct {
 	state         protoimpl.MessageState
 	sizeCache     protoimpl.SizeCache

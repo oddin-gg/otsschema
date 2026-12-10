@@ -16584,7 +16584,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
 
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -16592,7 +16592,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
     int getAutoAcceptedOddsCount();
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -16607,7 +16607,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
     getAutoAcceptedOdds();
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -16616,7 +16616,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue);
     getAutoAcceptedOddsMap();
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -16628,7 +16628,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds getAutoAcceptedOddsOrDefault(
 com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue);
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -17144,7 +17144,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
     }
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -17165,7 +17165,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
     }
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -17176,7 +17176,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
     }
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -17194,7 +17194,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
     }
     /**
      * <pre>
-     * Alternative odds used to accept bet.
+     * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
      * </pre>
      *
      * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18855,7 +18855,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18876,7 +18876,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18887,7 +18887,7 @@ com.oddin.ots.Commons.TicketSelectionRejectReason defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18905,7 +18905,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18929,7 +18929,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18952,7 +18952,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>
@@ -18969,7 +18969,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       }
       /**
        * <pre>
-       * Alternative odds used to accept bet.
+       * Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
        * </pre>
        *
        * <code>map&lt;string, .ots.AutoAcceptedOdds&gt; auto_accepted_odds = 6;</code>

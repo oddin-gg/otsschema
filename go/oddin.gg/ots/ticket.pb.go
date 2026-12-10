@@ -1203,7 +1203,7 @@ type TicketState struct {
 	SelectionInfo map[string]*TicketSelectionRejectReason `protobuf:"bytes,7,rep,name=selection_info,json=selectionInfo,proto3" json:"selection_info,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	// Exchange rate used to convert currency to EUR multiplied by 10 000 and rounded to long value.
 	ExchangeRate *wrapperspb.UInt64Value `protobuf:"bytes,5,opt,name=exchange_rate,json=exchangeRate,proto3" json:"exchange_rate,omitempty"`
-	// Alternative odds used to accept bet.
+	// Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
 	AutoAcceptedOdds map[string]*AutoAcceptedOdds `protobuf:"bytes,6,rep,name=auto_accepted_odds,json=autoAcceptedOdds,proto3" json:"auto_accepted_odds,omitempty" protobuf_key:"bytes,1,opt,name=key,proto3" protobuf_val:"bytes,2,opt,name=value,proto3"`
 	// Information about the reoffer stake.
 	Reoffer *ResponseReoffer `protobuf:"bytes,8,opt,name=reoffer,proto3" json:"reoffer,omitempty"`
