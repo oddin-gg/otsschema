@@ -210,7 +210,7 @@ message TicketState {
   // Exchange rate used to convert currency to EUR multiplied by 10 000 and rounded to long value.
   google.protobuf.UInt64Value exchange_rate = 5;
 
-  // Alternative odds used to accept bet.
+  // Alternative odds used to accept bet. If ticket is fetched via GetTicket endpoint this collection is empty.
   map<string, AutoAcceptedOdds> auto_accepted_odds = 6;
 
   // Information about the reoffer stake.
@@ -326,28 +326,6 @@ message TicketResponseBetInfo {
 
   // Total odds for whole bet
   uint64 total_odds = 4;
-}
-
-message TicketSelectionRejectReason {
-  enum Code {
-    // Not a valid value. Used for blocking 0 as invalid state.
-    CODE_UNSPECIFIED = 0;
-
-    // Selection Odds is different from current odds.
-    CODE_ODDS_CHANGED = 1;
-
-    // Selection is not active.
-    CODE_NOT_ACTIVE = 2;
-
-    // Selection is not independent.
-    CODE_NOT_INDEPENDENT = 3;
-  }
-
-  // Reason code.
-  Code code = 1;
-
-  // Message describing a reason.
-  string message = 2;
 }
 
 message ResponseReoffer {

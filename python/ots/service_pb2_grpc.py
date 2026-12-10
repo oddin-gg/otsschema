@@ -8,6 +8,7 @@ from ots_schema.ots import player_risk_score_pb2 as ots_dot_player__risk__score_
 from ots_schema.ots import resolve_foreign_events_in_ticket_pb2 as ots_dot_resolve__foreign__events__in__ticket__pb2
 from ots_schema.ots import ticket_ack_pb2 as ots_dot_ticket__ack__pb2
 from ots_schema.ots import ticket_cancel_pb2 as ots_dot_ticket__cancel__pb2
+from ots_schema.ots import ticket_edit_pb2 as ots_dot_ticket__edit__pb2
 from ots_schema.ots import ticket_max_stake_pb2 as ots_dot_ticket__max__stake__pb2
 from ots_schema.ots import ticket_pb2 as ots_dot_ticket__pb2
 from ots_schema.ots import ticket_result_pb2 as ots_dot_ticket__result__pb2
@@ -55,6 +56,11 @@ class otsStub(object):
                 '/ots.ots/CancelTicket',
                 request_serializer=ots_dot_ticket__cancel__pb2.TicketCancelRequest.SerializeToString,
                 response_deserializer=ots_dot_ticket__cancel__pb2.TicketCancelResponse.FromString,
+                _registered_method=True)
+        self.PrematchTicketEdit = channel.unary_unary(
+                '/ots.ots/PrematchTicketEdit',
+                request_serializer=ots_dot_ticket__edit__pb2.TicketEdit.SerializeToString,
+                response_deserializer=ots_dot_ticket__edit__pb2.TicketEditState.FromString,
                 _registered_method=True)
         self.PlayerRiskScore = channel.unary_unary(
                 '/ots.ots/PlayerRiskScore',
@@ -110,6 +116,13 @@ class otsServicer(object):
 
     def CancelTicket(self, request, context):
         """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PrematchTicketEdit(self, request, context):
+        """Not available yet: deprecated until ticket edit is enabled in a future release.
+        """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -173,6 +186,11 @@ def add_otsServicer_to_server(servicer, server):
                     servicer.CancelTicket,
                     request_deserializer=ots_dot_ticket__cancel__pb2.TicketCancelRequest.FromString,
                     response_serializer=ots_dot_ticket__cancel__pb2.TicketCancelResponse.SerializeToString,
+            ),
+            'PrematchTicketEdit': grpc.unary_unary_rpc_method_handler(
+                    servicer.PrematchTicketEdit,
+                    request_deserializer=ots_dot_ticket__edit__pb2.TicketEdit.FromString,
+                    response_serializer=ots_dot_ticket__edit__pb2.TicketEditState.SerializeToString,
             ),
             'PlayerRiskScore': grpc.unary_unary_rpc_method_handler(
                     servicer.PlayerRiskScore,
@@ -291,6 +309,33 @@ class ots(object):
             '/ots.ots/CancelTicket',
             ots_dot_ticket__cancel__pb2.TicketCancelRequest.SerializeToString,
             ots_dot_ticket__cancel__pb2.TicketCancelResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def PrematchTicketEdit(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ots.ots/PrematchTicketEdit',
+            ots_dot_ticket__edit__pb2.TicketEdit.SerializeToString,
+            ots_dot_ticket__edit__pb2.TicketEditState.FromString,
             options,
             channel_credentials,
             insecure,

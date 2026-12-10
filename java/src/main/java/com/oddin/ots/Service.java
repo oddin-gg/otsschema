@@ -25,30 +25,33 @@ public final class Service {
     java.lang.String[] descriptorData = {
       "\n\021ots/service.proto\022\003ots\032\020ots/bettor.pro" +
       "to\032\020ots/ticket.proto\032\027ots/ticket_cancel." +
-      "proto\032\033ots/player_risk_score.proto\032*ots/" +
-      "resolve_foreign_events_in_ticket.proto\032\024" +
-      "ots/ticket_ack.proto\032\032ots/ticket_max_sta" +
-      "ke.proto\032\027ots/ticket_result.proto2\367\005\n\003ot" +
-      "s\0225\n\006Ticket\022\022.ots.TicketRequest\032\023.ots.Ti" +
-      "cketResponse(\0010\001\022t\n\035ResolveForeignMatche" +
-      "sInTicket\022(.ots.ResolveForeignEventsInTi" +
-      "cketRequest\032).ots.ResolveForeignEventsIn" +
-      "TicketResponse\022C\n\014CancelTicket\022\030.ots.Tic" +
-      "ketCancelRequest\032\031.ots.TicketCancelRespo" +
-      "nse\022L\n\017PlayerRiskScore\022\033.ots.PlayerRiskS" +
-      "coreRequest\032\034.ots.PlayerRiskScoreRespons" +
-      "e\022:\n\tTicketAck\022\025.ots.TicketAckRequest\032\026." +
-      "ots.TicketAckResponse\022G\n\014TicketResult\022\030." +
-      "ots.TicketResultRequest\032\031.ots.TicketResu" +
-      "ltResponse(\0010\001\022N\n\016TicketMaxStake\022\032.ots.T" +
-      "icketMaxStakeRequest\032\033.ots.TicketMaxStak" +
-      "eResponse\"\003\210\002\001\0226\n\007Bettors\022\023.ots.BettorsR" +
-      "equest\032\024.ots.BettorsResponse0\001\022C\n\014Bettor" +
-      "Upsert\022\030.ots.BettorUpsertRequest\032\031.ots.B" +
-      "ettorUpsertResponse\022^\n\025AvailableBettorLa" +
-      "bels\022!.ots.AvailableBettorLabelsRequest\032" +
-      "\".ots.AvailableBettorLabelsResponseB\035\n\rc" +
-      "om.oddin.otsZ\014oddin.gg/otsb\006proto3"
+      "proto\032\025ots/ticket_edit.proto\032\033ots/player" +
+      "_risk_score.proto\032*ots/resolve_foreign_e" +
+      "vents_in_ticket.proto\032\024ots/ticket_ack.pr" +
+      "oto\032\032ots/ticket_max_stake.proto\032\027ots/tic" +
+      "ket_result.proto2\271\006\n\003ots\0225\n\006Ticket\022\022.ots" +
+      ".TicketRequest\032\023.ots.TicketResponse(\0010\001\022" +
+      "t\n\035ResolveForeignMatchesInTicket\022(.ots.R" +
+      "esolveForeignEventsInTicketRequest\032).ots" +
+      ".ResolveForeignEventsInTicketResponse\022C\n" +
+      "\014CancelTicket\022\030.ots.TicketCancelRequest\032" +
+      "\031.ots.TicketCancelResponse\022@\n\022PrematchTi" +
+      "cketEdit\022\017.ots.TicketEdit\032\024.ots.TicketEd" +
+      "itState\"\003\210\002\001\022L\n\017PlayerRiskScore\022\033.ots.Pl" +
+      "ayerRiskScoreRequest\032\034.ots.PlayerRiskSco" +
+      "reResponse\022:\n\tTicketAck\022\025.ots.TicketAckR" +
+      "equest\032\026.ots.TicketAckResponse\022G\n\014Ticket" +
+      "Result\022\030.ots.TicketResultRequest\032\031.ots.T" +
+      "icketResultResponse(\0010\001\022N\n\016TicketMaxStak" +
+      "e\022\032.ots.TicketMaxStakeRequest\032\033.ots.Tick" +
+      "etMaxStakeResponse\"\003\210\002\001\0226\n\007Bettors\022\023.ots" +
+      ".BettorsRequest\032\024.ots.BettorsResponse0\001\022" +
+      "C\n\014BettorUpsert\022\030.ots.BettorUpsertReques" +
+      "t\032\031.ots.BettorUpsertResponse\022^\n\025Availabl" +
+      "eBettorLabels\022!.ots.AvailableBettorLabel" +
+      "sRequest\032\".ots.AvailableBettorLabelsResp" +
+      "onseB\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006pro" +
+      "to3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -56,6 +59,7 @@ public final class Service {
           com.oddin.ots.BettorOuterClass.getDescriptor(),
           com.oddin.ots.TicketOuterClass.getDescriptor(),
           com.oddin.ots.TicketCancel.getDescriptor(),
+          com.oddin.ots.TicketEditOuterClass.getDescriptor(),
           com.oddin.ots.PlayerRiskScore.getDescriptor(),
           com.oddin.ots.ResolveForeignEventsInTicket.getDescriptor(),
           com.oddin.ots.TicketAck.getDescriptor(),
@@ -65,6 +69,7 @@ public final class Service {
     com.oddin.ots.BettorOuterClass.getDescriptor();
     com.oddin.ots.TicketOuterClass.getDescriptor();
     com.oddin.ots.TicketCancel.getDescriptor();
+    com.oddin.ots.TicketEditOuterClass.getDescriptor();
     com.oddin.ots.PlayerRiskScore.getDescriptor();
     com.oddin.ots.ResolveForeignEventsInTicket.getDescriptor();
     com.oddin.ots.TicketAck.getDescriptor();

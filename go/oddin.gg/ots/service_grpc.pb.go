@@ -20,6 +20,9 @@ type OtsClient interface {
 	Ticket(ctx context.Context, opts ...grpc.CallOption) (Ots_TicketClient, error)
 	ResolveForeignMatchesInTicket(ctx context.Context, in *ResolveForeignEventsInTicketRequest, opts ...grpc.CallOption) (*ResolveForeignEventsInTicketResponse, error)
 	CancelTicket(ctx context.Context, in *TicketCancelRequest, opts ...grpc.CallOption) (*TicketCancelResponse, error)
+	// Deprecated: Do not use.
+	// Not available yet: deprecated until ticket edit is enabled in a future release.
+	PrematchTicketEdit(ctx context.Context, in *TicketEdit, opts ...grpc.CallOption) (*TicketEditState, error)
 	PlayerRiskScore(ctx context.Context, in *PlayerRiskScoreRequest, opts ...grpc.CallOption) (*PlayerRiskScoreResponse, error)
 	TicketAck(ctx context.Context, in *TicketAckRequest, opts ...grpc.CallOption) (*TicketAckResponse, error)
 	TicketResult(ctx context.Context, opts ...grpc.CallOption) (Ots_TicketResultClient, error)
@@ -81,6 +84,16 @@ func (c *otsClient) ResolveForeignMatchesInTicket(ctx context.Context, in *Resol
 func (c *otsClient) CancelTicket(ctx context.Context, in *TicketCancelRequest, opts ...grpc.CallOption) (*TicketCancelResponse, error) {
 	out := new(TicketCancelResponse)
 	err := c.cc.Invoke(ctx, "/ots.ots/CancelTicket", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+// Deprecated: Do not use.
+func (c *otsClient) PrematchTicketEdit(ctx context.Context, in *TicketEdit, opts ...grpc.CallOption) (*TicketEditState, error) {
+	out := new(TicketEditState)
+	err := c.cc.Invoke(ctx, "/ots.ots/PrematchTicketEdit", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -203,6 +216,9 @@ type OtsServer interface {
 	Ticket(Ots_TicketServer) error
 	ResolveForeignMatchesInTicket(context.Context, *ResolveForeignEventsInTicketRequest) (*ResolveForeignEventsInTicketResponse, error)
 	CancelTicket(context.Context, *TicketCancelRequest) (*TicketCancelResponse, error)
+	// Deprecated: Do not use.
+	// Not available yet: deprecated until ticket edit is enabled in a future release.
+	PrematchTicketEdit(context.Context, *TicketEdit) (*TicketEditState, error)
 	PlayerRiskScore(context.Context, *PlayerRiskScoreRequest) (*PlayerRiskScoreResponse, error)
 	TicketAck(context.Context, *TicketAckRequest) (*TicketAckResponse, error)
 	TicketResult(Ots_TicketResultServer) error
@@ -226,6 +242,9 @@ func (UnimplementedOtsServer) ResolveForeignMatchesInTicket(context.Context, *Re
 }
 func (UnimplementedOtsServer) CancelTicket(context.Context, *TicketCancelRequest) (*TicketCancelResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CancelTicket not implemented")
+}
+func (UnimplementedOtsServer) PrematchTicketEdit(context.Context, *TicketEdit) (*TicketEditState, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method PrematchTicketEdit not implemented")
 }
 func (UnimplementedOtsServer) PlayerRiskScore(context.Context, *PlayerRiskScoreRequest) (*PlayerRiskScoreResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method PlayerRiskScore not implemented")
@@ -319,6 +338,24 @@ func _Ots_CancelTicket_Handler(srv interface{}, ctx context.Context, dec func(in
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OtsServer).CancelTicket(ctx, req.(*TicketCancelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Ots_PrematchTicketEdit_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TicketEdit)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OtsServer).PrematchTicketEdit(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/ots.ots/PrematchTicketEdit",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OtsServer).PrematchTicketEdit(ctx, req.(*TicketEdit))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -471,6 +508,10 @@ var _Ots_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "CancelTicket",
 			Handler:    _Ots_CancelTicket_Handler,
+		},
+		{
+			MethodName: "PrematchTicketEdit",
+			Handler:    _Ots_PrematchTicketEdit_Handler,
 		},
 		{
 			MethodName: "PlayerRiskScore",

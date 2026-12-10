@@ -495,7 +495,7 @@ export class TicketState extends jspb.Message {
 
   getBetInfoMap(): jspb.Map<string, TicketResponseBetInfo>;
   clearBetInfoMap(): void;
-  getSelectionInfoMap(): jspb.Map<string, TicketSelectionRejectReason>;
+  getSelectionInfoMap(): jspb.Map<string, ots_commons_pb.TicketSelectionRejectReason>;
   clearSelectionInfoMap(): void;
   hasExchangeRate(): boolean;
   clearExchangeRate(): void;
@@ -534,7 +534,7 @@ export namespace TicketState {
     ticketStatus: ots_enum_enums_pb.AcceptanceStatusMap[keyof ots_enum_enums_pb.AcceptanceStatusMap],
     rejectReason?: TicketRejectReason.AsObject,
     betInfoMap: Array<[string, TicketResponseBetInfo.AsObject]>,
-    selectionInfoMap: Array<[string, TicketSelectionRejectReason.AsObject]>,
+    selectionInfoMap: Array<[string, ots_commons_pb.TicketSelectionRejectReason.AsObject]>,
     exchangeRate?: google_protobuf_wrappers_pb.UInt64Value.AsObject,
     autoAcceptedOddsMap: Array<[string, AutoAcceptedOdds.AsObject]>,
     reoffer?: ResponseReoffer.AsObject,
@@ -683,39 +683,6 @@ export namespace TicketResponseBetInfo {
     reoffer?: ResponseReoffer.AsObject,
     totalOdds: number,
   }
-}
-
-export class TicketSelectionRejectReason extends jspb.Message {
-  getCode(): TicketSelectionRejectReason.CodeMap[keyof TicketSelectionRejectReason.CodeMap];
-  setCode(value: TicketSelectionRejectReason.CodeMap[keyof TicketSelectionRejectReason.CodeMap]): void;
-
-  getMessage(): string;
-  setMessage(value: string): void;
-
-  serializeBinary(): Uint8Array;
-  toObject(includeInstance?: boolean): TicketSelectionRejectReason.AsObject;
-  static toObject(includeInstance: boolean, msg: TicketSelectionRejectReason): TicketSelectionRejectReason.AsObject;
-  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
-  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
-  static serializeBinaryToWriter(message: TicketSelectionRejectReason, writer: jspb.BinaryWriter): void;
-  static deserializeBinary(bytes: Uint8Array): TicketSelectionRejectReason;
-  static deserializeBinaryFromReader(message: TicketSelectionRejectReason, reader: jspb.BinaryReader): TicketSelectionRejectReason;
-}
-
-export namespace TicketSelectionRejectReason {
-  export type AsObject = {
-    code: TicketSelectionRejectReason.CodeMap[keyof TicketSelectionRejectReason.CodeMap],
-    message: string,
-  }
-
-  export interface CodeMap {
-    CODE_UNSPECIFIED: 0;
-    CODE_ODDS_CHANGED: 1;
-    CODE_NOT_ACTIVE: 2;
-    CODE_NOT_INDEPENDENT: 3;
-  }
-
-  export const Code: CodeMap;
 }
 
 export class ResponseReoffer extends jspb.Message {

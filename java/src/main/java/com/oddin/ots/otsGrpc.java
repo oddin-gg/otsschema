@@ -108,6 +108,37 @@ public final class otsGrpc {
     return getCancelTicketMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.oddin.ots.TicketEditOuterClass.TicketEdit,
+      com.oddin.ots.TicketEditOuterClass.TicketEditState> getPrematchTicketEditMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "PrematchTicketEdit",
+      requestType = com.oddin.ots.TicketEditOuterClass.TicketEdit.class,
+      responseType = com.oddin.ots.TicketEditOuterClass.TicketEditState.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.oddin.ots.TicketEditOuterClass.TicketEdit,
+      com.oddin.ots.TicketEditOuterClass.TicketEditState> getPrematchTicketEditMethod() {
+    io.grpc.MethodDescriptor<com.oddin.ots.TicketEditOuterClass.TicketEdit, com.oddin.ots.TicketEditOuterClass.TicketEditState> getPrematchTicketEditMethod;
+    if ((getPrematchTicketEditMethod = otsGrpc.getPrematchTicketEditMethod) == null) {
+      synchronized (otsGrpc.class) {
+        if ((getPrematchTicketEditMethod = otsGrpc.getPrematchTicketEditMethod) == null) {
+          otsGrpc.getPrematchTicketEditMethod = getPrematchTicketEditMethod =
+              io.grpc.MethodDescriptor.<com.oddin.ots.TicketEditOuterClass.TicketEdit, com.oddin.ots.TicketEditOuterClass.TicketEditState>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "PrematchTicketEdit"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.oddin.ots.TicketEditOuterClass.TicketEdit.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.oddin.ots.TicketEditOuterClass.TicketEditState.getDefaultInstance()))
+              .setSchemaDescriptor(new otsMethodDescriptorSupplier("PrematchTicketEdit"))
+              .build();
+        }
+      }
+    }
+    return getPrematchTicketEditMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest,
       com.oddin.ots.PlayerRiskScore.PlayerRiskScoreResponse> getPlayerRiskScoreMethod;
 
@@ -395,6 +426,17 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Not available yet: deprecated until ticket edit is enabled in a future release.
+     * </pre>
+     */
+    @java.lang.Deprecated
+    default void prematchTicketEdit(com.oddin.ots.TicketEditOuterClass.TicketEdit request,
+        io.grpc.stub.StreamObserver<com.oddin.ots.TicketEditOuterClass.TicketEditState> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getPrematchTicketEditMethod(), responseObserver);
+    }
+
+    /**
      */
     default void playerRiskScore(com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest request,
         io.grpc.stub.StreamObserver<com.oddin.ots.PlayerRiskScore.PlayerRiskScoreResponse> responseObserver) {
@@ -497,6 +539,18 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Not available yet: deprecated until ticket edit is enabled in a future release.
+     * </pre>
+     */
+    @java.lang.Deprecated
+    public void prematchTicketEdit(com.oddin.ots.TicketEditOuterClass.TicketEdit request,
+        io.grpc.stub.StreamObserver<com.oddin.ots.TicketEditOuterClass.TicketEditState> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getPrematchTicketEditMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
      */
     public void playerRiskScore(com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest request,
         io.grpc.stub.StreamObserver<com.oddin.ots.PlayerRiskScore.PlayerRiskScoreResponse> responseObserver) {
@@ -585,6 +639,17 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Not available yet: deprecated until ticket edit is enabled in a future release.
+     * </pre>
+     */
+    @java.lang.Deprecated
+    public com.oddin.ots.TicketEditOuterClass.TicketEditState prematchTicketEdit(com.oddin.ots.TicketEditOuterClass.TicketEdit request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getPrematchTicketEditMethod(), getCallOptions(), request);
+    }
+
+    /**
      */
     public com.oddin.ots.PlayerRiskScore.PlayerRiskScoreResponse playerRiskScore(com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
@@ -662,6 +727,18 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Not available yet: deprecated until ticket edit is enabled in a future release.
+     * </pre>
+     */
+    @java.lang.Deprecated
+    public com.google.common.util.concurrent.ListenableFuture<com.oddin.ots.TicketEditOuterClass.TicketEditState> prematchTicketEdit(
+        com.oddin.ots.TicketEditOuterClass.TicketEdit request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getPrematchTicketEditMethod(), getCallOptions()), request);
+    }
+
+    /**
      */
     public com.google.common.util.concurrent.ListenableFuture<com.oddin.ots.PlayerRiskScore.PlayerRiskScoreResponse> playerRiskScore(
         com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest request) {
@@ -705,14 +782,15 @@ public final class otsGrpc {
 
   private static final int METHODID_RESOLVE_FOREIGN_MATCHES_IN_TICKET = 0;
   private static final int METHODID_CANCEL_TICKET = 1;
-  private static final int METHODID_PLAYER_RISK_SCORE = 2;
-  private static final int METHODID_TICKET_ACK = 3;
-  private static final int METHODID_TICKET_MAX_STAKE = 4;
-  private static final int METHODID_BETTORS = 5;
-  private static final int METHODID_BETTOR_UPSERT = 6;
-  private static final int METHODID_AVAILABLE_BETTOR_LABELS = 7;
-  private static final int METHODID_TICKET = 8;
-  private static final int METHODID_TICKET_RESULT = 9;
+  private static final int METHODID_PREMATCH_TICKET_EDIT = 2;
+  private static final int METHODID_PLAYER_RISK_SCORE = 3;
+  private static final int METHODID_TICKET_ACK = 4;
+  private static final int METHODID_TICKET_MAX_STAKE = 5;
+  private static final int METHODID_BETTORS = 6;
+  private static final int METHODID_BETTOR_UPSERT = 7;
+  private static final int METHODID_AVAILABLE_BETTOR_LABELS = 8;
+  private static final int METHODID_TICKET = 9;
+  private static final int METHODID_TICKET_RESULT = 10;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -738,6 +816,10 @@ public final class otsGrpc {
         case METHODID_CANCEL_TICKET:
           serviceImpl.cancelTicket((com.oddin.ots.TicketCancel.TicketCancelRequest) request,
               (io.grpc.stub.StreamObserver<com.oddin.ots.TicketCancel.TicketCancelResponse>) responseObserver);
+          break;
+        case METHODID_PREMATCH_TICKET_EDIT:
+          serviceImpl.prematchTicketEdit((com.oddin.ots.TicketEditOuterClass.TicketEdit) request,
+              (io.grpc.stub.StreamObserver<com.oddin.ots.TicketEditOuterClass.TicketEditState>) responseObserver);
           break;
         case METHODID_PLAYER_RISK_SCORE:
           serviceImpl.playerRiskScore((com.oddin.ots.PlayerRiskScore.PlayerRiskScoreRequest) request,
@@ -808,6 +890,13 @@ public final class otsGrpc {
               com.oddin.ots.TicketCancel.TicketCancelRequest,
               com.oddin.ots.TicketCancel.TicketCancelResponse>(
                 service, METHODID_CANCEL_TICKET)))
+        .addMethod(
+          getPrematchTicketEditMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.oddin.ots.TicketEditOuterClass.TicketEdit,
+              com.oddin.ots.TicketEditOuterClass.TicketEditState>(
+                service, METHODID_PREMATCH_TICKET_EDIT)))
         .addMethod(
           getPlayerRiskScoreMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -908,6 +997,7 @@ public final class otsGrpc {
               .addMethod(getTicketMethod())
               .addMethod(getResolveForeignMatchesInTicketMethod())
               .addMethod(getCancelTicketMethod())
+              .addMethod(getPrematchTicketEditMethod())
               .addMethod(getPlayerRiskScoreMethod())
               .addMethod(getTicketAckMethod())
               .addMethod(getTicketResultMethod())

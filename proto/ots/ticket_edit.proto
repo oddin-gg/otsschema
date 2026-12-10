@@ -1,0 +1,97 @@
+syntax = "proto3";
+
+package ots;
+
+option go_package = "oddin.gg/ots";
+option java_package = "com.oddin.ots";
+
+import "google/protobuf/timestamp.proto";
+import "ots/enum/enums.proto";
+import "ots/commons.proto";
+import "ots/ticket.proto";
+
+// TicketEdit edits the selections of an accepted prematch single or combo in place: it adds, removes or replaces
+// selections, and the ticket keeps its id and its stake. Untouched selections keep the odds they were accepted at,
+// added selections take current odds under accept_odds_change, and a removed selection must be unresolved, active,
+// prematch and its odds must not have moved by more than the client's allowed percentage since it was accepted.
+message TicketEdit {
+  // Unique ticket id from operator’s system.
+  string id = 1;
+
+  // Sequence id represents ticket state version last applied in clients ticket. An accepted edit moves the ticket
+  // to sequence_id + 1.
+  uint32 sequence_id = 2;
+
+  // Timestamp of request creation.
+  google.protobuf.Timestamp timestamp = 3;
+
+  // Alternative odds used to accept bet.
+  enums.AcceptOddsChange accept_odds_change = 4;
+
+  // Array of selections which should be removed from ticket
+  map<string, TicketEditSelection> remove_selections = 5;
+
+  // Array of selections which should be added from ticket
+  map<string, TicketEditSelection> add_selections = 6;
+}
+
+message TicketEditState {
+  // Unique ticket id from operator’s system.
+  string id = 1;
+
+  // Sequence id represents ticket state version.
+  uint32 sequence_id = 2;
+
+  // Acceptance of the edit - REJECTED | ACCEPTED, PENDING is not used. It is the status of the edit, not of the
+  // ticket: the ticket stays accepted either way, and a rejected edit leaves it unchanged.
+  enums.AcceptanceStatus status = 3;
+
+  // Why the edit was rejected.
+  TicketEditRejectReason reject_reason = 4;
+
+  // Rejection details of the selections, with CODE_SELECTIONS_NOT_ACCEPTABLE.
+  map<string, TicketSelectionRejectReason> selection_info = 5;
+
+  // Total odds of the edited ticket, multiplied by 10000 (or the ticket stake multiplier); set when accepted.
+  uint64 total_odds = 6;
+
+  // Alternative odds used to accept bet.
+  map<string, AutoAcceptedOdds> auto_accepted_odds = 7;
+}
+
+message TicketEditSelection {
+  // Selection ID must have specific format:
+  // * Only Regular TicketSelection: "od:<product_id>:<event_id>/<market_id>/<outcome_id>?<specifier1>=<value1>[&<specifierN=valueN>]*"
+  string id = 1;
+
+  // Odds multiplied by 10000 and rounded to uint value.
+  uint64 odds = 2;
+}
+
+message TicketEditRejectReason {
+  enum Code {
+    // Not a valid value. Used for blocking 0 as invalid state.
+    CODE_UNSPECIFIED = 0;
+    // We are having internal problems.
+    CODE_INTERNAL = 1;
+    // The edit is not valid: a malformed request, no change, a changed stake, or an event the client has not booked.
+    CODE_INVALID_ARGUMENT = 2;
+    // Ticket not found.
+    CODE_NOT_FOUND = 3;
+    // The ticket cannot be edited: not accepted, cashed out, with a bonus, an OBB or a foreign selection; or ticket
+    // edit is not enabled.
+    CODE_NOT_EDITABLE = 4;
+    // TicketEdit.sequence_id is stale. Fetch latest ticket version.
+    CODE_STALE_SEQUENCE_ID = 5;
+    // At least one selection cannot be added or removed; see TicketEditState.selection_info.
+    CODE_SELECTIONS_NOT_ACCEPTABLE = 6;
+    // The edit cannot be accepted right now, e.g. while the odds feed is unavailable; it can be retried later.
+    CODE_NOT_ACCEPTABLE = 7;
+  }
+
+  // Reason code.
+  Code code = 1;
+
+  // Message describing a reason.
+  string message = 2;
+}
