@@ -20,7 +20,6 @@ service ots {
   rpc Ticket (stream TicketRequest) returns (stream TicketResponse);
   rpc ResolveForeignMatchesInTicket (ResolveForeignEventsInTicketRequest) returns (ResolveForeignEventsInTicketResponse);
   rpc CancelTicket (TicketCancelRequest) returns (TicketCancelResponse);
-  rpc GetTicket(GetTicketRequest) returns (GetTicketResponse);
   // Not available yet: deprecated until ticket edit is enabled in a future release.
   rpc PrematchTicketEdit (TicketEdit) returns (TicketEditState){
     option deprecated = true;

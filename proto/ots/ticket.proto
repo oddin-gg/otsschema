@@ -29,15 +29,6 @@ message TicketResponse {
   }
 }
 
-message GetTicketRequest {
-  // Unique ticket id from operator’s system.
-  string id = 1;
-}
-
-message GetTicketResponse {
-  TicketState state = 1;
-}
-
 message TicketMaxStake {
   Ticket ticket = 1;
 }
