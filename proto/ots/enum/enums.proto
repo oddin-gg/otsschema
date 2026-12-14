@@ -119,6 +119,17 @@ enum BetBonusMode {
   BET_BONUS_MODE_ALL = 1;
 }
 
+// What a winning free bet ticket pays the bettor, as set by the operator's campaign.
+// OTS stores it; amounts on the ticket stay gross (the stake included) under both rules.
+enum FreeBetPayoutRule {
+  // Not a valid value. Used for blocking 0 as invalid state.
+  FREE_BET_PAYOUT_RULE_UNSPECIFIED = 0;
+  // The winnings without the free bet value (10 at odds 3.00 pays 20).
+  FREE_BET_PAYOUT_RULE_WINNINGS_ONLY = 1;
+  // The winnings including the free bet value (10 at odds 3.00 pays 30).
+  FREE_BET_PAYOUT_RULE_WINNINGS_PLUS_STAKE = 2;
+}
+
 enum ReasonCode {
   // Not a valid value. Used for blocking 0 as invalid state.
   REASON_CODE_UNSPECIFIED = 0;

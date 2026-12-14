@@ -158,6 +158,9 @@ message Bet {
 
   //  Array of selections which form this bet, if omitted all selections are used.
   repeated BetSelection selections = 7;
+
+  // Set when the whole stake of the bet is a free bet given by the operator.
+  BetFreeBet free_bet = 8;
 }
 
 message BetSelection {
@@ -182,6 +185,15 @@ message BetBonus {
 
   // Bonus payout mode. Typically used for system bets - only supported ALL for now (means all bets has to be winning).
   enums.BetBonusMode mode = 3;
+}
+
+message BetFreeBet {
+  // Id of the free bet in the operator's system.
+  string id = 1;
+  // Id of the free bet's campaign in the operator's system.
+  string campaign_id = 2;
+  // What a win pays under the campaign.
+  enums.FreeBetPayoutRule payout_rule = 3;
 }
 
 
