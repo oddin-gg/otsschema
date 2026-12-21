@@ -4595,6 +4595,14 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>CODE_NOT_ACCEPTABLE = 7;</code>
        */
       CODE_NOT_ACCEPTABLE(7),
+      /**
+       * <pre>
+       * The edit cannot be accepted because liability limits were exceeded
+       * </pre>
+       *
+       * <code>CODE_LIABILITY_LIMIT_EXCEEDED = 8;</code>
+       */
+      CODE_LIABILITY_LIMIT_EXCEEDED(8),
       UNRECOGNIZED(-1),
       ;
 
@@ -4663,6 +4671,14 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
        * <code>CODE_NOT_ACCEPTABLE = 7;</code>
        */
       public static final int CODE_NOT_ACCEPTABLE_VALUE = 7;
+      /**
+       * <pre>
+       * The edit cannot be accepted because liability limits were exceeded
+       * </pre>
+       *
+       * <code>CODE_LIABILITY_LIMIT_EXCEEDED = 8;</code>
+       */
+      public static final int CODE_LIABILITY_LIMIT_EXCEEDED_VALUE = 8;
 
 
       public final int getNumber() {
@@ -4697,6 +4713,7 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
           case 5: return CODE_STALE_SEQUENCE_ID;
           case 6: return CODE_SELECTIONS_NOT_ACCEPTABLE;
           case 7: return CODE_NOT_ACCEPTABLE;
+          case 8: return CODE_LIABILITY_LIMIT_EXCEEDED;
           default: return null;
         }
       }
@@ -5476,15 +5493,16 @@ com.oddin.ots.TicketOuterClass.AutoAcceptedOdds defaultValue) {
       "AutoAcceptedOddsEntry\022\013\n\003key\030\001 \001(\t\022$\n\005va" +
       "lue\030\002 \001(\0132\025.ots.AutoAcceptedOdds:\0028\001\"/\n\023" +
       "TicketEditSelection\022\n\n\002id\030\001 \001(\t\022\014\n\004odds\030" +
-      "\002 \001(\004\"\252\002\n\026TicketEditRejectReason\022.\n\004code" +
+      "\002 \001(\004\"\315\002\n\026TicketEditRejectReason\022.\n\004code" +
       "\030\001 \001(\0162 .ots.TicketEditRejectReason.Code" +
-      "\022\017\n\007message\030\002 \001(\t\"\316\001\n\004Code\022\024\n\020CODE_UNSPE" +
+      "\022\017\n\007message\030\002 \001(\t\"\361\001\n\004Code\022\024\n\020CODE_UNSPE" +
       "CIFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INVA" +
       "LID_ARGUMENT\020\002\022\022\n\016CODE_NOT_FOUND\020\003\022\025\n\021CO" +
       "DE_NOT_EDITABLE\020\004\022\032\n\026CODE_STALE_SEQUENCE" +
       "_ID\020\005\022\"\n\036CODE_SELECTIONS_NOT_ACCEPTABLE\020" +
-      "\006\022\027\n\023CODE_NOT_ACCEPTABLE\020\007B\035\n\rcom.oddin." +
-      "otsZ\014oddin.gg/otsb\006proto3"
+      "\006\022\027\n\023CODE_NOT_ACCEPTABLE\020\007\022!\n\035CODE_LIABI" +
+      "LITY_LIMIT_EXCEEDED\020\010B\035\n\rcom.oddin.otsZ\014" +
+      "oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,

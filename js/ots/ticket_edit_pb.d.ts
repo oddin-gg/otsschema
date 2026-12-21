@@ -147,6 +147,7 @@ export namespace TicketEditRejectReason {
     CODE_STALE_SEQUENCE_ID: 5;
     CODE_SELECTIONS_NOT_ACCEPTABLE: 6;
     CODE_NOT_ACCEPTABLE: 7;
+    CODE_LIABILITY_LIMIT_EXCEEDED: 8;
   }
 
   export const Code: CodeMap;
