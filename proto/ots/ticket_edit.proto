@@ -87,6 +87,8 @@ message TicketEditRejectReason {
     CODE_SELECTIONS_NOT_ACCEPTABLE = 6;
     // The edit cannot be accepted right now, e.g. while the odds feed is unavailable; it can be retried later.
     CODE_NOT_ACCEPTABLE = 7;
+    // The edit cannot be accepted because liability limits were exceeded
+    CODE_LIABILITY_LIMIT_EXCEEDED = 8;
   }
 
   // Reason code.
