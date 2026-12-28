@@ -28,6 +28,15 @@ message TicketCashoutRejectReason {
 
     // Cashout amount is higher than possible payout.
     CODE_MAX_PAYOUT_BREACHED = 5;
+
+    // Odds of at least one selection differ from the current odds.
+    // Returned only when current_odds was sent in the request.
+    CODE_ODDS_CHANGED = 6;
+
+    // At least one selection is suspended, closed or no longer offered.
+    // Returned only when current_odds was sent in the request.
+    // It wins over CODE_ODDS_CHANGED when both apply.
+    CODE_SELECTION_NOT_ACTIVE = 7;
   }
 
   // Reason code.
@@ -35,6 +44,19 @@ message TicketCashoutRejectReason {
 
   // Message describing a reason.
   string message = 2;
+
+  // Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+  // Empty for every other code.
+  repeated TicketCashoutRejectedSelection selections = 3;
+}
+
+// TicketCashoutRejectedSelection describes one selection that caused the rejection of a cashout.
+message TicketCashoutRejectedSelection {
+  // Selection ID as sent in TicketCashout.current_odds.
+  string id = 1;
+
+  // Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+  TicketCashoutRejectReason.Code code = 2;
 }
 
 
@@ -66,6 +88,15 @@ message BetCashout {
   google.protobuf.UInt64Value cashout_percent = 3;
 }
 
+// TicketCashoutSelectionOdds holds the current odds of one selection used to calculate a cashout.
+message TicketCashoutSelectionOdds {
+  // Selection ID in the format of TicketSelection.id.
+  string id = 1;
+
+  // Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+  uint64 odds = 2;
+}
+
 // TicketCashout is used as request for Ticket Cashout RPC call.
 message TicketCashout {
   // Unique ticket id from operator’s system.
@@ -84,6 +115,20 @@ message TicketCashout {
 
   // Stake multiplier for stake - optional value to use instead of 10000
   google.protobuf.UInt64Value stake_multiplier = 6;
+
+  // Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+  // When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+  // of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+  // An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+  //
+  // Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+  // Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+  // A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+  // with CODE_INVALID_ARGUMENT.
+  //
+  // When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+  // A rejected cashout changes nothing and can be sent again with new odds.
+  repeated TicketCashoutSelectionOdds current_odds = 7;
 }
 
 

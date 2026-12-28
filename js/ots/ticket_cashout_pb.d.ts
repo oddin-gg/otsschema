@@ -13,6 +13,11 @@ export class TicketCashoutRejectReason extends jspb.Message {
   getMessage(): string;
   setMessage(value: string): void;
 
+  clearSelectionsList(): void;
+  getSelectionsList(): Array<TicketCashoutRejectedSelection>;
+  setSelectionsList(value: Array<TicketCashoutRejectedSelection>): void;
+  addSelections(value?: TicketCashoutRejectedSelection, index?: number): TicketCashoutRejectedSelection;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketCashoutRejectReason.AsObject;
   static toObject(includeInstance: boolean, msg: TicketCashoutRejectReason): TicketCashoutRejectReason.AsObject;
@@ -27,6 +32,7 @@ export namespace TicketCashoutRejectReason {
   export type AsObject = {
     code: TicketCashoutRejectReason.CodeMap[keyof TicketCashoutRejectReason.CodeMap],
     message: string,
+    selectionsList: Array<TicketCashoutRejectedSelection.AsObject>,
   }
 
   export interface CodeMap {
@@ -36,9 +42,35 @@ export namespace TicketCashoutRejectReason {
     CODE_NOT_FOUND: 3;
     CODE_WRONG_TICKET_STAKE: 4;
     CODE_MAX_PAYOUT_BREACHED: 5;
+    CODE_ODDS_CHANGED: 6;
+    CODE_SELECTION_NOT_ACTIVE: 7;
   }
 
   export const Code: CodeMap;
+}
+
+export class TicketCashoutRejectedSelection extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getCode(): TicketCashoutRejectReason.CodeMap[keyof TicketCashoutRejectReason.CodeMap];
+  setCode(value: TicketCashoutRejectReason.CodeMap[keyof TicketCashoutRejectReason.CodeMap]): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketCashoutRejectedSelection.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketCashoutRejectedSelection): TicketCashoutRejectedSelection.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketCashoutRejectedSelection, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketCashoutRejectedSelection;
+  static deserializeBinaryFromReader(message: TicketCashoutRejectedSelection, reader: jspb.BinaryReader): TicketCashoutRejectedSelection;
+}
+
+export namespace TicketCashoutRejectedSelection {
+  export type AsObject = {
+    id: string,
+    code: TicketCashoutRejectReason.CodeMap[keyof TicketCashoutRejectReason.CodeMap],
+  }
 }
 
 export class TicketCashoutState extends jspb.Message {
@@ -105,6 +137,30 @@ export namespace BetCashout {
   }
 }
 
+export class TicketCashoutSelectionOdds extends jspb.Message {
+  getId(): string;
+  setId(value: string): void;
+
+  getOdds(): number;
+  setOdds(value: number): void;
+
+  serializeBinary(): Uint8Array;
+  toObject(includeInstance?: boolean): TicketCashoutSelectionOdds.AsObject;
+  static toObject(includeInstance: boolean, msg: TicketCashoutSelectionOdds): TicketCashoutSelectionOdds.AsObject;
+  static extensions: {[key: number]: jspb.ExtensionFieldInfo<jspb.Message>};
+  static extensionsBinary: {[key: number]: jspb.ExtensionFieldBinaryInfo<jspb.Message>};
+  static serializeBinaryToWriter(message: TicketCashoutSelectionOdds, writer: jspb.BinaryWriter): void;
+  static deserializeBinary(bytes: Uint8Array): TicketCashoutSelectionOdds;
+  static deserializeBinaryFromReader(message: TicketCashoutSelectionOdds, reader: jspb.BinaryReader): TicketCashoutSelectionOdds;
+}
+
+export namespace TicketCashoutSelectionOdds {
+  export type AsObject = {
+    id: string,
+    odds: number,
+  }
+}
+
 export class TicketCashout extends jspb.Message {
   getId(): string;
   setId(value: string): void;
@@ -134,6 +190,11 @@ export class TicketCashout extends jspb.Message {
   getStakeMultiplier(): google_protobuf_wrappers_pb.UInt64Value | undefined;
   setStakeMultiplier(value?: google_protobuf_wrappers_pb.UInt64Value): void;
 
+  clearCurrentOddsList(): void;
+  getCurrentOddsList(): Array<TicketCashoutSelectionOdds>;
+  setCurrentOddsList(value: Array<TicketCashoutSelectionOdds>): void;
+  addCurrentOdds(value?: TicketCashoutSelectionOdds, index?: number): TicketCashoutSelectionOdds;
+
   serializeBinary(): Uint8Array;
   toObject(includeInstance?: boolean): TicketCashout.AsObject;
   static toObject(includeInstance: boolean, msg: TicketCashout): TicketCashout.AsObject;
@@ -152,6 +213,7 @@ export namespace TicketCashout {
     cashoutPercent?: google_protobuf_wrappers_pb.UInt64Value.AsObject,
     betCashoutList: Array<BetCashout.AsObject>,
     stakeMultiplier?: google_protobuf_wrappers_pb.UInt64Value.AsObject,
+    currentOddsList: Array<TicketCashoutSelectionOdds.AsObject>,
   }
 }
 

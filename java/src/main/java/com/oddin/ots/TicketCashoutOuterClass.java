@@ -56,6 +56,55 @@ public final class TicketCashoutOuterClass {
      */
     com.google.protobuf.ByteString
         getMessageBytes();
+
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> 
+        getSelectionsList();
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getSelections(int index);
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    int getSelectionsCount();
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder> 
+        getSelectionsOrBuilderList();
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder getSelectionsOrBuilder(
+        int index);
   }
   /**
    * Protobuf type {@code ots.TicketCashoutRejectReason}
@@ -72,6 +121,7 @@ public final class TicketCashoutOuterClass {
     private TicketCashoutRejectReason() {
       code_ = 0;
       message_ = "";
+      selections_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -152,6 +202,25 @@ public final class TicketCashoutOuterClass {
        * <code>CODE_MAX_PAYOUT_BREACHED = 5;</code>
        */
       CODE_MAX_PAYOUT_BREACHED(5),
+      /**
+       * <pre>
+       * Odds of at least one selection differ from the current odds.
+       * Returned only when current_odds was sent in the request.
+       * </pre>
+       *
+       * <code>CODE_ODDS_CHANGED = 6;</code>
+       */
+      CODE_ODDS_CHANGED(6),
+      /**
+       * <pre>
+       * At least one selection is suspended, closed or no longer offered.
+       * Returned only when current_odds was sent in the request.
+       * It wins over CODE_ODDS_CHANGED when both apply.
+       * </pre>
+       *
+       * <code>CODE_SELECTION_NOT_ACTIVE = 7;</code>
+       */
+      CODE_SELECTION_NOT_ACTIVE(7),
       UNRECOGNIZED(-1),
       ;
 
@@ -203,6 +272,25 @@ public final class TicketCashoutOuterClass {
        * <code>CODE_MAX_PAYOUT_BREACHED = 5;</code>
        */
       public static final int CODE_MAX_PAYOUT_BREACHED_VALUE = 5;
+      /**
+       * <pre>
+       * Odds of at least one selection differ from the current odds.
+       * Returned only when current_odds was sent in the request.
+       * </pre>
+       *
+       * <code>CODE_ODDS_CHANGED = 6;</code>
+       */
+      public static final int CODE_ODDS_CHANGED_VALUE = 6;
+      /**
+       * <pre>
+       * At least one selection is suspended, closed or no longer offered.
+       * Returned only when current_odds was sent in the request.
+       * It wins over CODE_ODDS_CHANGED when both apply.
+       * </pre>
+       *
+       * <code>CODE_SELECTION_NOT_ACTIVE = 7;</code>
+       */
+      public static final int CODE_SELECTION_NOT_ACTIVE_VALUE = 7;
 
 
       public final int getNumber() {
@@ -235,6 +323,8 @@ public final class TicketCashoutOuterClass {
           case 3: return CODE_NOT_FOUND;
           case 4: return CODE_WRONG_TICKET_STAKE;
           case 5: return CODE_MAX_PAYOUT_BREACHED;
+          case 6: return CODE_ODDS_CHANGED;
+          case 7: return CODE_SELECTION_NOT_ACTIVE;
           default: return null;
         }
       }
@@ -364,6 +454,72 @@ public final class TicketCashoutOuterClass {
       }
     }
 
+    public static final int SELECTIONS_FIELD_NUMBER = 3;
+    @SuppressWarnings("serial")
+    private java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> selections_;
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> getSelectionsList() {
+      return selections_;
+    }
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder> 
+        getSelectionsOrBuilderList() {
+      return selections_;
+    }
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    @java.lang.Override
+    public int getSelectionsCount() {
+      return selections_.size();
+    }
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getSelections(int index) {
+      return selections_.get(index);
+    }
+    /**
+     * <pre>
+     * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+     * Empty for every other code.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder getSelectionsOrBuilder(
+        int index) {
+      return selections_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -384,6 +540,9 @@ public final class TicketCashoutOuterClass {
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
         com.google.protobuf.GeneratedMessageV3.writeString(output, 2, message_);
       }
+      for (int i = 0; i < selections_.size(); i++) {
+        output.writeMessage(3, selections_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -399,6 +558,10 @@ public final class TicketCashoutOuterClass {
       }
       if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(message_)) {
         size += com.google.protobuf.GeneratedMessageV3.computeStringSize(2, message_);
+      }
+      for (int i = 0; i < selections_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(3, selections_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -418,6 +581,8 @@ public final class TicketCashoutOuterClass {
       if (code_ != other.code_) return false;
       if (!getMessage()
           .equals(other.getMessage())) return false;
+      if (!getSelectionsList()
+          .equals(other.getSelectionsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -433,6 +598,10 @@ public final class TicketCashoutOuterClass {
       hash = (53 * hash) + code_;
       hash = (37 * hash) + MESSAGE_FIELD_NUMBER;
       hash = (53 * hash) + getMessage().hashCode();
+      if (getSelectionsCount() > 0) {
+        hash = (37 * hash) + SELECTIONS_FIELD_NUMBER;
+        hash = (53 * hash) + getSelectionsList().hashCode();
+      }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
       return hash;
@@ -564,6 +733,13 @@ public final class TicketCashoutOuterClass {
         bitField0_ = 0;
         code_ = 0;
         message_ = "";
+        if (selectionsBuilder_ == null) {
+          selections_ = java.util.Collections.emptyList();
+        } else {
+          selections_ = null;
+          selectionsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000004);
         return this;
       }
 
@@ -590,9 +766,22 @@ public final class TicketCashoutOuterClass {
       @java.lang.Override
       public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason buildPartial() {
         com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason result = new com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason(this);
+        buildPartialRepeatedFields(result);
         if (bitField0_ != 0) { buildPartial0(result); }
         onBuilt();
         return result;
+      }
+
+      private void buildPartialRepeatedFields(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason result) {
+        if (selectionsBuilder_ == null) {
+          if (((bitField0_ & 0x00000004) != 0)) {
+            selections_ = java.util.Collections.unmodifiableList(selections_);
+            bitField0_ = (bitField0_ & ~0x00000004);
+          }
+          result.selections_ = selections_;
+        } else {
+          result.selections_ = selectionsBuilder_.build();
+        }
       }
 
       private void buildPartial0(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason result) {
@@ -657,6 +846,32 @@ public final class TicketCashoutOuterClass {
           bitField0_ |= 0x00000002;
           onChanged();
         }
+        if (selectionsBuilder_ == null) {
+          if (!other.selections_.isEmpty()) {
+            if (selections_.isEmpty()) {
+              selections_ = other.selections_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+            } else {
+              ensureSelectionsIsMutable();
+              selections_.addAll(other.selections_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.selections_.isEmpty()) {
+            if (selectionsBuilder_.isEmpty()) {
+              selectionsBuilder_.dispose();
+              selectionsBuilder_ = null;
+              selections_ = other.selections_;
+              bitField0_ = (bitField0_ & ~0x00000004);
+              selectionsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getSelectionsFieldBuilder() : null;
+            } else {
+              selectionsBuilder_.addAllMessages(other.selections_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -693,6 +908,19 @@ public final class TicketCashoutOuterClass {
                 bitField0_ |= 0x00000002;
                 break;
               } // case 18
+              case 26: {
+                com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection m =
+                    input.readMessage(
+                        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.parser(),
+                        extensionRegistry);
+                if (selectionsBuilder_ == null) {
+                  ensureSelectionsIsMutable();
+                  selections_.add(m);
+                } else {
+                  selectionsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 26
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -874,6 +1102,336 @@ public final class TicketCashoutOuterClass {
         onChanged();
         return this;
       }
+
+      private java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> selections_ =
+        java.util.Collections.emptyList();
+      private void ensureSelectionsIsMutable() {
+        if (!((bitField0_ & 0x00000004) != 0)) {
+          selections_ = new java.util.ArrayList<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection>(selections_);
+          bitField0_ |= 0x00000004;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder> selectionsBuilder_;
+
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> getSelectionsList() {
+        if (selectionsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(selections_);
+        } else {
+          return selectionsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public int getSelectionsCount() {
+        if (selectionsBuilder_ == null) {
+          return selections_.size();
+        } else {
+          return selectionsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getSelections(int index) {
+        if (selectionsBuilder_ == null) {
+          return selections_.get(index);
+        } else {
+          return selectionsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder setSelections(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection value) {
+        if (selectionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelectionsIsMutable();
+          selections_.set(index, value);
+          onChanged();
+        } else {
+          selectionsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder setSelections(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder builderForValue) {
+        if (selectionsBuilder_ == null) {
+          ensureSelectionsIsMutable();
+          selections_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          selectionsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder addSelections(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection value) {
+        if (selectionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelectionsIsMutable();
+          selections_.add(value);
+          onChanged();
+        } else {
+          selectionsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder addSelections(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection value) {
+        if (selectionsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureSelectionsIsMutable();
+          selections_.add(index, value);
+          onChanged();
+        } else {
+          selectionsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder addSelections(
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder builderForValue) {
+        if (selectionsBuilder_ == null) {
+          ensureSelectionsIsMutable();
+          selections_.add(builderForValue.build());
+          onChanged();
+        } else {
+          selectionsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder addSelections(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder builderForValue) {
+        if (selectionsBuilder_ == null) {
+          ensureSelectionsIsMutable();
+          selections_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          selectionsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder addAllSelections(
+          java.lang.Iterable<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection> values) {
+        if (selectionsBuilder_ == null) {
+          ensureSelectionsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, selections_);
+          onChanged();
+        } else {
+          selectionsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder clearSelections() {
+        if (selectionsBuilder_ == null) {
+          selections_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000004);
+          onChanged();
+        } else {
+          selectionsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public Builder removeSelections(int index) {
+        if (selectionsBuilder_ == null) {
+          ensureSelectionsIsMutable();
+          selections_.remove(index);
+          onChanged();
+        } else {
+          selectionsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder getSelectionsBuilder(
+          int index) {
+        return getSelectionsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder getSelectionsOrBuilder(
+          int index) {
+        if (selectionsBuilder_ == null) {
+          return selections_.get(index);  } else {
+          return selectionsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder> 
+           getSelectionsOrBuilderList() {
+        if (selectionsBuilder_ != null) {
+          return selectionsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(selections_);
+        }
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder addSelectionsBuilder() {
+        return getSelectionsFieldBuilder().addBuilder(
+            com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder addSelectionsBuilder(
+          int index) {
+        return getSelectionsFieldBuilder().addBuilder(
+            index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Every selection that caused a CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE rejection.
+       * Empty for every other code.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutRejectedSelection selections = 3;</code>
+       */
+      public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder> 
+           getSelectionsBuilderList() {
+        return getSelectionsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder> 
+          getSelectionsFieldBuilder() {
+        if (selectionsBuilder_ == null) {
+          selectionsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder>(
+                  selections_,
+                  ((bitField0_ & 0x00000004) != 0),
+                  getParentForChildren(),
+                  isClean());
+          selections_ = null;
+        }
+        return selectionsBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -938,6 +1496,746 @@ public final class TicketCashoutOuterClass {
 
   }
 
+  public interface TicketCashoutRejectedSelectionOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ots.TicketCashoutRejectedSelection)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Selection ID as sent in TicketCashout.current_odds.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Selection ID as sent in TicketCashout.current_odds.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+     * </pre>
+     *
+     * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+     * @return The enum numeric value on the wire for code.
+     */
+    int getCodeValue();
+    /**
+     * <pre>
+     * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+     * </pre>
+     *
+     * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+     * @return The code.
+     */
+    com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code getCode();
+  }
+  /**
+   * <pre>
+   * TicketCashoutRejectedSelection describes one selection that caused the rejection of a cashout.
+   * </pre>
+   *
+   * Protobuf type {@code ots.TicketCashoutRejectedSelection}
+   */
+  public static final class TicketCashoutRejectedSelection extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:ots.TicketCashoutRejectedSelection)
+      TicketCashoutRejectedSelectionOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use TicketCashoutRejectedSelection.newBuilder() to construct.
+    private TicketCashoutRejectedSelection(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private TicketCashoutRejectedSelection() {
+      id_ = "";
+      code_ = 0;
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new TicketCashoutRejectedSelection();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutRejectedSelection_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutRejectedSelection_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.class, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Selection ID as sent in TicketCashout.current_odds.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Selection ID as sent in TicketCashout.current_odds.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int CODE_FIELD_NUMBER = 2;
+    private int code_ = 0;
+    /**
+     * <pre>
+     * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+     * </pre>
+     *
+     * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+     * @return The enum numeric value on the wire for code.
+     */
+    @java.lang.Override public int getCodeValue() {
+      return code_;
+    }
+    /**
+     * <pre>
+     * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+     * </pre>
+     *
+     * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+     * @return The code.
+     */
+    @java.lang.Override public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code getCode() {
+      com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code result = com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.forNumber(code_);
+      return result == null ? com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.UNRECOGNIZED : result;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
+      }
+      if (code_ != com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.CODE_UNSPECIFIED.getNumber()) {
+        output.writeEnum(2, code_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
+      }
+      if (code_ != com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.CODE_UNSPECIFIED.getNumber()) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeEnumSize(2, code_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection)) {
+        return super.equals(obj);
+      }
+      com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection other = (com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (code_ != other.code_) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + CODE_FIELD_NUMBER;
+      hash = (53 * hash) + code_;
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * TicketCashoutRejectedSelection describes one selection that caused the rejection of a cashout.
+     * </pre>
+     *
+     * Protobuf type {@code ots.TicketCashoutRejectedSelection}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ots.TicketCashoutRejectedSelection)
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelectionOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutRejectedSelection_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutRejectedSelection_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.class, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.Builder.class);
+      }
+
+      // Construct using com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        code_ = 0;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutRejectedSelection_descriptor;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getDefaultInstanceForType() {
+        return com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection build() {
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection buildPartial() {
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection result = new com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.code_ = code_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection) {
+          return mergeFrom((com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection other) {
+        if (other == com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.code_ != 0) {
+          setCodeValue(other.getCodeValue());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                code_ = input.readEnum();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Selection ID as sent in TicketCashout.current_odds.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID as sent in TicketCashout.current_odds.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID as sent in TicketCashout.current_odds.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID as sent in TicketCashout.current_odds.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID as sent in TicketCashout.current_odds.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private int code_ = 0;
+      /**
+       * <pre>
+       * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+       * </pre>
+       *
+       * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+       * @return The enum numeric value on the wire for code.
+       */
+      @java.lang.Override public int getCodeValue() {
+        return code_;
+      }
+      /**
+       * <pre>
+       * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+       * </pre>
+       *
+       * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+       * @param value The enum numeric value on the wire for code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCodeValue(int value) {
+        code_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+       * </pre>
+       *
+       * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+       * @return The code.
+       */
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code getCode() {
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code result = com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.forNumber(code_);
+        return result == null ? com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code.UNRECOGNIZED : result;
+      }
+      /**
+       * <pre>
+       * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+       * </pre>
+       *
+       * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+       * @param value The code to set.
+       * @return This builder for chaining.
+       */
+      public Builder setCode(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectReason.Code value) {
+        if (value == null) {
+          throw new NullPointerException();
+        }
+        bitField0_ |= 0x00000002;
+        code_ = value.getNumber();
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Reason for this selection. Only CODE_ODDS_CHANGED or CODE_SELECTION_NOT_ACTIVE.
+       * </pre>
+       *
+       * <code>.ots.TicketCashoutRejectReason.Code code = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearCode() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        code_ = 0;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:ots.TicketCashoutRejectedSelection)
+    }
+
+    // @@protoc_insertion_point(class_scope:ots.TicketCashoutRejectedSelection)
+    private static final com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection();
+    }
+
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<TicketCashoutRejectedSelection>
+        PARSER = new com.google.protobuf.AbstractParser<TicketCashoutRejectedSelection>() {
+      @java.lang.Override
+      public TicketCashoutRejectedSelection parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<TicketCashoutRejectedSelection> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TicketCashoutRejectedSelection> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutRejectedSelection getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface TicketCashoutStateOrBuilder extends
       // @@protoc_insertion_point(interface_extends:ots.TicketCashoutState)
       com.google.protobuf.MessageOrBuilder {
@@ -971,7 +2269,7 @@ public final class TicketCashoutOuterClass {
      *
      * <code>uint32 sequence_id = 4 [deprecated = true];</code>
      * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
-     *     See ots/ticket_cashout.proto;l=47
+     *     See ots/ticket_cashout.proto;l=69
      * @return The sequenceId.
      */
     @java.lang.Deprecated int getSequenceId();
@@ -1122,7 +2420,7 @@ public final class TicketCashoutOuterClass {
      *
      * <code>uint32 sequence_id = 4 [deprecated = true];</code>
      * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
-     *     See ots/ticket_cashout.proto;l=47
+     *     See ots/ticket_cashout.proto;l=69
      * @return The sequenceId.
      */
     @java.lang.Override
@@ -1701,7 +2999,7 @@ public final class TicketCashoutOuterClass {
        *
        * <code>uint32 sequence_id = 4 [deprecated = true];</code>
        * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
-       *     See ots/ticket_cashout.proto;l=47
+       *     See ots/ticket_cashout.proto;l=69
        * @return The sequenceId.
        */
       @java.lang.Override
@@ -1717,7 +3015,7 @@ public final class TicketCashoutOuterClass {
        *
        * <code>uint32 sequence_id = 4 [deprecated = true];</code>
        * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
-       *     See ots/ticket_cashout.proto;l=47
+       *     See ots/ticket_cashout.proto;l=69
        * @param value The sequenceId to set.
        * @return This builder for chaining.
        */
@@ -1737,7 +3035,7 @@ public final class TicketCashoutOuterClass {
        *
        * <code>uint32 sequence_id = 4 [deprecated = true];</code>
        * @deprecated ots.TicketCashoutState.sequence_id is deprecated.
-       *     See ots/ticket_cashout.proto;l=47
+       *     See ots/ticket_cashout.proto;l=69
        * @return This builder for chaining.
        */
       @java.lang.Deprecated public Builder clearSequenceId() {
@@ -2978,6 +4276,698 @@ public final class TicketCashoutOuterClass {
 
   }
 
+  public interface TicketCashoutSelectionOddsOrBuilder extends
+      // @@protoc_insertion_point(interface_extends:ots.TicketCashoutSelectionOdds)
+      com.google.protobuf.MessageOrBuilder {
+
+    /**
+     * <pre>
+     * Selection ID in the format of TicketSelection.id.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    java.lang.String getId();
+    /**
+     * <pre>
+     * Selection ID in the format of TicketSelection.id.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    com.google.protobuf.ByteString
+        getIdBytes();
+
+    /**
+     * <pre>
+     * Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+     * </pre>
+     *
+     * <code>uint64 odds = 2;</code>
+     * @return The odds.
+     */
+    long getOdds();
+  }
+  /**
+   * <pre>
+   * TicketCashoutSelectionOdds holds the current odds of one selection used to calculate a cashout.
+   * </pre>
+   *
+   * Protobuf type {@code ots.TicketCashoutSelectionOdds}
+   */
+  public static final class TicketCashoutSelectionOdds extends
+      com.google.protobuf.GeneratedMessageV3 implements
+      // @@protoc_insertion_point(message_implements:ots.TicketCashoutSelectionOdds)
+      TicketCashoutSelectionOddsOrBuilder {
+  private static final long serialVersionUID = 0L;
+    // Use TicketCashoutSelectionOdds.newBuilder() to construct.
+    private TicketCashoutSelectionOdds(com.google.protobuf.GeneratedMessageV3.Builder<?> builder) {
+      super(builder);
+    }
+    private TicketCashoutSelectionOdds() {
+      id_ = "";
+    }
+
+    @java.lang.Override
+    @SuppressWarnings({"unused"})
+    protected java.lang.Object newInstance(
+        UnusedPrivateParameter unused) {
+      return new TicketCashoutSelectionOdds();
+    }
+
+    @java.lang.Override
+    public final com.google.protobuf.UnknownFieldSet
+    getUnknownFields() {
+      return this.unknownFields;
+    }
+    public static final com.google.protobuf.Descriptors.Descriptor
+        getDescriptor() {
+      return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutSelectionOdds_descriptor;
+    }
+
+    @java.lang.Override
+    protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+        internalGetFieldAccessorTable() {
+      return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutSelectionOdds_fieldAccessorTable
+          .ensureFieldAccessorsInitialized(
+              com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.class, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder.class);
+    }
+
+    public static final int ID_FIELD_NUMBER = 1;
+    @SuppressWarnings("serial")
+    private volatile java.lang.Object id_ = "";
+    /**
+     * <pre>
+     * Selection ID in the format of TicketSelection.id.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The id.
+     */
+    @java.lang.Override
+    public java.lang.String getId() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        return (java.lang.String) ref;
+      } else {
+        com.google.protobuf.ByteString bs = 
+            (com.google.protobuf.ByteString) ref;
+        java.lang.String s = bs.toStringUtf8();
+        id_ = s;
+        return s;
+      }
+    }
+    /**
+     * <pre>
+     * Selection ID in the format of TicketSelection.id.
+     * </pre>
+     *
+     * <code>string id = 1;</code>
+     * @return The bytes for id.
+     */
+    @java.lang.Override
+    public com.google.protobuf.ByteString
+        getIdBytes() {
+      java.lang.Object ref = id_;
+      if (ref instanceof java.lang.String) {
+        com.google.protobuf.ByteString b = 
+            com.google.protobuf.ByteString.copyFromUtf8(
+                (java.lang.String) ref);
+        id_ = b;
+        return b;
+      } else {
+        return (com.google.protobuf.ByteString) ref;
+      }
+    }
+
+    public static final int ODDS_FIELD_NUMBER = 2;
+    private long odds_ = 0L;
+    /**
+     * <pre>
+     * Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+     * </pre>
+     *
+     * <code>uint64 odds = 2;</code>
+     * @return The odds.
+     */
+    @java.lang.Override
+    public long getOdds() {
+      return odds_;
+    }
+
+    private byte memoizedIsInitialized = -1;
+    @java.lang.Override
+    public final boolean isInitialized() {
+      byte isInitialized = memoizedIsInitialized;
+      if (isInitialized == 1) return true;
+      if (isInitialized == 0) return false;
+
+      memoizedIsInitialized = 1;
+      return true;
+    }
+
+    @java.lang.Override
+    public void writeTo(com.google.protobuf.CodedOutputStream output)
+                        throws java.io.IOException {
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        com.google.protobuf.GeneratedMessageV3.writeString(output, 1, id_);
+      }
+      if (odds_ != 0L) {
+        output.writeUInt64(2, odds_);
+      }
+      getUnknownFields().writeTo(output);
+    }
+
+    @java.lang.Override
+    public int getSerializedSize() {
+      int size = memoizedSize;
+      if (size != -1) return size;
+
+      size = 0;
+      if (!com.google.protobuf.GeneratedMessageV3.isStringEmpty(id_)) {
+        size += com.google.protobuf.GeneratedMessageV3.computeStringSize(1, id_);
+      }
+      if (odds_ != 0L) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeUInt64Size(2, odds_);
+      }
+      size += getUnknownFields().getSerializedSize();
+      memoizedSize = size;
+      return size;
+    }
+
+    @java.lang.Override
+    public boolean equals(final java.lang.Object obj) {
+      if (obj == this) {
+       return true;
+      }
+      if (!(obj instanceof com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds)) {
+        return super.equals(obj);
+      }
+      com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds other = (com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds) obj;
+
+      if (!getId()
+          .equals(other.getId())) return false;
+      if (getOdds()
+          != other.getOdds()) return false;
+      if (!getUnknownFields().equals(other.getUnknownFields())) return false;
+      return true;
+    }
+
+    @java.lang.Override
+    public int hashCode() {
+      if (memoizedHashCode != 0) {
+        return memoizedHashCode;
+      }
+      int hash = 41;
+      hash = (19 * hash) + getDescriptor().hashCode();
+      hash = (37 * hash) + ID_FIELD_NUMBER;
+      hash = (53 * hash) + getId().hashCode();
+      hash = (37 * hash) + ODDS_FIELD_NUMBER;
+      hash = (53 * hash) + com.google.protobuf.Internal.hashLong(
+          getOdds());
+      hash = (29 * hash) + getUnknownFields().hashCode();
+      memoizedHashCode = hash;
+      return hash;
+    }
+
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        java.nio.ByteBuffer data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        java.nio.ByteBuffer data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        com.google.protobuf.ByteString data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        com.google.protobuf.ByteString data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(byte[] data)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        byte[] data,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws com.google.protobuf.InvalidProtocolBufferException {
+      return PARSER.parseFrom(data, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseDelimitedFrom(java.io.InputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseDelimitedFrom(
+        java.io.InputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseDelimitedWithIOException(PARSER, input, extensionRegistry);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        com.google.protobuf.CodedInputStream input)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input);
+    }
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds parseFrom(
+        com.google.protobuf.CodedInputStream input,
+        com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+        throws java.io.IOException {
+      return com.google.protobuf.GeneratedMessageV3
+          .parseWithIOException(PARSER, input, extensionRegistry);
+    }
+
+    @java.lang.Override
+    public Builder newBuilderForType() { return newBuilder(); }
+    public static Builder newBuilder() {
+      return DEFAULT_INSTANCE.toBuilder();
+    }
+    public static Builder newBuilder(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds prototype) {
+      return DEFAULT_INSTANCE.toBuilder().mergeFrom(prototype);
+    }
+    @java.lang.Override
+    public Builder toBuilder() {
+      return this == DEFAULT_INSTANCE
+          ? new Builder() : new Builder().mergeFrom(this);
+    }
+
+    @java.lang.Override
+    protected Builder newBuilderForType(
+        com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+      Builder builder = new Builder(parent);
+      return builder;
+    }
+    /**
+     * <pre>
+     * TicketCashoutSelectionOdds holds the current odds of one selection used to calculate a cashout.
+     * </pre>
+     *
+     * Protobuf type {@code ots.TicketCashoutSelectionOdds}
+     */
+    public static final class Builder extends
+        com.google.protobuf.GeneratedMessageV3.Builder<Builder> implements
+        // @@protoc_insertion_point(builder_implements:ots.TicketCashoutSelectionOdds)
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder {
+      public static final com.google.protobuf.Descriptors.Descriptor
+          getDescriptor() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutSelectionOdds_descriptor;
+      }
+
+      @java.lang.Override
+      protected com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+          internalGetFieldAccessorTable() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutSelectionOdds_fieldAccessorTable
+            .ensureFieldAccessorsInitialized(
+                com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.class, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder.class);
+      }
+
+      // Construct using com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.newBuilder()
+      private Builder() {
+
+      }
+
+      private Builder(
+          com.google.protobuf.GeneratedMessageV3.BuilderParent parent) {
+        super(parent);
+
+      }
+      @java.lang.Override
+      public Builder clear() {
+        super.clear();
+        bitField0_ = 0;
+        id_ = "";
+        odds_ = 0L;
+        return this;
+      }
+
+      @java.lang.Override
+      public com.google.protobuf.Descriptors.Descriptor
+          getDescriptorForType() {
+        return com.oddin.ots.TicketCashoutOuterClass.internal_static_ots_TicketCashoutSelectionOdds_descriptor;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getDefaultInstanceForType() {
+        return com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.getDefaultInstance();
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds build() {
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds result = buildPartial();
+        if (!result.isInitialized()) {
+          throw newUninitializedMessageException(result);
+        }
+        return result;
+      }
+
+      @java.lang.Override
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds buildPartial() {
+        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds result = new com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds(this);
+        if (bitField0_ != 0) { buildPartial0(result); }
+        onBuilt();
+        return result;
+      }
+
+      private void buildPartial0(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds result) {
+        int from_bitField0_ = bitField0_;
+        if (((from_bitField0_ & 0x00000001) != 0)) {
+          result.id_ = id_;
+        }
+        if (((from_bitField0_ & 0x00000002) != 0)) {
+          result.odds_ = odds_;
+        }
+      }
+
+      @java.lang.Override
+      public Builder clone() {
+        return super.clone();
+      }
+      @java.lang.Override
+      public Builder setField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.setField(field, value);
+      }
+      @java.lang.Override
+      public Builder clearField(
+          com.google.protobuf.Descriptors.FieldDescriptor field) {
+        return super.clearField(field);
+      }
+      @java.lang.Override
+      public Builder clearOneof(
+          com.google.protobuf.Descriptors.OneofDescriptor oneof) {
+        return super.clearOneof(oneof);
+      }
+      @java.lang.Override
+      public Builder setRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          int index, java.lang.Object value) {
+        return super.setRepeatedField(field, index, value);
+      }
+      @java.lang.Override
+      public Builder addRepeatedField(
+          com.google.protobuf.Descriptors.FieldDescriptor field,
+          java.lang.Object value) {
+        return super.addRepeatedField(field, value);
+      }
+      @java.lang.Override
+      public Builder mergeFrom(com.google.protobuf.Message other) {
+        if (other instanceof com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds) {
+          return mergeFrom((com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds)other);
+        } else {
+          super.mergeFrom(other);
+          return this;
+        }
+      }
+
+      public Builder mergeFrom(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds other) {
+        if (other == com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.getDefaultInstance()) return this;
+        if (!other.getId().isEmpty()) {
+          id_ = other.id_;
+          bitField0_ |= 0x00000001;
+          onChanged();
+        }
+        if (other.getOdds() != 0L) {
+          setOdds(other.getOdds());
+        }
+        this.mergeUnknownFields(other.getUnknownFields());
+        onChanged();
+        return this;
+      }
+
+      @java.lang.Override
+      public final boolean isInitialized() {
+        return true;
+      }
+
+      @java.lang.Override
+      public Builder mergeFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws java.io.IOException {
+        if (extensionRegistry == null) {
+          throw new java.lang.NullPointerException();
+        }
+        try {
+          boolean done = false;
+          while (!done) {
+            int tag = input.readTag();
+            switch (tag) {
+              case 0:
+                done = true;
+                break;
+              case 10: {
+                id_ = input.readStringRequireUtf8();
+                bitField0_ |= 0x00000001;
+                break;
+              } // case 10
+              case 16: {
+                odds_ = input.readUInt64();
+                bitField0_ |= 0x00000002;
+                break;
+              } // case 16
+              default: {
+                if (!super.parseUnknownField(input, extensionRegistry, tag)) {
+                  done = true; // was an endgroup tag
+                }
+                break;
+              } // default:
+            } // switch (tag)
+          } // while (!done)
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.unwrapIOException();
+        } finally {
+          onChanged();
+        } // finally
+        return this;
+      }
+      private int bitField0_;
+
+      private java.lang.Object id_ = "";
+      /**
+       * <pre>
+       * Selection ID in the format of TicketSelection.id.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The id.
+       */
+      public java.lang.String getId() {
+        java.lang.Object ref = id_;
+        if (!(ref instanceof java.lang.String)) {
+          com.google.protobuf.ByteString bs =
+              (com.google.protobuf.ByteString) ref;
+          java.lang.String s = bs.toStringUtf8();
+          id_ = s;
+          return s;
+        } else {
+          return (java.lang.String) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID in the format of TicketSelection.id.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return The bytes for id.
+       */
+      public com.google.protobuf.ByteString
+          getIdBytes() {
+        java.lang.Object ref = id_;
+        if (ref instanceof String) {
+          com.google.protobuf.ByteString b = 
+              com.google.protobuf.ByteString.copyFromUtf8(
+                  (java.lang.String) ref);
+          id_ = b;
+          return b;
+        } else {
+          return (com.google.protobuf.ByteString) ref;
+        }
+      }
+      /**
+       * <pre>
+       * Selection ID in the format of TicketSelection.id.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setId(
+          java.lang.String value) {
+        if (value == null) { throw new NullPointerException(); }
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID in the format of TicketSelection.id.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearId() {
+        id_ = getDefaultInstance().getId();
+        bitField0_ = (bitField0_ & ~0x00000001);
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Selection ID in the format of TicketSelection.id.
+       * </pre>
+       *
+       * <code>string id = 1;</code>
+       * @param value The bytes for id to set.
+       * @return This builder for chaining.
+       */
+      public Builder setIdBytes(
+          com.google.protobuf.ByteString value) {
+        if (value == null) { throw new NullPointerException(); }
+        checkByteStringIsUtf8(value);
+        id_ = value;
+        bitField0_ |= 0x00000001;
+        onChanged();
+        return this;
+      }
+
+      private long odds_ ;
+      /**
+       * <pre>
+       * Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @return The odds.
+       */
+      @java.lang.Override
+      public long getOdds() {
+        return odds_;
+      }
+      /**
+       * <pre>
+       * Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @param value The odds to set.
+       * @return This builder for chaining.
+       */
+      public Builder setOdds(long value) {
+        
+        odds_ = value;
+        bitField0_ |= 0x00000002;
+        onChanged();
+        return this;
+      }
+      /**
+       * <pre>
+       * Odds multiplied by 10000 (or by stake_multiplier of this request) and rounded to uint value.
+       * </pre>
+       *
+       * <code>uint64 odds = 2;</code>
+       * @return This builder for chaining.
+       */
+      public Builder clearOdds() {
+        bitField0_ = (bitField0_ & ~0x00000002);
+        odds_ = 0L;
+        onChanged();
+        return this;
+      }
+      @java.lang.Override
+      public final Builder setUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.setUnknownFields(unknownFields);
+      }
+
+      @java.lang.Override
+      public final Builder mergeUnknownFields(
+          final com.google.protobuf.UnknownFieldSet unknownFields) {
+        return super.mergeUnknownFields(unknownFields);
+      }
+
+
+      // @@protoc_insertion_point(builder_scope:ots.TicketCashoutSelectionOdds)
+    }
+
+    // @@protoc_insertion_point(class_scope:ots.TicketCashoutSelectionOdds)
+    private static final com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds DEFAULT_INSTANCE;
+    static {
+      DEFAULT_INSTANCE = new com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds();
+    }
+
+    public static com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getDefaultInstance() {
+      return DEFAULT_INSTANCE;
+    }
+
+    private static final com.google.protobuf.Parser<TicketCashoutSelectionOdds>
+        PARSER = new com.google.protobuf.AbstractParser<TicketCashoutSelectionOdds>() {
+      @java.lang.Override
+      public TicketCashoutSelectionOdds parsePartialFrom(
+          com.google.protobuf.CodedInputStream input,
+          com.google.protobuf.ExtensionRegistryLite extensionRegistry)
+          throws com.google.protobuf.InvalidProtocolBufferException {
+        Builder builder = newBuilder();
+        try {
+          builder.mergeFrom(input, extensionRegistry);
+        } catch (com.google.protobuf.InvalidProtocolBufferException e) {
+          throw e.setUnfinishedMessage(builder.buildPartial());
+        } catch (com.google.protobuf.UninitializedMessageException e) {
+          throw e.asInvalidProtocolBufferException().setUnfinishedMessage(builder.buildPartial());
+        } catch (java.io.IOException e) {
+          throw new com.google.protobuf.InvalidProtocolBufferException(e)
+              .setUnfinishedMessage(builder.buildPartial());
+        }
+        return builder.buildPartial();
+      }
+    };
+
+    public static com.google.protobuf.Parser<TicketCashoutSelectionOdds> parser() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.google.protobuf.Parser<TicketCashoutSelectionOdds> getParserForType() {
+      return PARSER;
+    }
+
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getDefaultInstanceForType() {
+      return DEFAULT_INSTANCE;
+    }
+
+  }
+
   public interface TicketCashoutOrBuilder extends
       // @@protoc_insertion_point(interface_extends:ots.TicketCashout)
       com.google.protobuf.MessageOrBuilder {
@@ -3133,6 +5123,95 @@ public final class TicketCashoutOuterClass {
      * <code>.google.protobuf.UInt64Value stake_multiplier = 6;</code>
      */
     com.google.protobuf.UInt64ValueOrBuilder getStakeMultiplierOrBuilder();
+
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> 
+        getCurrentOddsList();
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getCurrentOdds(int index);
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    int getCurrentOddsCount();
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder> 
+        getCurrentOddsOrBuilderList();
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder getCurrentOddsOrBuilder(
+        int index);
   }
   /**
    * <pre>
@@ -3153,6 +5232,7 @@ public final class TicketCashoutOuterClass {
     private TicketCashout() {
       id_ = "";
       betCashout_ = java.util.Collections.emptyList();
+      currentOdds_ = java.util.Collections.emptyList();
     }
 
     @java.lang.Override
@@ -3420,6 +5500,112 @@ public final class TicketCashoutOuterClass {
       return stakeMultiplier_ == null ? com.google.protobuf.UInt64Value.getDefaultInstance() : stakeMultiplier_;
     }
 
+    public static final int CURRENT_ODDS_FIELD_NUMBER = 7;
+    @SuppressWarnings("serial")
+    private java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> currentOdds_;
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    @java.lang.Override
+    public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> getCurrentOddsList() {
+      return currentOdds_;
+    }
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    @java.lang.Override
+    public java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder> 
+        getCurrentOddsOrBuilderList() {
+      return currentOdds_;
+    }
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    @java.lang.Override
+    public int getCurrentOddsCount() {
+      return currentOdds_.size();
+    }
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getCurrentOdds(int index) {
+      return currentOdds_.get(index);
+    }
+    /**
+     * <pre>
+     * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+     * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+     * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+     * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+     * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+     * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+     * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+     * with CODE_INVALID_ARGUMENT.
+     * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+     * A rejected cashout changes nothing and can be sent again with new odds.
+     * </pre>
+     *
+     * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+     */
+    @java.lang.Override
+    public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder getCurrentOddsOrBuilder(
+        int index) {
+      return currentOdds_.get(index);
+    }
+
     private byte memoizedIsInitialized = -1;
     @java.lang.Override
     public final boolean isInitialized() {
@@ -3452,6 +5638,9 @@ public final class TicketCashoutOuterClass {
       if (stakeMultiplier_ != null) {
         output.writeMessage(6, getStakeMultiplier());
       }
+      for (int i = 0; i < currentOdds_.size(); i++) {
+        output.writeMessage(7, currentOdds_.get(i));
+      }
       getUnknownFields().writeTo(output);
     }
 
@@ -3483,6 +5672,10 @@ public final class TicketCashoutOuterClass {
       if (stakeMultiplier_ != null) {
         size += com.google.protobuf.CodedOutputStream
           .computeMessageSize(6, getStakeMultiplier());
+      }
+      for (int i = 0; i < currentOdds_.size(); i++) {
+        size += com.google.protobuf.CodedOutputStream
+          .computeMessageSize(7, currentOdds_.get(i));
       }
       size += getUnknownFields().getSerializedSize();
       memoizedSize = size;
@@ -3523,6 +5716,8 @@ public final class TicketCashoutOuterClass {
         if (!getStakeMultiplier()
             .equals(other.getStakeMultiplier())) return false;
       }
+      if (!getCurrentOddsList()
+          .equals(other.getCurrentOddsList())) return false;
       if (!getUnknownFields().equals(other.getUnknownFields())) return false;
       return true;
     }
@@ -3555,6 +5750,10 @@ public final class TicketCashoutOuterClass {
       if (hasStakeMultiplier()) {
         hash = (37 * hash) + STAKE_MULTIPLIER_FIELD_NUMBER;
         hash = (53 * hash) + getStakeMultiplier().hashCode();
+      }
+      if (getCurrentOddsCount() > 0) {
+        hash = (37 * hash) + CURRENT_ODDS_FIELD_NUMBER;
+        hash = (53 * hash) + getCurrentOddsList().hashCode();
       }
       hash = (29 * hash) + getUnknownFields().hashCode();
       memoizedHashCode = hash;
@@ -3717,6 +5916,13 @@ public final class TicketCashoutOuterClass {
           stakeMultiplierBuilder_.dispose();
           stakeMultiplierBuilder_ = null;
         }
+        if (currentOddsBuilder_ == null) {
+          currentOdds_ = java.util.Collections.emptyList();
+        } else {
+          currentOdds_ = null;
+          currentOddsBuilder_.clear();
+        }
+        bitField0_ = (bitField0_ & ~0x00000040);
         return this;
       }
 
@@ -3758,6 +5964,15 @@ public final class TicketCashoutOuterClass {
           result.betCashout_ = betCashout_;
         } else {
           result.betCashout_ = betCashoutBuilder_.build();
+        }
+        if (currentOddsBuilder_ == null) {
+          if (((bitField0_ & 0x00000040) != 0)) {
+            currentOdds_ = java.util.Collections.unmodifiableList(currentOdds_);
+            bitField0_ = (bitField0_ & ~0x00000040);
+          }
+          result.currentOdds_ = currentOdds_;
+        } else {
+          result.currentOdds_ = currentOddsBuilder_.build();
         }
       }
 
@@ -3875,6 +6090,32 @@ public final class TicketCashoutOuterClass {
         if (other.hasStakeMultiplier()) {
           mergeStakeMultiplier(other.getStakeMultiplier());
         }
+        if (currentOddsBuilder_ == null) {
+          if (!other.currentOdds_.isEmpty()) {
+            if (currentOdds_.isEmpty()) {
+              currentOdds_ = other.currentOdds_;
+              bitField0_ = (bitField0_ & ~0x00000040);
+            } else {
+              ensureCurrentOddsIsMutable();
+              currentOdds_.addAll(other.currentOdds_);
+            }
+            onChanged();
+          }
+        } else {
+          if (!other.currentOdds_.isEmpty()) {
+            if (currentOddsBuilder_.isEmpty()) {
+              currentOddsBuilder_.dispose();
+              currentOddsBuilder_ = null;
+              currentOdds_ = other.currentOdds_;
+              bitField0_ = (bitField0_ & ~0x00000040);
+              currentOddsBuilder_ = 
+                com.google.protobuf.GeneratedMessageV3.alwaysUseFieldBuilders ?
+                   getCurrentOddsFieldBuilder() : null;
+            } else {
+              currentOddsBuilder_.addAllMessages(other.currentOdds_);
+            }
+          }
+        }
         this.mergeUnknownFields(other.getUnknownFields());
         onChanged();
         return this;
@@ -3947,6 +6188,19 @@ public final class TicketCashoutOuterClass {
                 bitField0_ |= 0x00000020;
                 break;
               } // case 50
+              case 58: {
+                com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds m =
+                    input.readMessage(
+                        com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.parser(),
+                        extensionRegistry);
+                if (currentOddsBuilder_ == null) {
+                  ensureCurrentOddsIsMutable();
+                  currentOdds_.add(m);
+                } else {
+                  currentOddsBuilder_.addMessage(m);
+                }
+                break;
+              } // case 58
               default: {
                 if (!super.parseUnknownField(input, extensionRegistry, tag)) {
                   done = true; // was an endgroup tag
@@ -4915,6 +7169,480 @@ public final class TicketCashoutOuterClass {
         }
         return stakeMultiplierBuilder_;
       }
+
+      private java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> currentOdds_ =
+        java.util.Collections.emptyList();
+      private void ensureCurrentOddsIsMutable() {
+        if (!((bitField0_ & 0x00000040) != 0)) {
+          currentOdds_ = new java.util.ArrayList<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds>(currentOdds_);
+          bitField0_ |= 0x00000040;
+         }
+      }
+
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder> currentOddsBuilder_;
+
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> getCurrentOddsList() {
+        if (currentOddsBuilder_ == null) {
+          return java.util.Collections.unmodifiableList(currentOdds_);
+        } else {
+          return currentOddsBuilder_.getMessageList();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public int getCurrentOddsCount() {
+        if (currentOddsBuilder_ == null) {
+          return currentOdds_.size();
+        } else {
+          return currentOddsBuilder_.getCount();
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds getCurrentOdds(int index) {
+        if (currentOddsBuilder_ == null) {
+          return currentOdds_.get(index);
+        } else {
+          return currentOddsBuilder_.getMessage(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder setCurrentOdds(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds value) {
+        if (currentOddsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCurrentOddsIsMutable();
+          currentOdds_.set(index, value);
+          onChanged();
+        } else {
+          currentOddsBuilder_.setMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder setCurrentOdds(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder builderForValue) {
+        if (currentOddsBuilder_ == null) {
+          ensureCurrentOddsIsMutable();
+          currentOdds_.set(index, builderForValue.build());
+          onChanged();
+        } else {
+          currentOddsBuilder_.setMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder addCurrentOdds(com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds value) {
+        if (currentOddsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCurrentOddsIsMutable();
+          currentOdds_.add(value);
+          onChanged();
+        } else {
+          currentOddsBuilder_.addMessage(value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder addCurrentOdds(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds value) {
+        if (currentOddsBuilder_ == null) {
+          if (value == null) {
+            throw new NullPointerException();
+          }
+          ensureCurrentOddsIsMutable();
+          currentOdds_.add(index, value);
+          onChanged();
+        } else {
+          currentOddsBuilder_.addMessage(index, value);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder addCurrentOdds(
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder builderForValue) {
+        if (currentOddsBuilder_ == null) {
+          ensureCurrentOddsIsMutable();
+          currentOdds_.add(builderForValue.build());
+          onChanged();
+        } else {
+          currentOddsBuilder_.addMessage(builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder addCurrentOdds(
+          int index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder builderForValue) {
+        if (currentOddsBuilder_ == null) {
+          ensureCurrentOddsIsMutable();
+          currentOdds_.add(index, builderForValue.build());
+          onChanged();
+        } else {
+          currentOddsBuilder_.addMessage(index, builderForValue.build());
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder addAllCurrentOdds(
+          java.lang.Iterable<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds> values) {
+        if (currentOddsBuilder_ == null) {
+          ensureCurrentOddsIsMutable();
+          com.google.protobuf.AbstractMessageLite.Builder.addAll(
+              values, currentOdds_);
+          onChanged();
+        } else {
+          currentOddsBuilder_.addAllMessages(values);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder clearCurrentOdds() {
+        if (currentOddsBuilder_ == null) {
+          currentOdds_ = java.util.Collections.emptyList();
+          bitField0_ = (bitField0_ & ~0x00000040);
+          onChanged();
+        } else {
+          currentOddsBuilder_.clear();
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public Builder removeCurrentOdds(int index) {
+        if (currentOddsBuilder_ == null) {
+          ensureCurrentOddsIsMutable();
+          currentOdds_.remove(index);
+          onChanged();
+        } else {
+          currentOddsBuilder_.remove(index);
+        }
+        return this;
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder getCurrentOddsBuilder(
+          int index) {
+        return getCurrentOddsFieldBuilder().getBuilder(index);
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder getCurrentOddsOrBuilder(
+          int index) {
+        if (currentOddsBuilder_ == null) {
+          return currentOdds_.get(index);  } else {
+          return currentOddsBuilder_.getMessageOrBuilder(index);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public java.util.List<? extends com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder> 
+           getCurrentOddsOrBuilderList() {
+        if (currentOddsBuilder_ != null) {
+          return currentOddsBuilder_.getMessageOrBuilderList();
+        } else {
+          return java.util.Collections.unmodifiableList(currentOdds_);
+        }
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder addCurrentOddsBuilder() {
+        return getCurrentOddsFieldBuilder().addBuilder(
+            com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder addCurrentOddsBuilder(
+          int index) {
+        return getCurrentOddsFieldBuilder().addBuilder(
+            index, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.getDefaultInstance());
+      }
+      /**
+       * <pre>
+       * Optional. The odds the client calculated this cashout from: the current odds, not the odds the ticket was placed at.
+       * When the list is present, OTS compares it with its current feed for the client and rejects the cashout if the odds
+       * of a selection differ, up or down (CODE_ODDS_CHANGED), or a selection is not active (CODE_SELECTION_NOT_ACTIVE).
+       * An empty list is the same as no list: no check is made and the cashout is accepted or rejected as without this field.
+       * Every regular Oddin selection of the ticket that is not settled yet has to be listed.
+       * Odds sent for a settled selection, a bet builder (OBB) selection or the client's own (foreign) selection are ignored.
+       * A missing selection, a selection that is not on the ticket and a selection listed twice are rejected
+       * with CODE_INVALID_ARGUMENT.
+       * When the odds feed is unavailable, a cashout with current_odds is rejected with CODE_INTERNAL.
+       * A rejected cashout changes nothing and can be sent again with new odds.
+       * </pre>
+       *
+       * <code>repeated .ots.TicketCashoutSelectionOdds current_odds = 7;</code>
+       */
+      public java.util.List<com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder> 
+           getCurrentOddsBuilderList() {
+        return getCurrentOddsFieldBuilder().getBuilderList();
+      }
+      private com.google.protobuf.RepeatedFieldBuilderV3<
+          com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder> 
+          getCurrentOddsFieldBuilder() {
+        if (currentOddsBuilder_ == null) {
+          currentOddsBuilder_ = new com.google.protobuf.RepeatedFieldBuilderV3<
+              com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOdds.Builder, com.oddin.ots.TicketCashoutOuterClass.TicketCashoutSelectionOddsOrBuilder>(
+                  currentOdds_,
+                  ((bitField0_ & 0x00000040) != 0),
+                  getParentForChildren(),
+                  isClean());
+          currentOdds_ = null;
+        }
+        return currentOddsBuilder_;
+      }
       @java.lang.Override
       public final Builder setUnknownFields(
           final com.google.protobuf.UnknownFieldSet unknownFields) {
@@ -4985,6 +7713,11 @@ public final class TicketCashoutOuterClass {
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_ots_TicketCashoutRejectReason_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ots_TicketCashoutRejectedSelection_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_ots_TicketCashoutRejectedSelection_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ots_TicketCashoutState_descriptor;
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
@@ -4994,6 +7727,11 @@ public final class TicketCashoutOuterClass {
   private static final 
     com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
       internal_static_ots_BetCashout_fieldAccessorTable;
+  private static final com.google.protobuf.Descriptors.Descriptor
+    internal_static_ots_TicketCashoutSelectionOdds_descriptor;
+  private static final 
+    com.google.protobuf.GeneratedMessageV3.FieldAccessorTable
+      internal_static_ots_TicketCashoutSelectionOdds_fieldAccessorTable;
   private static final com.google.protobuf.Descriptors.Descriptor
     internal_static_ots_TicketCashout_descriptor;
   private static final 
@@ -5010,29 +7748,36 @@ public final class TicketCashoutOuterClass {
     java.lang.String[] descriptorData = {
       "\n\030ots/ticket_cashout.proto\022\003ots\032\036google/" +
       "protobuf/wrappers.proto\032\037google/protobuf" +
-      "/timestamp.proto\032\024ots/enum/enums.proto\"\373" +
-      "\001\n\031TicketCashoutRejectReason\0221\n\004code\030\001 \001" +
+      "/timestamp.proto\032\024ots/enum/enums.proto\"\352" +
+      "\002\n\031TicketCashoutRejectReason\0221\n\004code\030\001 \001" +
       "(\0162#.ots.TicketCashoutRejectReason.Code\022" +
-      "\017\n\007message\030\002 \001(\t\"\231\001\n\004Code\022\024\n\020CODE_UNSPEC" +
-      "IFIED\020\000\022\021\n\rCODE_INTERNAL\020\001\022\031\n\025CODE_INVAL" +
-      "ID_ARGUMENT\020\002\022\022\n\016CODE_NOT_FOUND\020\003\022\033\n\027COD" +
-      "E_WRONG_TICKET_STAKE\020\004\022\034\n\030CODE_MAX_PAYOU" +
-      "T_BREACHED\020\005\"\244\001\n\022TicketCashoutState\022\n\n\002i" +
-      "d\030\001 \001(\t\022\027\n\013sequence_id\030\004 \001(\rB\002\030\001\0222\n\rtick" +
-      "et_status\030\002 \001(\0162\033.ots.enums.AcceptanceSt" +
-      "atus\0225\n\rreject_reason\030\003 \001(\0132\036.ots.Ticket" +
-      "CashoutRejectReason\"f\n\nBetCashout\022\n\n\002id\030" +
-      "\001 \001(\t\022\025\n\rcashout_stake\030\002 \001(\004\0225\n\017cashout_" +
-      "percent\030\003 \001(\0132\034.google.protobuf.UInt64Va" +
-      "lue\"\224\002\n\rTicketCashout\022\n\n\002id\030\001 \001(\t\022-\n\ttim" +
-      "estamp\030\002 \001(\0132\032.google.protobuf.Timestamp" +
-      "\0223\n\rcashout_stake\030\003 \001(\0132\034.google.protobu" +
-      "f.UInt64Value\0225\n\017cashout_percent\030\004 \001(\0132\034" +
-      ".google.protobuf.UInt64Value\022$\n\013bet_cash" +
-      "out\030\005 \003(\0132\017.ots.BetCashout\0226\n\020stake_mult" +
-      "iplier\030\006 \001(\0132\034.google.protobuf.UInt64Val" +
-      "ueB\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006proto" +
-      "3"
+      "\017\n\007message\030\002 \001(\t\0227\n\nselections\030\003 \003(\0132#.o" +
+      "ts.TicketCashoutRejectedSelection\"\317\001\n\004Co" +
+      "de\022\024\n\020CODE_UNSPECIFIED\020\000\022\021\n\rCODE_INTERNA" +
+      "L\020\001\022\031\n\025CODE_INVALID_ARGUMENT\020\002\022\022\n\016CODE_N" +
+      "OT_FOUND\020\003\022\033\n\027CODE_WRONG_TICKET_STAKE\020\004\022" +
+      "\034\n\030CODE_MAX_PAYOUT_BREACHED\020\005\022\025\n\021CODE_OD" +
+      "DS_CHANGED\020\006\022\035\n\031CODE_SELECTION_NOT_ACTIV" +
+      "E\020\007\"_\n\036TicketCashoutRejectedSelection\022\n\n" +
+      "\002id\030\001 \001(\t\0221\n\004code\030\002 \001(\0162#.ots.TicketCash" +
+      "outRejectReason.Code\"\244\001\n\022TicketCashoutSt" +
+      "ate\022\n\n\002id\030\001 \001(\t\022\027\n\013sequence_id\030\004 \001(\rB\002\030\001" +
+      "\0222\n\rticket_status\030\002 \001(\0162\033.ots.enums.Acce" +
+      "ptanceStatus\0225\n\rreject_reason\030\003 \001(\0132\036.ot" +
+      "s.TicketCashoutRejectReason\"f\n\nBetCashou" +
+      "t\022\n\n\002id\030\001 \001(\t\022\025\n\rcashout_stake\030\002 \001(\004\0225\n\017" +
+      "cashout_percent\030\003 \001(\0132\034.google.protobuf." +
+      "UInt64Value\"6\n\032TicketCashoutSelectionOdd" +
+      "s\022\n\n\002id\030\001 \001(\t\022\014\n\004odds\030\002 \001(\004\"\313\002\n\rTicketCa" +
+      "shout\022\n\n\002id\030\001 \001(\t\022-\n\ttimestamp\030\002 \001(\0132\032.g" +
+      "oogle.protobuf.Timestamp\0223\n\rcashout_stak" +
+      "e\030\003 \001(\0132\034.google.protobuf.UInt64Value\0225\n" +
+      "\017cashout_percent\030\004 \001(\0132\034.google.protobuf" +
+      ".UInt64Value\022$\n\013bet_cashout\030\005 \003(\0132\017.ots." +
+      "BetCashout\0226\n\020stake_multiplier\030\006 \001(\0132\034.g" +
+      "oogle.protobuf.UInt64Value\0225\n\014current_od" +
+      "ds\030\007 \003(\0132\037.ots.TicketCashoutSelectionOdd" +
+      "sB\035\n\rcom.oddin.otsZ\014oddin.gg/otsb\006proto3"
     };
     descriptor = com.google.protobuf.Descriptors.FileDescriptor
       .internalBuildGeneratedFileFrom(descriptorData,
@@ -5046,25 +7791,37 @@ public final class TicketCashoutOuterClass {
     internal_static_ots_TicketCashoutRejectReason_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketCashoutRejectReason_descriptor,
-        new java.lang.String[] { "Code", "Message", });
-    internal_static_ots_TicketCashoutState_descriptor =
+        new java.lang.String[] { "Code", "Message", "Selections", });
+    internal_static_ots_TicketCashoutRejectedSelection_descriptor =
       getDescriptor().getMessageTypes().get(1);
+    internal_static_ots_TicketCashoutRejectedSelection_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_ots_TicketCashoutRejectedSelection_descriptor,
+        new java.lang.String[] { "Id", "Code", });
+    internal_static_ots_TicketCashoutState_descriptor =
+      getDescriptor().getMessageTypes().get(2);
     internal_static_ots_TicketCashoutState_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketCashoutState_descriptor,
         new java.lang.String[] { "Id", "SequenceId", "TicketStatus", "RejectReason", });
     internal_static_ots_BetCashout_descriptor =
-      getDescriptor().getMessageTypes().get(2);
+      getDescriptor().getMessageTypes().get(3);
     internal_static_ots_BetCashout_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_BetCashout_descriptor,
         new java.lang.String[] { "Id", "CashoutStake", "CashoutPercent", });
+    internal_static_ots_TicketCashoutSelectionOdds_descriptor =
+      getDescriptor().getMessageTypes().get(4);
+    internal_static_ots_TicketCashoutSelectionOdds_fieldAccessorTable = new
+      com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
+        internal_static_ots_TicketCashoutSelectionOdds_descriptor,
+        new java.lang.String[] { "Id", "Odds", });
     internal_static_ots_TicketCashout_descriptor =
-      getDescriptor().getMessageTypes().get(3);
+      getDescriptor().getMessageTypes().get(5);
     internal_static_ots_TicketCashout_fieldAccessorTable = new
       com.google.protobuf.GeneratedMessageV3.FieldAccessorTable(
         internal_static_ots_TicketCashout_descriptor,
-        new java.lang.String[] { "Id", "Timestamp", "CashoutStake", "CashoutPercent", "BetCashout", "StakeMultiplier", });
+        new java.lang.String[] { "Id", "Timestamp", "CashoutStake", "CashoutPercent", "BetCashout", "StakeMultiplier", "CurrentOdds", });
     com.google.protobuf.WrappersProto.getDescriptor();
     com.google.protobuf.TimestampProto.getDescriptor();
     com.oddin.ots.Enums.getDescriptor();
