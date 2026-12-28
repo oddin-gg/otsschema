@@ -6,6 +6,7 @@ import warnings
 from ots_schema.ots import bettor_pb2 as ots_dot_bettor__pb2
 from ots_schema.ots import player_risk_score_pb2 as ots_dot_player__risk__score__pb2
 from ots_schema.ots import resolve_foreign_events_in_ticket_pb2 as ots_dot_resolve__foreign__events__in__ticket__pb2
+from ots_schema.ots import settle_foreign_selections_in_ticket_pb2 as ots_dot_settle__foreign__selections__in__ticket__pb2
 from ots_schema.ots import ticket_ack_pb2 as ots_dot_ticket__ack__pb2
 from ots_schema.ots import ticket_cancel_pb2 as ots_dot_ticket__cancel__pb2
 from ots_schema.ots import ticket_edit_pb2 as ots_dot_ticket__edit__pb2
@@ -51,6 +52,11 @@ class otsStub(object):
                 '/ots.ots/ResolveForeignMatchesInTicket',
                 request_serializer=ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketRequest.SerializeToString,
                 response_deserializer=ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketResponse.FromString,
+                _registered_method=True)
+        self.SettleForeignSelectionsInTicket = channel.unary_unary(
+                '/ots.ots/SettleForeignSelectionsInTicket',
+                request_serializer=ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketRequest.SerializeToString,
+                response_deserializer=ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketResponse.FromString,
                 _registered_method=True)
         self.CancelTicket = channel.unary_unary(
                 '/ots.ots/CancelTicket',
@@ -110,6 +116,19 @@ class otsServicer(object):
 
     def ResolveForeignMatchesInTicket(self, request, context):
         """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def SettleForeignSelectionsInTicket(self, request, context):
+        """Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+        It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+        timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+        Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+        of the client's selections are voided.
+        It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+        the ticket has any client result.
+        """
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
@@ -181,6 +200,11 @@ def add_otsServicer_to_server(servicer, server):
                     servicer.ResolveForeignMatchesInTicket,
                     request_deserializer=ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketRequest.FromString,
                     response_serializer=ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketResponse.SerializeToString,
+            ),
+            'SettleForeignSelectionsInTicket': grpc.unary_unary_rpc_method_handler(
+                    servicer.SettleForeignSelectionsInTicket,
+                    request_deserializer=ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketRequest.FromString,
+                    response_serializer=ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketResponse.SerializeToString,
             ),
             'CancelTicket': grpc.unary_unary_rpc_method_handler(
                     servicer.CancelTicket,
@@ -282,6 +306,33 @@ class ots(object):
             '/ots.ots/ResolveForeignMatchesInTicket',
             ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketRequest.SerializeToString,
             ots_dot_resolve__foreign__events__in__ticket__pb2.ResolveForeignEventsInTicketResponse.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SettleForeignSelectionsInTicket(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/ots.ots/SettleForeignSelectionsInTicket',
+            ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketRequest.SerializeToString,
+            ots_dot_settle__foreign__selections__in__ticket__pb2.SettleForeignSelectionsInTicketResponse.FromString,
             options,
             channel_credentials,
             insecure,

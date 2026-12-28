@@ -11,6 +11,7 @@ import "ots/ticket_cancel.proto";
 import "ots/ticket_edit.proto";
 import "ots/player_risk_score.proto";
 import "ots/resolve_foreign_events_in_ticket.proto";
+import "ots/settle_foreign_selections_in_ticket.proto";
 import "ots/ticket_ack.proto";
 import "ots/ticket_max_stake.proto";
 import "ots/ticket_result.proto";
@@ -19,6 +20,14 @@ import "ots/ticket_result.proto";
 service ots {
   rpc Ticket (stream TicketRequest) returns (stream TicketResponse);
   rpc ResolveForeignMatchesInTicket (ResolveForeignEventsInTicketRequest) returns (ResolveForeignEventsInTicketResponse);
+  // Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+  // It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+  // timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+  // Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+  // of the client's selections are voided.
+  // It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+  // the ticket has any client result.
+  rpc SettleForeignSelectionsInTicket (SettleForeignSelectionsInTicketRequest) returns (SettleForeignSelectionsInTicketResponse);
   rpc CancelTicket (TicketCancelRequest) returns (TicketCancelResponse);
   // Not available yet: deprecated until ticket edit is enabled in a future release.
   rpc PrematchTicketEdit (TicketEdit) returns (TicketEditState){

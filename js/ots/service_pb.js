@@ -33,6 +33,8 @@ var ots_player_risk_score_pb = require('../ots/player_risk_score_pb.js');
 goog.object.extend(proto, ots_player_risk_score_pb);
 var ots_resolve_foreign_events_in_ticket_pb = require('../ots/resolve_foreign_events_in_ticket_pb.js');
 goog.object.extend(proto, ots_resolve_foreign_events_in_ticket_pb);
+var ots_settle_foreign_selections_in_ticket_pb = require('../ots/settle_foreign_selections_in_ticket_pb.js');
+goog.object.extend(proto, ots_settle_foreign_selections_in_ticket_pb);
 var ots_ticket_ack_pb = require('../ots/ticket_ack_pb.js');
 goog.object.extend(proto, ots_ticket_ack_pb);
 var ots_ticket_max_stake_pb = require('../ots/ticket_max_stake_pb.js');

@@ -1,0 +1,54 @@
+syntax = "proto3";
+
+package ots;
+
+option go_package = "oddin.gg/ots";
+option java_package = "com.oddin.ots";
+
+import "google/protobuf/timestamp.proto";
+import "google/protobuf/wrappers.proto";
+import "ots/enum/enums.proto";
+import "ots/commons.proto";
+
+message SettleForeignSelectionsInTicketRequest {
+  // Unique ticket id from the operator’s system.
+  string id = 1;
+
+  // Combined final odds of the client's own (foreign) selections, multiplied by 10 000 and rounded to uint value, the
+  // same way the odds of the foreign selections were sent in the ticket. Oddin selections are not included.
+  // Mandatory: a request without this field is refused, a missing value is never read as 0.
+  //
+  // Meaning of the value:
+  // * 0 - the client's part of the ticket lost.
+  // * The original combined odds of the foreign selections - all of them won.
+  // * Any other value above 0 - the client's part won with changed odds. The value may be below 1.00 (10000).
+  //
+  // How to calculate it: multiply the final odds of all the foreign selections, where the final odds of a selection are:
+  // * won - its original odds
+  // * lost - 0
+  // * voided - 1.00
+  // * half-won - (odds + 1) / 2
+  // * half-lost - 0.50
+  // * dead heat - the reduced odds
+  // Example: one selection with odds 2.00 won and one with odds 3.00 was voided: 2.00 * 1.00 = 2.00, sent as 20000.
+  //
+  // A value above the original combined odds is refused. A difference caused only by rounding to two decimals
+  // (up to 0.01, i.e. 100 in this field) is accepted.
+  google.protobuf.UInt64Value final_odds = 2;
+
+  // Time of the settlement on the client's side. Mandatory.
+  google.protobuf.Timestamp timestamp = 3;
+}
+
+message SettleForeignSelectionsInTicketResponse {
+  // Acceptance status - REJECTED or ACCEPTED
+  enums.AcceptanceStatus status = 1;
+
+  // Information about rejection/acception reason.
+  Reason reason = 2;
+
+  // Sequence id represents ticket state version.
+  // Deprecated: not populated properly yet, currently it serves as preparation for future features.
+  // The deprecation will be removed in the future.
+  uint32 sequence_id = 3 [deprecated = true];
+}

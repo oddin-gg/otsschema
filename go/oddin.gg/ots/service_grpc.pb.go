@@ -19,6 +19,14 @@ const _ = grpc.SupportPackageIsVersion7
 type OtsClient interface {
 	Ticket(ctx context.Context, opts ...grpc.CallOption) (Ots_TicketClient, error)
 	ResolveForeignMatchesInTicket(ctx context.Context, in *ResolveForeignEventsInTicketRequest, opts ...grpc.CallOption) (*ResolveForeignEventsInTicketResponse, error)
+	// Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+	// It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+	// timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+	// Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+	// of the client's selections are voided.
+	// It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+	// the ticket has any client result.
+	SettleForeignSelectionsInTicket(ctx context.Context, in *SettleForeignSelectionsInTicketRequest, opts ...grpc.CallOption) (*SettleForeignSelectionsInTicketResponse, error)
 	CancelTicket(ctx context.Context, in *TicketCancelRequest, opts ...grpc.CallOption) (*TicketCancelResponse, error)
 	// Deprecated: Do not use.
 	// Not available yet: deprecated until ticket edit is enabled in a future release.
@@ -75,6 +83,15 @@ func (x *otsTicketClient) Recv() (*TicketResponse, error) {
 func (c *otsClient) ResolveForeignMatchesInTicket(ctx context.Context, in *ResolveForeignEventsInTicketRequest, opts ...grpc.CallOption) (*ResolveForeignEventsInTicketResponse, error) {
 	out := new(ResolveForeignEventsInTicketResponse)
 	err := c.cc.Invoke(ctx, "/ots.ots/ResolveForeignMatchesInTicket", in, out, opts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *otsClient) SettleForeignSelectionsInTicket(ctx context.Context, in *SettleForeignSelectionsInTicketRequest, opts ...grpc.CallOption) (*SettleForeignSelectionsInTicketResponse, error) {
+	out := new(SettleForeignSelectionsInTicketResponse)
+	err := c.cc.Invoke(ctx, "/ots.ots/SettleForeignSelectionsInTicket", in, out, opts...)
 	if err != nil {
 		return nil, err
 	}
@@ -215,6 +232,14 @@ func (c *otsClient) AvailableBettorLabels(ctx context.Context, in *AvailableBett
 type OtsServer interface {
 	Ticket(Ots_TicketServer) error
 	ResolveForeignMatchesInTicket(context.Context, *ResolveForeignEventsInTicketRequest) (*ResolveForeignEventsInTicketResponse, error)
+	// Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+	// It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+	// timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+	// Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+	// of the client's selections are voided.
+	// It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+	// the ticket has any client result.
+	SettleForeignSelectionsInTicket(context.Context, *SettleForeignSelectionsInTicketRequest) (*SettleForeignSelectionsInTicketResponse, error)
 	CancelTicket(context.Context, *TicketCancelRequest) (*TicketCancelResponse, error)
 	// Deprecated: Do not use.
 	// Not available yet: deprecated until ticket edit is enabled in a future release.
@@ -239,6 +264,9 @@ func (UnimplementedOtsServer) Ticket(Ots_TicketServer) error {
 }
 func (UnimplementedOtsServer) ResolveForeignMatchesInTicket(context.Context, *ResolveForeignEventsInTicketRequest) (*ResolveForeignEventsInTicketResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method ResolveForeignMatchesInTicket not implemented")
+}
+func (UnimplementedOtsServer) SettleForeignSelectionsInTicket(context.Context, *SettleForeignSelectionsInTicketRequest) (*SettleForeignSelectionsInTicketResponse, error) {
+	return nil, status.Errorf(codes.Unimplemented, "method SettleForeignSelectionsInTicket not implemented")
 }
 func (UnimplementedOtsServer) CancelTicket(context.Context, *TicketCancelRequest) (*TicketCancelResponse, error) {
 	return nil, status.Errorf(codes.Unimplemented, "method CancelTicket not implemented")
@@ -320,6 +348,24 @@ func _Ots_ResolveForeignMatchesInTicket_Handler(srv interface{}, ctx context.Con
 	}
 	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
 		return srv.(OtsServer).ResolveForeignMatchesInTicket(ctx, req.(*ResolveForeignEventsInTicketRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Ots_SettleForeignSelectionsInTicket_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SettleForeignSelectionsInTicketRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(OtsServer).SettleForeignSelectionsInTicket(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: "/ots.ots/SettleForeignSelectionsInTicket",
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(OtsServer).SettleForeignSelectionsInTicket(ctx, req.(*SettleForeignSelectionsInTicketRequest))
 	}
 	return interceptor(ctx, in, info, handler)
 }
@@ -504,6 +550,10 @@ var _Ots_serviceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "ResolveForeignMatchesInTicket",
 			Handler:    _Ots_ResolveForeignMatchesInTicket_Handler,
+		},
+		{
+			MethodName: "SettleForeignSelectionsInTicket",
+			Handler:    _Ots_SettleForeignSelectionsInTicket_Handler,
 		},
 		{
 			MethodName: "CancelTicket",

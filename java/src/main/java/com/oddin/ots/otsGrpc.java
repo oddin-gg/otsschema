@@ -77,6 +77,37 @@ public final class otsGrpc {
     return getResolveForeignMatchesInTicketMethod;
   }
 
+  private static volatile io.grpc.MethodDescriptor<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest,
+      com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> getSettleForeignSelectionsInTicketMethod;
+
+  @io.grpc.stub.annotations.RpcMethod(
+      fullMethodName = SERVICE_NAME + '/' + "SettleForeignSelectionsInTicket",
+      requestType = com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest.class,
+      responseType = com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse.class,
+      methodType = io.grpc.MethodDescriptor.MethodType.UNARY)
+  public static io.grpc.MethodDescriptor<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest,
+      com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> getSettleForeignSelectionsInTicketMethod() {
+    io.grpc.MethodDescriptor<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest, com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> getSettleForeignSelectionsInTicketMethod;
+    if ((getSettleForeignSelectionsInTicketMethod = otsGrpc.getSettleForeignSelectionsInTicketMethod) == null) {
+      synchronized (otsGrpc.class) {
+        if ((getSettleForeignSelectionsInTicketMethod = otsGrpc.getSettleForeignSelectionsInTicketMethod) == null) {
+          otsGrpc.getSettleForeignSelectionsInTicketMethod = getSettleForeignSelectionsInTicketMethod =
+              io.grpc.MethodDescriptor.<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest, com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse>newBuilder()
+              .setType(io.grpc.MethodDescriptor.MethodType.UNARY)
+              .setFullMethodName(generateFullMethodName(SERVICE_NAME, "SettleForeignSelectionsInTicket"))
+              .setSampledToLocalTracing(true)
+              .setRequestMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest.getDefaultInstance()))
+              .setResponseMarshaller(io.grpc.protobuf.ProtoUtils.marshaller(
+                  com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse.getDefaultInstance()))
+              .setSchemaDescriptor(new otsMethodDescriptorSupplier("SettleForeignSelectionsInTicket"))
+              .build();
+        }
+      }
+    }
+    return getSettleForeignSelectionsInTicketMethod;
+  }
+
   private static volatile io.grpc.MethodDescriptor<com.oddin.ots.TicketCancel.TicketCancelRequest,
       com.oddin.ots.TicketCancel.TicketCancelResponse> getCancelTicketMethod;
 
@@ -419,6 +450,22 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+     * It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+     * timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+     * Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+     * of the client's selections are voided.
+     * It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+     * the ticket has any client result.
+     * </pre>
+     */
+    default void settleForeignSelectionsInTicket(com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest request,
+        io.grpc.stub.StreamObserver<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> responseObserver) {
+      io.grpc.stub.ServerCalls.asyncUnimplementedUnaryCall(getSettleForeignSelectionsInTicketMethod(), responseObserver);
+    }
+
+    /**
      */
     default void cancelTicket(com.oddin.ots.TicketCancel.TicketCancelRequest request,
         io.grpc.stub.StreamObserver<com.oddin.ots.TicketCancel.TicketCancelResponse> responseObserver) {
@@ -531,6 +578,23 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+     * It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+     * timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+     * Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+     * of the client's selections are voided.
+     * It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+     * the ticket has any client result.
+     * </pre>
+     */
+    public void settleForeignSelectionsInTicket(com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest request,
+        io.grpc.stub.StreamObserver<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> responseObserver) {
+      io.grpc.stub.ClientCalls.asyncUnaryCall(
+          getChannel().newCall(getSettleForeignSelectionsInTicketMethod(), getCallOptions()), request, responseObserver);
+    }
+
+    /**
      */
     public void cancelTicket(com.oddin.ots.TicketCancel.TicketCancelRequest request,
         io.grpc.stub.StreamObserver<com.oddin.ots.TicketCancel.TicketCancelResponse> responseObserver) {
@@ -632,6 +696,22 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+     * It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+     * timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+     * Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+     * of the client's selections are voided.
+     * It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+     * the ticket has any client result.
+     * </pre>
+     */
+    public com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse settleForeignSelectionsInTicket(com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest request) {
+      return io.grpc.stub.ClientCalls.blockingUnaryCall(
+          getChannel(), getSettleForeignSelectionsInTicketMethod(), getCallOptions(), request);
+    }
+
+    /**
      */
     public com.oddin.ots.TicketCancel.TicketCancelResponse cancelTicket(com.oddin.ots.TicketCancel.TicketCancelRequest request) {
       return io.grpc.stub.ClientCalls.blockingUnaryCall(
@@ -719,6 +799,23 @@ public final class otsGrpc {
     }
 
     /**
+     * <pre>
+     * Settles the client's own (foreign) selections of a cross ticket by their combined final odds.
+     * It can be called again at any time, the newest value replaces the previous one. A changed value needs a later
+     * timestamp than the last applied one. The same value sent again is accepted and changes nothing.
+     * Oddin's share of the stake is fixed at the ticket acceptance from the original odds and never changes, even when all
+     * of the client's selections are voided.
+     * It can also correct a ticket settled by ResolveForeignMatchesInTicket. ResolveForeignMatchesInTicket is refused once
+     * the ticket has any client result.
+     * </pre>
+     */
+    public com.google.common.util.concurrent.ListenableFuture<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse> settleForeignSelectionsInTicket(
+        com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest request) {
+      return io.grpc.stub.ClientCalls.futureUnaryCall(
+          getChannel().newCall(getSettleForeignSelectionsInTicketMethod(), getCallOptions()), request);
+    }
+
+    /**
      */
     public com.google.common.util.concurrent.ListenableFuture<com.oddin.ots.TicketCancel.TicketCancelResponse> cancelTicket(
         com.oddin.ots.TicketCancel.TicketCancelRequest request) {
@@ -781,16 +878,17 @@ public final class otsGrpc {
   }
 
   private static final int METHODID_RESOLVE_FOREIGN_MATCHES_IN_TICKET = 0;
-  private static final int METHODID_CANCEL_TICKET = 1;
-  private static final int METHODID_PREMATCH_TICKET_EDIT = 2;
-  private static final int METHODID_PLAYER_RISK_SCORE = 3;
-  private static final int METHODID_TICKET_ACK = 4;
-  private static final int METHODID_TICKET_MAX_STAKE = 5;
-  private static final int METHODID_BETTORS = 6;
-  private static final int METHODID_BETTOR_UPSERT = 7;
-  private static final int METHODID_AVAILABLE_BETTOR_LABELS = 8;
-  private static final int METHODID_TICKET = 9;
-  private static final int METHODID_TICKET_RESULT = 10;
+  private static final int METHODID_SETTLE_FOREIGN_SELECTIONS_IN_TICKET = 1;
+  private static final int METHODID_CANCEL_TICKET = 2;
+  private static final int METHODID_PREMATCH_TICKET_EDIT = 3;
+  private static final int METHODID_PLAYER_RISK_SCORE = 4;
+  private static final int METHODID_TICKET_ACK = 5;
+  private static final int METHODID_TICKET_MAX_STAKE = 6;
+  private static final int METHODID_BETTORS = 7;
+  private static final int METHODID_BETTOR_UPSERT = 8;
+  private static final int METHODID_AVAILABLE_BETTOR_LABELS = 9;
+  private static final int METHODID_TICKET = 10;
+  private static final int METHODID_TICKET_RESULT = 11;
 
   private static final class MethodHandlers<Req, Resp> implements
       io.grpc.stub.ServerCalls.UnaryMethod<Req, Resp>,
@@ -812,6 +910,10 @@ public final class otsGrpc {
         case METHODID_RESOLVE_FOREIGN_MATCHES_IN_TICKET:
           serviceImpl.resolveForeignMatchesInTicket((com.oddin.ots.ResolveForeignEventsInTicket.ResolveForeignEventsInTicketRequest) request,
               (io.grpc.stub.StreamObserver<com.oddin.ots.ResolveForeignEventsInTicket.ResolveForeignEventsInTicketResponse>) responseObserver);
+          break;
+        case METHODID_SETTLE_FOREIGN_SELECTIONS_IN_TICKET:
+          serviceImpl.settleForeignSelectionsInTicket((com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest) request,
+              (io.grpc.stub.StreamObserver<com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse>) responseObserver);
           break;
         case METHODID_CANCEL_TICKET:
           serviceImpl.cancelTicket((com.oddin.ots.TicketCancel.TicketCancelRequest) request,
@@ -883,6 +985,13 @@ public final class otsGrpc {
               com.oddin.ots.ResolveForeignEventsInTicket.ResolveForeignEventsInTicketRequest,
               com.oddin.ots.ResolveForeignEventsInTicket.ResolveForeignEventsInTicketResponse>(
                 service, METHODID_RESOLVE_FOREIGN_MATCHES_IN_TICKET)))
+        .addMethod(
+          getSettleForeignSelectionsInTicketMethod(),
+          io.grpc.stub.ServerCalls.asyncUnaryCall(
+            new MethodHandlers<
+              com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketRequest,
+              com.oddin.ots.SettleForeignSelectionsInTicket.SettleForeignSelectionsInTicketResponse>(
+                service, METHODID_SETTLE_FOREIGN_SELECTIONS_IN_TICKET)))
         .addMethod(
           getCancelTicketMethod(),
           io.grpc.stub.ServerCalls.asyncUnaryCall(
@@ -996,6 +1105,7 @@ public final class otsGrpc {
               .setSchemaDescriptor(new otsFileDescriptorSupplier())
               .addMethod(getTicketMethod())
               .addMethod(getResolveForeignMatchesInTicketMethod())
+              .addMethod(getSettleForeignSelectionsInTicketMethod())
               .addMethod(getCancelTicketMethod())
               .addMethod(getPrematchTicketEditMethod())
               .addMethod(getPlayerRiskScoreMethod())
